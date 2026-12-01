@@ -17,7 +17,7 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Ajustar contrastes, sombras físicas e remover efeitos de glow artificial
 
 ## Frente 3 — Paginação & Experiência de Navegação
-- [ ] **Prioridade (Opção B):** Paginação física na Bandeja de Cartuchos (`◀ PREV` / `NEXT ▶`, 3 cartuchos por página + indicador de página estilo console)
+- [x] **Prioridade (Opção B):** Paginação física na Bandeja de Cartuchos (`◀ PREV` / `NEXT ▶`, 3 cartuchos por página + indicador de banco estilo console)
 - [ ] **Experimento (Opção A):** Testar em branch separada um modo de navegação por telas estilo console (`Console/Home`, `Cartuchos`, `Base & Log`, `Lab & Contato`) para comparar UX
 
 ## Frente 4 — Refinamento Real dos Cartuchos 3D
