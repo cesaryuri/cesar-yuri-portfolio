@@ -1,5 +1,5 @@
 import { FileDown, Moon, Sun } from 'lucide-react';
-import { Lang, Theme, UI_COPY } from '../data/portfolio';
+import { Lang, PageId, Theme, UI_COPY } from '../data/portfolio';
 import { RockerSwitch } from './ui/RockerSwitch';
 
 interface Props {
@@ -7,20 +7,41 @@ interface Props {
   onChangeLang: (l: Lang) => void;
   theme: Theme;
   onChangeTheme: (t: Theme) => void;
+  activePage: PageId;
+  onSelectPage: (page: PageId) => void;
 }
 
-export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
+export function TopBar({
+  lang,
+  onChangeLang,
+  theme,
+  onChangeTheme,
+  activePage,
+  onSelectPage,
+}: Props) {
   const copy = UI_COPY[lang];
+
+  const navItems: { id: PageId; label: string }[] = [
+    { id: 'modules', label: copy.nav.modules },
+    { id: 'patchbay', label: copy.nav.patchbay },
+    { id: 'questlog', label: copy.nav.questlog },
+    { id: 'lab', label: copy.nav.lab },
+    { id: 'contact', label: copy.nav.contact },
+  ];
 
   return (
     <header className="topbar">
       <div className="container">
         <div className="topbar-inner">
           <div className="brand-group">
-            <a href="#" className="brand-logo">
+            <button
+              type="button"
+              className="brand-logo"
+              onClick={() => onSelectPage('home')}
+            >
               <span>CESAR_YURI // SYS.v1</span>
               <span className="pixel-tag">16-BIT</span>
-            </a>
+            </button>
             <span className="status-pill">
               <span className="led led-online" />
               {copy.status}
@@ -28,11 +49,16 @@ export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
           </div>
 
           <nav className="nav-links" aria-label="Main navigation">
-            <a href="#modulos">{copy.nav.modules}</a>
-            <a href="#patchbay">{copy.nav.patchbay}</a>
-            <a href="#questlog">{copy.nav.questlog}</a>
-            <a href="#lab">{copy.nav.lab}</a>
-            <a href="#contato">{copy.nav.contact}</a>
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-tab-btn ${activePage === item.id ? 'active' : ''}`}
+                onClick={() => onSelectPage(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           <div className="topbar-controls">
@@ -52,14 +78,18 @@ export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
               onChange={onChangeTheme}
               options={[
                 { value: 'light', label: <Sun size={12} />, title: 'Light Mode — Warm Hardware' },
-                { value: 'dark', label: <Moon size={12} />, title: 'Dark Mode — Retro Hardware' },
+                { value: 'dark', label: <Moon size={12} />, title: 'Dark Mode — Matte Retro-Hardware' },
               ]}
             />
 
-            <a href="#contato" className="hw-btn hw-btn-secondary hw-btn-sm">
+            <button
+              type="button"
+              className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={() => onSelectPage('contact')}
+            >
               <FileDown size={13} />
               <span>CV.PDF</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>

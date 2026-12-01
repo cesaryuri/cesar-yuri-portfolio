@@ -177,8 +177,87 @@ button {
   color: var(--text-primary);
 }
 
+/* Paginated Multi-View Shell & Bottom Console Navigator */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-viewport {
+  flex: 1;
+  animation: page-enter 0.2s ease-out;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-navigator {
+  padding: 20px 0 32px;
+}
+
+.page-nav-dock {
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.page-dots-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-counter-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.page-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.page-dot-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  color: var(--text-secondary);
+  transition: all 0.12s ease;
+}
+
+.page-dot-btn.active {
+  background: var(--mod-ai);
+  color: #ffffff;
+}
+
 @media (max-width: 640px) {
   .section {
     padding: 56px 0;
+  }
+
+  .page-nav-dock {
+    justify-content: center;
   }
 }

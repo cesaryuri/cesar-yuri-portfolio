@@ -60,17 +60,33 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
-.nav-links a:hover {
+.nav-tab-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  transition: all 0.14s ease;
+}
+
+.nav-tab-btn:hover {
   color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: var(--bg-recessed);
+}
+
+.nav-tab-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-chassis);
+  border-color: var(--border-hard);
 }
 
 .topbar-controls {
