@@ -21,11 +21,11 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string>(PROJECTS[0].id);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
 
-  const handleSelectModuleFromHero = (mod: ModuleId) => {
-    setFilter(mod);
-    const first = PROJECTS.find((p) => p.module === mod);
-    if (first) setActiveProjectId(first.id);
-  };
+  const filteredProjects =
+    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
+
+  const activeProject =
+    PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
 
   return (
     <div className="app-shell">
@@ -40,26 +40,32 @@ export function App() {
 
       <main className="page-viewport" key={activePage}>
         {activePage === 'home' && (
-          <HeroConsole
-            lang={lang}
-            onSelectModuleFilter={handleSelectModuleFromHero}
-            onNavigatePage={goToPage}
-          />
+          <>
+            <HeroConsole
+              lang={lang}
+              projects={filteredProjects}
+              activeProject={activeProject}
+              onSelectProject={setActiveProjectId}
+              onOpenCase={setModalProject}
+            />
+            <CartridgeBay
+              lang={lang}
+              filter={filter}
+              onChangeFilter={setFilter}
+              activeProjectId={activeProject.id}
+              onSelectProject={setActiveProjectId}
+              onOpenModal={setModalProject}
+            />
+          </>
         )}
 
-        {activePage === 'modules' && (
-          <CartridgeBay
-            lang={lang}
-            filter={filter}
-            onChangeFilter={setFilter}
-            activeProjectId={activeProjectId}
-            onSelectProject={setActiveProjectId}
-            onOpenModal={setModalProject}
-          />
+        {activePage === 'engineering' && (
+          <>
+            <PatchbaySection lang={lang} />
+            <QuestLogSection lang={lang} />
+          </>
         )}
 
-        {activePage === 'patchbay' && <PatchbaySection lang={lang} />}
-        {activePage === 'questlog' && <QuestLogSection lang={lang} />}
         {activePage === 'lab' && <ExpansionPaks lang={lang} />}
         {activePage === 'contact' && <IoPortsFooter lang={lang} />}
       </main>

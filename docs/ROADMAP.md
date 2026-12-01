@@ -29,8 +29,9 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Construir carcaça 3D estilo Game Boy Color (canto inferior direito arredondado, espessura 3D, 2 botões `B/A`, D-Pad funcional, `SELECT/START`)
 - [x] Adicionar slot superior com cartucho físico animado (eject → boot flash → insert) + suporte a teclado e modos de tela (`MENU` / `SPECS`)
 
-## Frente 6 — Roteiro Narrativo entre Telas & UX
-- [ ] Desenhar roteiro de transição e progressão entre as telas do console
+## Frente 6 — Roteiro Narrativo entre Telas & UX *(Concluída)*
+- [x] Consolidar navegação em 4 páginas enxutas (`01. Console & Cartuchos`, `02. Base & Trajetória`, `03. Bancada & Lab`, `04. Contato`)
+- [x] Unir Game Boy 3D + Bandeja Paginada de Cartuchos na Página 01 com design idêntico do cartucho conectado ao topo do console e detalhes completos/fluxograma no Case Modal
 
 ## Frente 7 — Easter Eggs & Brilho de Dev Apaixonado
 - [ ] Adicionar segredos sutis e não-intrusivos (Konami Code no D-Pad/teclado, referências escondidas a *Zelda* / *Chrono Trigger*, modo debug/osciloscópio)
