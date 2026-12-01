@@ -52,8 +52,8 @@ button {
 
 .led-online {
   background: var(--mod-hw);
-  box-shadow: 0 0 8px var(--mod-hw);
-  animation: pulse-led 2.2s infinite;
+  box-shadow: 0 0 4px color-mix(in srgb, var(--mod-hw) 55%, transparent);
+  animation: pulse-led 2.6s infinite;
 }
 
 @keyframes pulse-led {
