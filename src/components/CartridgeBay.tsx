@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import {
   Lang,
+  MODULE_ORDER,
   MODULES_META,
   ModuleId,
   PROJECTS,
@@ -9,8 +11,11 @@ import {
 } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
 import { Cartridge3D } from './Cartridge3D';
+import { CartridgePagination } from './ui/CartridgePagination';
 import { SectionHeader } from './ui/SectionHeader';
 import { StackPills } from './ui/StackPills';
+
+const PAGE_SIZE = 3;
 
 interface Props {
   lang: Lang;
@@ -30,6 +35,7 @@ export function CartridgeBay({
   onOpenModal,
 }: Props) {
   const copy = UI_COPY[lang];
+  const [currentPage, setCurrentPage] = useState(1);
 
   const activeProject =
     PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
@@ -37,6 +43,15 @@ export function CartridgeBay({
 
   const filteredProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedProjects = filteredProjects.slice(startIndex, startIndex + PAGE_SIZE);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filter]);
 
   return (
     <section id="modulos" className="section">
@@ -57,7 +72,7 @@ export function CartridgeBay({
           >
             {copy.filterAll} ({PROJECTS.length})
           </button>
-          {(['mod-01', 'mod-02', 'mod-03'] as ModuleId[]).map((modId) => {
+          {MODULE_ORDER.map((modId) => {
             const meta = MODULES_META[modId];
             return (
               <button
@@ -152,17 +167,19 @@ export function CartridgeBay({
           </div>
         </div>
 
-        {/* LEVEL 2: RECESSED CARTRIDGE TRAY (PHYSICAL SNES CARTRIDGES) */}
+        {/* LEVEL 2: RECESSED CARTRIDGE TRAY (PAGINATED 3 PER BANK) */}
         <div className="cartridge-tray">
           <div className="tray-header">
             <span>{copy.trayLabel}</span>
-            <span>[{filteredProjects.length} ROMS]</span>
+            <span>
+              [{startIndex + 1}–{Math.min(startIndex + PAGE_SIZE, filteredProjects.length)} /{' '}
+              {filteredProjects.length} ROMS]
+            </span>
           </div>
 
           <div className="cartridge-grid">
-            {filteredProjects.map((project) => {
+            {paginatedProjects.map((project) => {
               const isSelected = project.id === activeProject.id;
-              const isWide = filter === 'all' && Boolean(project.wide);
 
               return (
                 <Cartridge3D
@@ -170,13 +187,22 @@ export function CartridgeBay({
                   project={project}
                   lang={lang}
                   isSelected={isSelected}
-                  isWide={isWide}
+                  isWide={false}
                   onSelect={() => onSelectProject(project.id)}
                   onOpenCase={() => onOpenModal(project)}
                 />
               );
             })}
           </div>
+
+          <CartridgePagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            prevLabel={copy.paginationPrev}
+            nextLabel={copy.paginationNext}
+            bankLabel={copy.paginationBank}
+            onPageChange={setCurrentPage}
+          />
         </div>
       </div>
     </section>
