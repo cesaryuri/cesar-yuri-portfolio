@@ -33,5 +33,7 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Consolidar navegação em 4 páginas enxutas (`01. Console & Cartuchos`, `02. Base & Trajetória`, `03. Bancada & Lab`, `04. Contato`)
 - [x] Unir Game Boy 3D + Bandeja Paginada de Cartuchos na Página 01 com design idêntico do cartucho conectado ao topo do console e detalhes completos/fluxograma no Case Modal
 
-## Frente 7 — Easter Eggs & Brilho de Dev Apaixonado
-- [ ] Adicionar segredos sutis e não-intrusivos (Konami Code no D-Pad/teclado, referências escondidas a *Zelda* / *Chrono Trigger*, modo debug/osciloscópio)
+## Frente 7 — Polimento de UX, Diagramas & Easter Eggs *(Próxima)*
+- [ ] Aprimorar os diagramas de arquitetura no `CaseModal` (visual técnico SVG/fluxo mais limpo e legível)
+- [ ] UX das demais telas: compactar vão da Página 02 (`Base & Log`), `◀ Case Anterior / Próximo ▶` no Modal e botão copiar e-mail na Página 04
+- [ ] Easter Eggs & segredos sutis de dev apaixonado (prompt de comando / BIOS retrô, Konami Code no D-Pad/teclado, referências escondidas a *Zelda* / *Chrono Trigger*)
