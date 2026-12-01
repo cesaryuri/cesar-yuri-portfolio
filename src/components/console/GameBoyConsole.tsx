@@ -39,6 +39,10 @@ export function GameBoyConsole({
   });
 
   const meta = MODULES_META[displayedProject.module];
+  const currentIdx = Math.max(
+    0,
+    projects.findIndex((p) => p.id === displayedProject.id)
+  );
 
   return (
     <div className="gb-stage">
@@ -70,6 +74,8 @@ export function GameBoyConsole({
         <ConsoleScreen
           lang={lang}
           project={displayedProject}
+          projectIndex={currentIdx}
+          totalProjects={projects.length}
           screenMode={screenMode}
           isBooting={isBooting}
           onConfirm={pressA}
@@ -84,6 +90,12 @@ export function GameBoyConsole({
           onPressSelect={toggleScreenMode}
           onPressStart={pressStart}
         />
+      </div>
+
+      <div className="gb-key-legend" aria-hidden="true">
+        {lang === 'pt'
+          ? '▲▼ Cartucho · ◀▶ Decisão · A Abrir Case · START Bandeja'
+          : '▲▼ Cartridge · ◀▶ Decision · A Open Case · START Tray'}
       </div>
     </div>
   );
