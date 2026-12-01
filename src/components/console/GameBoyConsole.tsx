@@ -8,6 +8,7 @@ interface Props {
   projects: ProjectCartridge[];
   activeProject: ProjectCartridge;
   onSelectProject: (id: string) => void;
+  onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
   onJumpToTray: () => void;
 }
@@ -17,23 +18,30 @@ export function GameBoyConsole({
   projects,
   activeProject,
   onSelectProject,
+  onCycleModule,
   onOpenCase,
   onJumpToTray,
 }: Props) {
   const {
     displayedProject,
     screenMode,
+    lcdPalette,
+    isPoweredOn,
     motion,
     isBooting,
+    togglePower,
+    toggleLcdPalette,
     cycleProject,
     toggleScreenMode,
     pressA,
     pressB,
+    pressSelect,
     pressStart,
   } = useConsoleState({
     projects,
     activeProject,
     onSelectProject,
+    onCycleModule,
     onOpenCase,
     onJumpToTray,
   });
@@ -70,7 +78,30 @@ export function GameBoyConsole({
 
         {/* 3D Game Boy Color Shell */}
         <div className="gb-shell-3d" aria-label="Interactive 3D Game Boy Console">
-          <div className="gb-slot-seam" aria-hidden="true" />
+          {/* Physical Top Hardware Switches: OFF/ON & 16B/DMG */}
+          <div className="gb-hw-switches">
+            <button
+              type="button"
+              className={`gb-mini-switch ${isPoweredOn ? 'is-on' : ''}`}
+              onClick={togglePower}
+              title={lang === 'pt' ? 'Ligar / Desligar Console' : 'Power ON / OFF'}
+            >
+              <span className="gb-switch-knob" />
+              <span>{isPoweredOn ? 'ON' : 'OFF'}</span>
+            </button>
+
+            <div className="gb-slot-seam" aria-hidden="true" />
+
+            <button
+              type="button"
+              className={`gb-mini-switch ${lcdPalette === 'dmg' ? 'is-dmg' : ''}`}
+              onClick={toggleLcdPalette}
+              title={lang === 'pt' ? 'Alternar LCD 16-bit / DMG Verde' : 'Toggle 16-bit / DMG Green LCD'}
+            >
+              <span>{lcdPalette === 'dmg' ? 'DMG' : '16B'}</span>
+              <span className="gb-switch-knob" />
+            </button>
+          </div>
 
           <ConsoleScreen
             lang={lang}
@@ -78,8 +109,11 @@ export function GameBoyConsole({
             projectIndex={currentIdx}
             totalProjects={projects.length}
             screenMode={screenMode}
+            lcdPalette={lcdPalette}
+            isPoweredOn={isPoweredOn}
             isBooting={isBooting}
             onConfirm={pressA}
+            onPowerOn={togglePower}
           />
 
           <ConsoleControls
@@ -88,7 +122,7 @@ export function GameBoyConsole({
             onLeftRight={toggleScreenMode}
             onPressA={pressA}
             onPressB={pressB}
-            onPressSelect={toggleScreenMode}
+            onPressSelect={pressSelect}
             onPressStart={pressStart}
           />
         </div>
@@ -96,8 +130,8 @@ export function GameBoyConsole({
 
       <div className="gb-key-legend" aria-hidden="true">
         {lang === 'pt'
-          ? '▲▼ Cartucho · ◀▶ Decisão · A Abrir Case · START Bandeja'
-          : '▲▼ Cartridge · ◀▶ Decision · A Open Case · START Tray'}
+          ? '▲▼ Cartucho · ◀▶ Decisão · SELECT Módulo · A Case'
+          : '▲▼ Cartridge · ◀▶ Decision · SELECT Module · A Case'}
       </div>
     </div>
   );

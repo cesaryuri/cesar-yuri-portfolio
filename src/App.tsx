@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ModuleId, PROJECTS, ProjectCartridge } from './data/portfolio';
+import { MODULE_ORDER, ModuleId, PROJECTS, ProjectCartridge } from './data/portfolio';
 import { usePreferences } from './hooks/usePreferences';
 import { usePageNavigation } from './hooks/usePageNavigation';
 import { TopBar } from './components/TopBar';
@@ -27,6 +27,17 @@ export function App() {
   const activeProject =
     PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
 
+  const handleCycleModule = () => {
+    const cycle: ('all' | ModuleId)[] = ['all', ...MODULE_ORDER];
+    const nextFilter = cycle[(cycle.indexOf(filter) + 1) % cycle.length];
+    setFilter(nextFilter);
+    const nextList =
+      nextFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.module === nextFilter);
+    if (nextList[0]) setActiveProjectId(nextList[0].id);
+  };
+
   return (
     <div className="app-shell">
       <TopBar
@@ -46,6 +57,7 @@ export function App() {
               projects={filteredProjects}
               activeProject={activeProject}
               onSelectProject={setActiveProjectId}
+              onCycleModule={handleCycleModule}
               onOpenCase={setModalProject}
             />
             <CartridgeBay

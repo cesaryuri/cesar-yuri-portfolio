@@ -12,6 +12,7 @@ interface Props {
   projects: ProjectCartridge[];
   activeProject: ProjectCartridge;
   onSelectProject: (id: string) => void;
+  onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
 }
 
@@ -20,6 +21,7 @@ export function HeroConsole({
   projects,
   activeProject,
   onSelectProject,
+  onCycleModule,
   onOpenCase,
 }: Props) {
   const copy = UI_COPY[lang];
@@ -106,6 +108,7 @@ export function HeroConsole({
             projects={projects}
             activeProject={activeProject}
             onSelectProject={onSelectProject}
+            onCycleModule={onCycleModule}
             onOpenCase={onOpenCase}
             onJumpToTray={jumpToTray}
           />
