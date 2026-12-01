@@ -24,9 +24,13 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Silhueta física de Cartucho Game Boy (notch diagonal no canto superior direito, grip ribs sutis, baixo-relevo oval `CY-16 PAK` e triângulo `▼` gravado na base)
 - [x] Perspectiva 3D interativa sutil no mouse (`useCardTilt3D`) com reflexo acetinado no label em baixo-relevo e micro-animação de encaixe no Active Reader
 
-## Frente 5 — Roteiro de Telas & Console Game Boy 3D *(Próxima)*
-- [ ] Desenhar roteiro narrativo entre as telas (Tela 1 = consolezinho Game Boy 3D; Tela 2 = encaixe/cartuchos; etc.)
-- [ ] Evoluir o Console da Tela 1 para 3D modular com encaixe visual de Expansion Pak / módulos
+## Frente 5 — Console Game Boy 3D Interativo & Encaixe de Cartucho *(Em andamento)*
+- [ ] Refatorar console em subcomponentes SOLID (`GameBoyConsole`, `ConsoleScreen`, `ConsoleControls`, `useConsoleState`)
+- [ ] Construir carcaça 3D estilo Game Boy Color (canto inferior direito arredondado, espessura 3D, 2 botões `B/A`, D-Pad funcional, `SELECT/START`)
+- [ ] Adicionar slot superior com cartucho físico animado (eject → boot flash → insert) + suporte a teclado e modos de tela (`MENU` / `SPECS`)
 
-## Frente 6 — Easter Eggs & Brilho de Dev Apaixonado
+## Frente 6 — Roteiro Narrativo entre Telas & UX
+- [ ] Desenhar roteiro de transição e progressão entre as telas do console
+
+## Frente 7 — Easter Eggs & Brilho de Dev Apaixonado
 - [ ] Adicionar segredos sutis e não-intrusivos (Konami Code no D-Pad/teclado, referências escondidas a *Zelda* / *Chrono Trigger*, modo debug/osciloscópio)
