@@ -1,15 +1,26 @@
 import { useEffect } from 'react';
-import { ExternalLink, Github, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react';
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
+import { StackPills } from './ui/StackPills';
 
 interface Props {
   project: ProjectCartridge | null;
   lang: Lang;
   onClose: () => void;
+  onPrevProject?: () => void;
+  onNextProject?: () => void;
+  positionLabel?: string;
 }
 
-export function CaseModal({ project, lang, onClose }: Props) {
+export function CaseModal({
+  project,
+  lang,
+  onClose,
+  onPrevProject,
+  onNextProject,
+  positionLabel,
+}: Props) {
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
@@ -97,26 +108,46 @@ export function CaseModal({ project, lang, onClose }: Props) {
             </p>
           </div>
 
-          <div className="stack-list" style={{ marginBottom: 0 }}>
-            {project.stack.map((tech) => (
-              <span className="stack-pill" key={tech}>
-                {tech}
-              </span>
-            ))}
-          </div>
+          <StackPills items={project.stack} compact />
 
-          <div className="reader-actions">
+          <div className="modal-footer-nav">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="hw-btn hw-btn-primary"
+              className="hw-btn hw-btn-primary hw-btn-sm"
               style={{ background: meta.colorVar }}
             >
-              <Github size={15} />
+              <Github size={14} />
               <span>GitHub</span>
               <ExternalLink size={12} />
             </a>
+
+            <div className="modal-pager">
+              {onPrevProject && (
+                <button
+                  type="button"
+                  className="hw-btn hw-btn-secondary hw-btn-sm"
+                  onClick={onPrevProject}
+                >
+                  <ChevronLeft size={14} />
+                  <span>{copy.paginationPrev}</span>
+                </button>
+              )}
+              {positionLabel && (
+                <span className="modal-pos-label">{positionLabel}</span>
+              )}
+              {onNextProject && (
+                <button
+                  type="button"
+                  className="hw-btn hw-btn-secondary hw-btn-sm"
+                  onClick={onNextProject}
+                >
+                  <span>{copy.paginationNext}</span>
+                  <ChevronRight size={14} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
