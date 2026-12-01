@@ -1,13 +1,7 @@
 export type Lang = 'pt' | 'en';
 export type Theme = 'light' | 'dark';
 export type ModuleId = 'mod-01' | 'mod-02' | 'mod-03';
-export type PageId =
-  | 'home'
-  | 'modules'
-  | 'patchbay'
-  | 'questlog'
-  | 'lab'
-  | 'contact';
+export type PageId = 'home' | 'engineering' | 'lab' | 'contact';
 
 export interface ArchNode {
   label: string;
@@ -72,9 +66,8 @@ export interface LabItem {
 export interface UiCopy {
   status: string;
   nav: {
-    modules: string;
-    patchbay: string;
-    questlog: string;
+    home: string;
+    engineering: string;
     lab: string;
     contact: string;
   };

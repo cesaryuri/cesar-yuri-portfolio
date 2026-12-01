@@ -1,14 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PageId } from '../types/portfolio';
 
-export const PAGE_ORDER: PageId[] = [
-  'home',
-  'modules',
-  'patchbay',
-  'questlog',
-  'lab',
-  'contact',
-];
+export const PAGE_ORDER: PageId[] = ['home', 'engineering', 'lab', 'contact'];
 
 function parseHashToPage(): PageId {
   const raw = window.location.hash.replace('#', '').trim() as PageId;
@@ -42,7 +35,7 @@ export function usePageNavigation() {
 
   const goNext = useCallback(() => {
     if (currentIndex < totalPages - 1) goToPage(PAGE_ORDER[currentIndex + 1]);
-  }, [currentIndex, totalPages, goToPage]);
+  }, [currentIndex, goToPage]);
 
   return {
     activePage,

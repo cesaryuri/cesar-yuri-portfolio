@@ -3,11 +3,10 @@ import { UiCopy } from '../../types/portfolio';
 export const EN_COPY: UiCopy = {
   status: 'AVAILABLE · INTERN / JR',
   nav: {
-    modules: '01. MODULES',
-    patchbay: '02. PATCHBAY',
-    questlog: '03. QUEST LOG',
-    lab: '04. LAB',
-    contact: '05. I/O PORTS',
+    home: '01. CONSOLE',
+    engineering: '02. BASE & LOG',
+    lab: '03. LAB',
+    contact: '04. CONTACT',
   },
   heroTag: 'COMPUTER ENGINEERING · UFRPE · AI RESEARCHER AFFILIATED WITH NEES',
   heroTitle: 'From low-level to applied AI.',

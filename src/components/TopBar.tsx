@@ -22,9 +22,8 @@ export function TopBar({
   const copy = UI_COPY[lang];
 
   const navItems: { id: PageId; label: string }[] = [
-    { id: 'modules', label: copy.nav.modules },
-    { id: 'patchbay', label: copy.nav.patchbay },
-    { id: 'questlog', label: copy.nav.questlog },
+    { id: 'home', label: copy.nav.home },
+    { id: 'engineering', label: copy.nav.engineering },
     { id: 'lab', label: copy.nav.lab },
     { id: 'contact', label: copy.nav.contact },
   ];
