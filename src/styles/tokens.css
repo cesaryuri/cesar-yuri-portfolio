@@ -1,0 +1,87 @@
+/* ==========================================================================
+   CESAR YURI // RETRO-HARDWARE MODULAR + 16-BIT SNES DESIGN SYSTEM
+   Warm Hardware (Light) & CRT / Bancada Noturna (Dark)
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  --bg-chassis: #f4f3ee;
+  --bg-dot: #d0cdc2;
+  --bg-shell: #e8e6de;
+  --bg-shell-highlight: #f8f7f2;
+  --bg-shell-shadow: #d5d2c6;
+  --bg-surface: #ffffff;
+  --bg-recessed: #dfddd3;
+  --bg-slot: #191b1f;
+
+  --screen-bg: #141926;
+  --screen-bg-alt: #18211b;
+  --screen-border: #33415c;
+  --screen-text: #f0f4ff;
+  --screen-muted: #93a4c8;
+  --screen-green: #4ade80;
+  --screen-gold: #facc15;
+
+  --border-hard: #1c1c1a;
+  --border-subtle: #cbc8bc;
+  --shadow-hard: #1c1c1a;
+  --pin-gold: #d4a024;
+  --pin-gold-bright: #f0c24b;
+
+  --text-primary: #181816;
+  --text-secondary: #54524b;
+  --text-muted: #76736a;
+
+  /* 4 Super Famicom / SNES Button Accents */
+  --mod-ai: #e05a2b;      /* Button A - Orange/Red */
+  --mod-ai-soft: #fdebe4;
+  --mod-be: #2b5ce0;      /* Button X - SNES Blue */
+  --mod-be-soft: #e6eeff;
+  --mod-hw: #1e8e5a;      /* Button Y - Rupee Green */
+  --mod-hw-soft: #e2f6ec;
+  --mod-lab: #e5a910;     /* Button B - Triforce Yellow */
+  --mod-lab-soft: #fdf5dc;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-pixel: 'Silkscreen', 'JetBrains Mono', monospace;
+}
+
+[data-theme='dark'] {
+  --bg-chassis: #101215;
+  --bg-dot: #232730;
+  --bg-shell: #1a1d23;
+  --bg-shell-highlight: #242830;
+  --bg-shell-shadow: #121419;
+  --bg-surface: #20242c;
+  --bg-recessed: #14171d;
+  --bg-slot: #090b0f;
+
+  --screen-bg: #0b0e17;
+  --screen-bg-alt: #0d1511;
+  --screen-border: #2f3e5c;
+  --screen-text: #f2f5ff;
+  --screen-muted: #8b9bb8;
+  --screen-green: #4ade80;
+  --screen-gold: #facc15;
+
+  --border-hard: #3a4150;
+  --border-subtle: #272c36;
+  --shadow-hard: #050608;
+  --pin-gold: #e5b52b;
+  --pin-gold-bright: #ffd35c;
+
+  --text-primary: #f2f1ec;
+  --text-secondary: #a4abb8;
+  --text-muted: #767d8a;
+
+  --mod-ai: #ff6b35;
+  --mod-ai-soft: rgba(255, 107, 53, 0.14);
+  --mod-be: #4b7bff;
+  --mod-be-soft: rgba(75, 123, 255, 0.15);
+  --mod-hw: #2ecc71;
+  --mod-hw-soft: rgba(46, 204, 113, 0.14);
+  --mod-lab: #f5c518;
+  --mod-lab-soft: rgba(245, 197, 24, 0.14);
+}
