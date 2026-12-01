@@ -4,6 +4,7 @@ export type {
   Lang,
   ModuleId,
   ModuleMetadata,
+  PageId,
   ProjectCartridge,
   Theme,
   UiCopy,

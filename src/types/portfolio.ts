@@ -1,6 +1,13 @@
 export type Lang = 'pt' | 'en';
 export type Theme = 'light' | 'dark';
 export type ModuleId = 'mod-01' | 'mod-02' | 'mod-03';
+export type PageId =
+  | 'home'
+  | 'modules'
+  | 'patchbay'
+  | 'questlog'
+  | 'lab'
+  | 'contact';
 
 export interface ArchNode {
   label: string;
