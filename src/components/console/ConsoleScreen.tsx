@@ -1,28 +1,22 @@
-import { Lang, MODULES_META, PROJECTS } from '../../data/portfolio';
-import { CONSOLE_SLOTS, ConsoleSlotId, ScreenMode } from '../../hooks/useConsoleState';
+import { Lang, MODULES_META, ProjectCartridge } from '../../data/portfolio';
+import { ScreenMode } from '../../hooks/useConsoleState';
 
 interface Props {
   lang: Lang;
-  selectedSlot: ConsoleSlotId;
+  project: ProjectCartridge;
   screenMode: ScreenMode;
   isBooting: boolean;
-  onSelectSlot: (slot: ConsoleSlotId) => void;
   onConfirm: () => void;
 }
 
 export function ConsoleScreen({
   lang,
-  selectedSlot,
+  project,
   screenMode,
   isBooting,
-  onSelectSlot,
   onConfirm,
 }: Props) {
-  const isLab = selectedSlot === 'lab';
-  const activeMeta = isLab ? null : MODULES_META[selectedSlot];
-  const sampleProject = isLab
-    ? null
-    : PROJECTS.find((p) => p.module === selectedSlot);
+  const meta = MODULES_META[project.module];
 
   return (
     <div className="gb-bezel">
@@ -40,60 +34,32 @@ export function ConsoleScreen({
 
         <div className={`console-screen gb-lcd ${isBooting ? 'booting' : ''}`}>
           <div className="screen-header">
-            <span>{screenMode === 'menu' ? 'SELECT PAK' : 'PAK SPECS'}</span>
-            <span>{isBooting ? 'LOADING...' : '[A] OPEN'}</span>
+            <span>
+              {project.code} // {meta.code}
+            </span>
+            <span>{isBooting ? 'LOADING...' : '[A] CASE'}</span>
           </div>
 
           {isBooting ? (
             <div className="gb-boot-splash">
               <div className="gb-boot-logo">CESAR YURI®</div>
-              <div className="gb-boot-sub">
-                MOUNTING {selectedSlot.toUpperCase()}...
-              </div>
+              <div className="gb-boot-sub">LOADING {project.code}...</div>
             </div>
-          ) : screenMode === 'menu' ? (
-            <div className="screen-menu">
-              {CONSOLE_SLOTS.map((slot, idx) => {
-                const isActive = selectedSlot === slot;
-                const label =
-                  slot === 'lab'
-                    ? lang === 'pt'
-                      ? 'LAB & BANCADA'
-                      : 'LAB & BENCH'
-                    : MODULES_META[slot].shortName[lang];
-                return (
-                  <button
-                    key={slot}
-                    type="button"
-                    className={`screen-menu-item ${isActive ? 'active' : ''}`}
-                    onClick={() => (isActive ? onConfirm() : onSelectSlot(slot))}
-                  >
-                    <span>
-                      <span className="screen-cursor">{isActive ? '▶' : ''}</span>
-                      0{idx + 1}. {label}
-                    </span>
-                    <span className="screen-status-tag">
-                      {isActive ? '[A]' : 'ROM'}
-                    </span>
-                  </button>
-                );
-              })}
+          ) : screenMode === 'overview' ? (
+            <div className="gb-specs-view">
+              <div className="gb-lcd-badge">{project.badge[lang]}</div>
+              <div className="gb-specs-title">{project.title[lang]}</div>
+              <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
+              <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
+                <span>▶</span>
+                <span>{lang === 'pt' ? 'ABRIR CASE [A]' : 'OPEN CASE [A]'}</span>
+              </button>
             </div>
           ) : (
             <div className="gb-specs-view">
-              <div className="gb-specs-title">
-                {activeMeta ? activeMeta.name[lang] : 'Expansion Paks // Lab'}
-              </div>
-              <p className="gb-specs-desc">
-                {sampleProject
-                  ? sampleProject.title[lang]
-                  : lang === 'pt'
-                    ? 'Debugger MicroPython, Áudio DIY & Referências 16-bit.'
-                    : 'MicroPython Debugger, DIY Audio & 16-bit References.'}
-              </p>
-              <div className="gb-specs-stack">
-                {activeMeta ? activeMeta.tags : 'MicroPython · Analog · IoT'}
-              </div>
+              <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
+              <p className="gb-specs-desc">{project.decision[lang]}</p>
+              <div className="gb-specs-stack">{project.stack.slice(0, 5).join(' · ')}</div>
             </div>
           )}
         </div>
