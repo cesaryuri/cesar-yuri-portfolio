@@ -46,11 +46,12 @@ export function PageNavigator({
             <span>{prevPage ? labels[prevPage] : copy.paginationPrev}</span>
           </button>
 
-          <div className="page-dots-group" role="tablist" aria-label="Page switcher">
+          <div className="page-dots-group">
             <span className="page-counter-label">
               PAGE 0{currentIndex + 1} / 0{totalPages}
             </span>
-            <div className="page-dots">
+            {/* Mobile-only quick tabs (Desktop uses TopBar) */}
+            <div className="page-dots mobile-only-tabs" role="tablist" aria-label="Mobile page switcher">
               {PAGE_ORDER.map((pageId, idx) => (
                 <button
                   key={pageId}
