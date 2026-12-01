@@ -46,50 +46,52 @@ export function GameBoyConsole({
 
   return (
     <div className="gb-stage">
-      {/* Same Game Boy Cartridge Design Plugged Into Top Slot */}
-      <div className="gb-top-cartridge-bay" aria-hidden="true">
-        <div className={`gb-top-cartridge motion-${motion}`}>
-          <div className="gb-top-cart-header">
-            <div className="gb-top-cart-ribs">
-              <span />
-              <span />
-              <span />
+      <div className="gb-unit-3d">
+        {/* Same Game Boy Cartridge Design Plugged Into Top Slot */}
+        <div className="gb-top-cartridge-bay" aria-hidden="true">
+          <div className={`gb-top-cartridge motion-${motion}`}>
+            <div className="gb-top-cart-header">
+              <div className="gb-top-cart-ribs">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="gb-top-oval">CY-16 PAK</span>
+              <span className="gb-top-code">{displayedProject.code}</span>
             </div>
-            <span className="gb-top-oval">CY-16 PAK</span>
-            <span className="gb-top-code">{displayedProject.code}</span>
-          </div>
-          <div
-            className="gb-top-cart-sticker"
-            style={{ background: meta.colorVar }}
-          >
-            {meta.code} · {displayedProject.title[lang]}
+            <div
+              className="gb-top-cart-sticker"
+              style={{ background: meta.colorVar }}
+            >
+              {meta.code} · {displayedProject.title[lang]}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* 3D Game Boy Color Shell */}
-      <div className="gb-shell-3d" aria-label="Interactive 3D Game Boy Console">
-        <div className="gb-slot-seam" aria-hidden="true" />
+        {/* 3D Game Boy Color Shell */}
+        <div className="gb-shell-3d" aria-label="Interactive 3D Game Boy Console">
+          <div className="gb-slot-seam" aria-hidden="true" />
 
-        <ConsoleScreen
-          lang={lang}
-          project={displayedProject}
-          projectIndex={currentIdx}
-          totalProjects={projects.length}
-          screenMode={screenMode}
-          isBooting={isBooting}
-          onConfirm={pressA}
-        />
+          <ConsoleScreen
+            lang={lang}
+            project={displayedProject}
+            projectIndex={currentIdx}
+            totalProjects={projects.length}
+            screenMode={screenMode}
+            isBooting={isBooting}
+            onConfirm={pressA}
+          />
 
-        <ConsoleControls
-          onUp={() => cycleProject(-1)}
-          onDown={() => cycleProject(1)}
-          onLeftRight={toggleScreenMode}
-          onPressA={pressA}
-          onPressB={pressB}
-          onPressSelect={toggleScreenMode}
-          onPressStart={pressStart}
-        />
+          <ConsoleControls
+            onUp={() => cycleProject(-1)}
+            onDown={() => cycleProject(1)}
+            onLeftRight={toggleScreenMode}
+            onPressA={pressA}
+            onPressB={pressB}
+            onPressSelect={toggleScreenMode}
+            onPressStart={pressStart}
+          />
+        </div>
       </div>
 
       <div className="gb-key-legend" aria-hidden="true">

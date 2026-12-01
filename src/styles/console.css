@@ -121,10 +121,26 @@
   perspective: 1100px;
 }
 
-/* Top Physical Game Boy Cartridge (Matches Cartridge3D Anatomy) */
+/* Unified 3D Rigid Body: Plugged Cartridge + Game Boy Move Together */
+.gb-unit-3d {
+  width: 100%;
+  max-width: 424px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform: rotateY(-3.5deg) rotateX(1.8deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-unit-3d:hover {
+  transform: rotateY(-1deg) rotateX(0.6deg) translateY(-2px);
+}
+
+/* Top Physical Game Boy Cartridge (Matches Cartridge3D Depth & Bevel) */
 .gb-top-cartridge-bay {
   width: 288px;
-  height: 58px;
+  height: 60px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -136,12 +152,21 @@
 .gb-top-cartridge {
   width: 268px;
   position: relative;
-  background: linear-gradient(175deg, var(--bg-shell-highlight), var(--bg-shell));
+  background: linear-gradient(
+    165deg,
+    var(--bg-shell-highlight) 0%,
+    var(--bg-shell) 55%,
+    var(--bg-shell-shadow) 100%
+  );
   border: 2px solid var(--border-hard);
   border-bottom: none;
-  border-radius: 8px 18px 0 0;
-  padding: 8px 22px 12px 10px;
-  box-shadow: 4px 0 0 var(--shadow-hard), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  border-radius: 9px 20px 0 0;
+  padding: 9px 24px 12px 11px;
+  box-shadow:
+    4px 0 0 var(--bg-shell-shadow),
+    7px 2px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 3px 0 0 rgba(255, 255, 255, 0.18);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -247,12 +272,6 @@
     inset 0 2px 0 rgba(255, 255, 255, 0.4),
     inset 3px 0 0 rgba(255, 255, 255, 0.16),
     inset -4px 0 0 rgba(0, 0, 0, 0.12);
-  transform: rotateY(-3deg) rotateX(1.5deg);
-  transition: transform 0.25s ease;
-}
-
-.gb-shell-3d:hover {
-  transform: rotateY(-1deg) rotateX(0.5deg);
 }
 
 .gb-slot-seam {
@@ -736,7 +755,7 @@
     grid-template-columns: 1fr;
   }
 
-  .gb-shell-3d {
+  .gb-unit-3d {
     transform: none;
   }
 }
