@@ -38,6 +38,18 @@ export function App() {
     if (nextList[0]) setActiveProjectId(nextList[0].id);
   };
 
+  const modalIndex = modalProject
+    ? PROJECTS.findIndex((p) => p.id === modalProject.id)
+    : -1;
+
+  const stepModalProject = (delta: -1 | 1) => {
+    if (modalIndex === -1) return;
+    const nextIdx = (modalIndex + delta + PROJECTS.length) % PROJECTS.length;
+    const next = PROJECTS[nextIdx];
+    setModalProject(next);
+    setActiveProjectId(next.id);
+  };
+
   return (
     <div className="app-shell">
       <TopBar
@@ -72,10 +84,10 @@ export function App() {
         )}
 
         {activePage === 'engineering' && (
-          <>
+          <div className="stacked-page">
             <PatchbaySection lang={lang} />
             <QuestLogSection lang={lang} />
-          </>
+          </div>
         )}
 
         {activePage === 'lab' && <ExpansionPaks lang={lang} />}
@@ -96,6 +108,11 @@ export function App() {
         project={modalProject}
         lang={lang}
         onClose={() => setModalProject(null)}
+        onPrevProject={() => stepModalProject(-1)}
+        onNextProject={() => stepModalProject(1)}
+        positionLabel={
+          modalIndex >= 0 ? `${modalIndex + 1} / ${PROJECTS.length}` : undefined
+        }
       />
     </div>
   );

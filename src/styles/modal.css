@@ -49,3 +49,25 @@
   color: var(--text-secondary);
   margin-bottom: 6px;
 }
+
+.modal-footer-nav {
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-pos-label {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--text-secondary);
+}
