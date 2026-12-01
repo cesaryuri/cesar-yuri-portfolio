@@ -1,10 +1,10 @@
 .hero {
-  padding: 64px 0 72px;
+  padding: 46px 0 42px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.12fr 0.88fr;
   gap: 44px;
   align-items: center;
 }
@@ -21,7 +21,7 @@
   border: 1px solid var(--border-hard);
   border-radius: 4px;
   color: var(--text-secondary);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .hero-h1 {
@@ -30,7 +30,7 @@
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.03em;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-sub {
@@ -39,14 +39,14 @@
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.35;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-bio {
   font-size: 15px;
   color: var(--text-secondary);
   max-width: 540px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .hero-actions {
@@ -54,6 +54,7 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  margin-bottom: 26px;
 }
 
 .hero-text-link {
@@ -66,64 +67,220 @@
   padding: 6px 4px;
 }
 
-.snes-console {
-  background: var(--bg-shell);
-  border: 2px solid var(--border-hard);
-  border-radius: 14px;
-  box-shadow: 6px 6px 0 var(--shadow-hard), inset 0 2px 0 var(--bg-shell-highlight);
-  padding: 18px;
-  position: relative;
+.hero-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  max-width: 520px;
 }
 
-.console-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding: 0 4px;
+.spec-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 9px 12px;
 }
 
-.console-title {
-  font-family: var(--font-pixel);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+.spec-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--text-primary);
+}
+
+.spec-v {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   3D GAME BOY COLOR CONSOLE STAGE
+   ========================================================================== */
+.gb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1100px;
+}
+
+/* Top Cartridge Plugged into the Game Boy Slot */
+.gb-top-cartridge-bay {
+  width: 240px;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.gb-top-cartridge {
+  width: 210px;
+  background: linear-gradient(180deg, var(--bg-shell-highlight), var(--bg-shell));
+  border: 2px solid var(--border-hard);
+  border-bottom: none;
+  border-radius: 8px 16px 0 0;
+  padding: 7px 12px 10px;
+  box-shadow: 4px 0 0 var(--shadow-hard), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateY(8px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+.gb-top-cartridge.motion-ejecting {
+  transform: translateY(-28px);
+  opacity: 0.2;
+}
+
+.gb-top-cartridge.motion-inserting {
+  transform: translateY(-18px);
+  opacity: 0.9;
+}
+
+.gb-top-cartridge.motion-seated {
+  transform: translateY(8px);
+  opacity: 1;
+}
+
+.gb-top-cart-ribs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 48px;
+}
+
+.gb-top-cart-ribs span {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+}
+
+.gb-top-cart-sticker {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 3px;
+  text-align: center;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* 3D Game Boy Shell (Signature Rounded Bottom-Right Corner) */
+.gb-shell-3d {
+  width: 100%;
+  max-width: 390px;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    160deg,
+    var(--bg-shell-highlight) 0%,
+    var(--bg-shell) 55%,
+    var(--bg-shell-shadow) 100%
+  );
+  border: 2px solid var(--border-hard);
+  border-radius: 14px 14px 54px 14px;
+  padding: 16px 18px 22px;
+  box-shadow:
+    5px 6px 0 var(--bg-shell-shadow),
+    9px 11px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 3px 0 0 rgba(255, 255, 255, 0.16),
+    inset -4px 0 0 rgba(0, 0, 0, 0.12);
+  transform: rotateY(-3deg) rotateX(1.5deg);
+  transition: transform 0.25s ease;
+}
+
+.gb-shell-3d:hover {
+  transform: rotateY(-1deg) rotateX(0.5deg);
+}
+
+.gb-slot-seam {
+  width: 180px;
+  height: 4px;
+  margin: -16px auto 12px;
+  background: var(--bg-slot);
+  border-radius: 0 0 4px 4px;
+}
+
+/* Screen Bezel & Embedded LCD */
+.gb-bezel {
+  background: #232426;
+  border: 2px solid var(--border-hard);
+  border-radius: 10px 10px 28px 10px;
+  padding: 10px 12px 10px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.gb-bezel-top {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-bottom: 8px;
 }
 
-.speaker-grille {
+.gb-bezel-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mod-ai), var(--mod-be));
+  opacity: 0.7;
+}
+
+.gb-bezel-brand {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: #9e9b93;
+  white-space: nowrap;
+}
+
+.gb-screen-row {
   display: grid;
-  grid-template-columns: repeat(6, 4px);
-  gap: 3px;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: center;
 }
 
-.speaker-grille span {
-  width: 3px;
-  height: 3px;
+.gb-battery-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.gb-battery-led {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--text-muted);
-  opacity: 0.65;
+  background: var(--mod-ai);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--mod-ai) 65%, transparent);
 }
 
-.console-screen-bezel {
-  background: #23262e;
-  border: 2px solid var(--border-hard);
-  border-radius: 8px;
-  padding: 8px;
-  margin-bottom: 14px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+.gb-battery-led.flash {
+  background: var(--screen-gold);
+}
+
+.gb-battery-text {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: #8c8982;
 }
 
 .console-screen {
   background: var(--screen-bg);
   border: 2px solid var(--screen-border);
   border-radius: 4px;
-  padding: 14px 16px;
+  padding: 12px;
+  min-height: 162px;
   position: relative;
   overflow: hidden;
   color: var(--screen-text);
+  display: flex;
+  flex-direction: column;
 }
 
 .console-screen::after {
@@ -132,12 +289,16 @@
   inset: 0;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
     transparent 1px,
     transparent 3px
   );
   pointer-events: none;
+}
+
+.gb-lcd.booting {
+  filter: brightness(1.12);
 }
 
 .screen-header {
@@ -145,17 +306,17 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-pixel);
-  font-size: 10px;
+  font-size: 9px;
   color: var(--screen-green);
-  margin-bottom: 10px;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed rgba(147, 164, 200, 0.35);
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(147, 164, 200, 0.3);
 }
 
 .screen-menu {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .screen-menu-item {
@@ -163,231 +324,324 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 5px 8px;
-  border-radius: 4px;
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border-radius: 3px;
   color: var(--screen-muted);
   text-align: left;
   width: 100%;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.12s ease, color 0.12s ease;
 }
 
 .screen-menu-item.active {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
 
 .screen-cursor {
   font-family: var(--font-pixel);
   color: var(--screen-gold);
-  margin-right: 8px;
+  margin-right: 6px;
   display: inline-block;
-  width: 12px;
+  width: 11px;
 }
 
 .screen-status-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--screen-green);
+}
+
+.gb-boot-splash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.gb-boot-logo {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--screen-gold);
+  letter-spacing: 0.06em;
+}
+
+.gb-boot-sub {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--screen-green);
 }
 
-.console-slots {
+.gb-specs-view {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
+  justify-content: center;
+  gap: 6px;
 }
 
-.expansion-slot {
-  background: var(--bg-slot);
-  border-radius: 6px;
-  padding: 4px;
-  display: flex;
-  align-items: stretch;
-  cursor: pointer;
-  border: 1.5px solid var(--border-hard);
-  transition: transform 0.12s ease;
-}
-
-.expansion-slot:hover {
-  transform: translateX(2px);
-}
-
-.slot-cartridge-mini {
-  flex: 1;
-  background: var(--bg-surface);
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--border-hard);
-}
-
-.slot-color-tab {
-  width: 64px;
-  padding: 5px 6px;
-  border-radius: 3px;
-  color: #ffffff;
-  font-family: var(--font-pixel);
-  font-size: 10px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.slot-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.slot-name {
+.gb-specs-title {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
-.slot-tags {
+.gb-specs-desc {
+  font-size: 11.5px;
+  color: var(--screen-muted);
+  line-height: 1.4;
+}
+
+.gb-specs-stack {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--screen-gold);
 }
 
-.snes-controls-strip {
+.gb-bezel-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #b7b4ab;
+}
+
+.gb-color-mark {
+  font-family: var(--font-pixel);
+  font-style: normal;
+  font-size: 9px;
+  color: var(--mod-ai);
+}
+
+/* ==========================================================================
+   GAME BOY CONTROLS: INTERACTIVE D-PAD + 2 BUTTONS (B / A) + SELECT / START
+   ========================================================================== */
+.gb-controls-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 2px 6px 0;
+}
+
+.gb-main-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  background: var(--bg-recessed);
-  border: 1.5px solid var(--border-hard);
-  border-radius: 8px;
-  margin-bottom: 12px;
-  gap: 10px;
+  gap: 16px;
 }
 
-.dpad {
+.gb-dpad {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 84px;
+  height: 84px;
   flex-shrink: 0;
 }
 
-.dpad-h,
-.dpad-v {
+.dpad-btn {
   position: absolute;
-  background: #272930;
-  border: 1.5px solid #111;
-  border-radius: 3px;
+  width: 28px;
+  height: 28px;
+  background: #272726;
+  border: 1.5px solid #111110;
+  color: #8f8c84;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 #111110;
+  transition: transform 0.08s ease, color 0.1s ease;
 }
 
-.dpad-h {
-  width: 44px;
-  height: 15px;
-  top: 14.5px;
-  left: 0;
+.dpad-btn:hover {
+  color: #ffffff;
 }
 
-.dpad-v {
-  width: 15px;
-  height: 44px;
-  top: 0;
-  left: 14.5px;
+.dpad-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-.dpad-center {
+.dpad-up { top: 0; left: 28px; border-radius: 4px 4px 0 0; }
+.dpad-down { bottom: 0; left: 28px; border-radius: 0 0 4px 4px; }
+.dpad-left { top: 28px; left: 0; border-radius: 4px 0 0 4px; }
+.dpad-right { top: 28px; right: 0; border-radius: 0 4px 4px 0; }
+
+.dpad-pivot {
   position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #1c1e24;
-  top: 16.5px;
-  left: 16.5px;
+  top: 28px;
+  left: 28px;
+  width: 28px;
+  height: 28px;
+  background: #222221;
+  border-radius: 2px;
 }
 
-.select-start {
+/* Classic 2 Angled Buttons (B & A) */
+.gb-ab-cluster {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.gb-btn-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
 }
 
-.pill-buttons {
-  display: flex;
-  gap: 10px;
-}
+.gb-b-pos { transform: translateY(10px); }
+.gb-a-pos { transform: translateY(-8px); }
 
-.snes-pill {
-  width: 28px;
-  height: 8px;
-  border-radius: 999px;
-  background: #4b4d54;
-  border: 1px solid #1c1c1a;
-  transform: rotate(-22deg);
-}
-
-.select-start-label {
-  font-family: var(--font-pixel);
-  font-size: 8px;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-
-.abxy-cluster {
-  display: grid;
-  grid-template-columns: repeat(2, 26px);
-  gap: 6px;
-}
-
-.snes-face-btn {
-  width: 26px;
-  height: 26px;
+.gb-round-btn {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1.5px solid #181816;
-  box-shadow: 0 2px 0 #181816;
-  color: #ffffff;
+  background: #272726;
+  border: 2px solid #111110;
+  box-shadow: 0 3px 0 #111110, inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  color: #eae6dc;
   font-family: var(--font-pixel);
-  font-size: 9px;
+  font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
-.snes-face-btn:active {
+.gb-round-btn-a {
+  background: var(--mod-ai);
+  color: #ffffff;
+}
+
+.gb-round-btn:active {
   transform: translateY(2px);
+  box-shadow: 0 1px 0 #111110;
+}
+
+.gb-btn-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Lower Strip: SELECT / START + Speaker Slots */
+.gb-lower-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.gb-select-start {
+  display: flex;
+  gap: 16px;
+  padding-left: 54px;
+}
+
+.gb-pill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: var(--text-muted);
+}
+
+.gb-pill-btn {
+  width: 34px;
+  height: 10px;
+  border-radius: 999px;
+  background: #46443f;
+  border: 1.5px solid var(--border-hard);
+  box-shadow: 0 2px 0 var(--shadow-hard);
+  transform: rotate(-20deg);
+}
+
+.gb-pill-btn:active {
+  transform: rotate(-20deg) translateY(1px);
   box-shadow: none;
 }
 
-.console-specs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.gb-speaker-slots {
+  display: flex;
+  gap: 5px;
+  transform: rotate(-28deg);
+  padding-right: 6px;
+}
+
+.gb-speaker-slots span {
+  width: 4px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Compact Pocket Cartridge Switcher */
+.gb-pocket-paks {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
-.spec-chip {
+.gb-pocket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: 8px 10px;
+  border: 1.5px solid var(--border-hard);
+  color: var(--text-secondary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transition: transform 0.1s ease, background-color 0.15s ease;
 }
 
-.spec-k {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
+.gb-pocket-btn:hover {
+  transform: translateY(-1px);
   color: var(--text-primary);
 }
 
-.spec-v {
-  font-size: 11px;
-  color: var(--text-secondary);
+.gb-pocket-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-chassis);
 }
 
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gb-shell-3d {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-specs-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-select-start {
+    padding-left: 10px;
   }
 }
