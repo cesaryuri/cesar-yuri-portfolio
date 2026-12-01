@@ -4,6 +4,8 @@ import { ScreenMode } from '../../hooks/useConsoleState';
 interface Props {
   lang: Lang;
   project: ProjectCartridge;
+  projectIndex: number;
+  totalProjects: number;
   screenMode: ScreenMode;
   isBooting: boolean;
   onConfirm: () => void;
@@ -12,6 +14,8 @@ interface Props {
 export function ConsoleScreen({
   lang,
   project,
+  projectIndex,
+  totalProjects,
   screenMode,
   isBooting,
   onConfirm,
@@ -35,9 +39,9 @@ export function ConsoleScreen({
         <div className={`console-screen gb-lcd ${isBooting ? 'booting' : ''}`}>
           <div className="screen-header">
             <span>
-              {project.code} // {meta.code}
+              {project.code} · {projectIndex + 1}/{totalProjects}
             </span>
-            <span>{isBooting ? 'LOADING...' : '[A] CASE'}</span>
+            <span>{isBooting ? 'LOADING...' : `${meta.code} · [A]`}</span>
           </div>
 
           {isBooting ? (
