@@ -35,6 +35,9 @@ export const EN_COPY: UiCopy = {
   insertLabel: 'INSERT',
   pluggedLabel: 'PLUGGED IN READER',
   trayLabel: 'CARTRIDGE TRAY // SELECT A CARTRIDGE TO INSERT',
+  paginationPrev: 'PREV',
+  paginationNext: 'NEXT',
+  paginationBank: 'BANK',
   patchbayKicker: '// 02. HARDWARE PATCHBAY',
   patchbayTitle: 'Principles & Stack',
   principles: [
