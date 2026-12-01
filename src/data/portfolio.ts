@@ -1,50 +1,17 @@
-export type Lang = 'pt' | 'en';
-export type ModuleId = 'mod-01' | 'mod-02' | 'mod-03';
+import { ModuleId, ModuleMetadata, ProjectCartridge } from '../types/portfolio';
 
-export interface ArchNode {
-  label: string;
-  sub?: string;
-  accent?: boolean;
-}
-
-export interface ArchDiagram {
-  input: ArchNode;
-  core: ArchNode;
-  branches: ArchNode[];
-  output: ArchNode;
-}
-
-export interface ProjectCartridge {
-  id: string;
-  code: string;
-  module: ModuleId;
-  featured?: boolean;
-  wide?: boolean;
-  title: Record<Lang, string>;
-  badge: Record<Lang, string>;
-  shortDesc: Record<Lang, string>;
-  decisionTitle: Record<Lang, string>;
-  decision: Record<Lang, string>;
-  context: Record<Lang, string>;
-  results: Record<Lang, string>;
-  stack: string[];
-  githubUrl: string;
-  diagram: Record<Lang, ArchDiagram>;
-}
-
-export const MODULES_META: Record<
+export type {
+  ArchDiagram,
+  ArchNode,
+  Lang,
   ModuleId,
-  {
-    code: string;
-    buttonLetter: string;
-    colorVar: string;
-    softVar: string;
-    name: Record<Lang, string>;
-    shortName: Record<Lang, string>;
-    tags: string;
-    stack: string[];
-  }
-> = {
+  ModuleMetadata,
+  ProjectCartridge,
+  Theme,
+  UiCopy,
+} from '../types/portfolio';
+
+export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
   'mod-01': {
     code: 'MOD-01',
     buttonLetter: 'A',
