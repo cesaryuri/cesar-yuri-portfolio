@@ -274,12 +274,56 @@
     inset -4px 0 0 rgba(0, 0, 0, 0.12);
 }
 
+.gb-hw-switches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .gb-slot-seam {
-  width: 180px;
+  flex: 1;
+  max-width: 170px;
   height: 4px;
-  margin: -16px auto 12px;
   background: var(--bg-slot);
-  border-radius: 0 0 4px 4px;
+  border-radius: 4px;
+}
+
+.gb-mini-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bg-recessed);
+  border: 1.5px solid var(--border-hard);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-secondary);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  transition: all 0.14s ease;
+}
+
+.gb-mini-switch:hover {
+  color: var(--text-primary);
+}
+
+.gb-switch-knob {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--text-muted);
+  border: 1px solid var(--border-hard);
+  transition: background-color 0.15s ease;
+}
+
+.gb-mini-switch.is-on .gb-switch-knob {
+  background: var(--mod-hw);
+}
+
+.gb-mini-switch.is-dmg .gb-switch-knob {
+  background: #8bac0f;
 }
 
 /* Screen Bezel & Embedded LCD */
@@ -338,6 +382,71 @@
 
 .gb-battery-led.flash {
   background: var(--screen-gold);
+}
+
+.gb-battery-led.off {
+  background: #3d3c3a;
+  box-shadow: none;
+}
+
+/* Classic Game Boy DMG-01 Green LCD Palette */
+.gb-lcd.palette-dmg {
+  background: #8bac0f;
+  border-color: #306230;
+  color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .screen-header {
+  color: #0f380f;
+  border-bottom-color: rgba(15, 56, 15, 0.35);
+}
+
+.gb-lcd.palette-dmg .gb-lcd-badge,
+.gb-lcd.palette-dmg .gb-specs-title,
+.gb-lcd.palette-dmg .gb-specs-stack,
+.gb-lcd.palette-dmg .gb-boot-logo,
+.gb-lcd.palette-dmg .gb-boot-sub {
+  color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .gb-specs-desc {
+  color: #1f4b1f;
+}
+
+.gb-lcd.palette-dmg .gb-lcd-cta {
+  color: #0f380f;
+  border-color: #0f380f;
+  background: rgba(15, 56, 15, 0.12);
+}
+
+/* Powered-Off Standby Screen */
+.gb-lcd.powered-off {
+  background: #2e332c;
+  border-color: #1b1e1a;
+}
+
+.gb-poweroff-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.gb-off-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.08em;
+}
+
+.gb-off-hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.22);
 }
 
 .gb-battery-text {
