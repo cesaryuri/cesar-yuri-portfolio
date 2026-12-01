@@ -84,6 +84,21 @@
   align-items: center;
 }
 
+.cartridge-insert-anim {
+  animation: cartridge-plug 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cartridge-plug {
+  from {
+    opacity: 0.55;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .reader-meta-row {
   display: flex;
   align-items: center;
@@ -263,7 +278,7 @@
 
 .cartridge-scene {
   grid-column: span 2;
-  perspective: 900px;
+  perspective: 950px;
   display: flex;
 }
 
@@ -271,90 +286,121 @@
   grid-column: span 3;
 }
 
+/* Game Boy Cartridge 3D Shell (Clean, Tactile, Subtle) */
 .cartridge-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 25%;
+  --glare-opacity: 0;
   width: 100%;
+  position: relative;
   background: linear-gradient(
-    160deg,
+    165deg,
     var(--bg-shell-highlight) 0%,
-    var(--bg-shell) 55%,
+    var(--bg-shell) 52%,
     var(--bg-shell-shadow) 100%
   );
   border: 2px solid var(--border-hard);
-  border-radius: 12px 12px 6px 6px;
+  border-radius: 10px 22px 6px 6px;
   box-shadow:
-    0 5px 0 var(--bg-shell-shadow),
-    5px 7px 0 var(--shadow-hard),
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    inset 3px 0 0 rgba(255, 255, 255, 0.25),
-    inset -3px 0 0 rgba(0, 0, 0, 0.08);
+    3px 4px 0 var(--bg-shell-shadow),
+    6px 8px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 3px 0 0 rgba(255, 255, 255, 0.18),
+    inset -3px 0 0 rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
   transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
-.cartridge-3d:hover {
-  transform: translateY(-7px) rotateX(5deg) rotateY(-2.5deg);
+/* Subtle Game Boy top-right diagonal notch accent */
+.cartridge-gb-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(225deg, var(--bg-recessed) 48%, var(--border-hard) 49%, var(--border-hard) 54%, transparent 55%);
+  pointer-events: none;
+}
+
+.cartridge-gb-3d:hover {
+  transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   box-shadow:
-    0 7px 0 var(--bg-shell-shadow),
-    9px 13px 0 var(--shadow-hard),
-    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    4px 6px 0 var(--bg-shell-shadow),
+    10px 14px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
 }
 
-.cartridge-3d:active {
+.cartridge-gb-3d:active {
   transform: translateY(-1px) scale(0.99);
 }
 
 .cartridge-card.selected {
-  outline: 3px solid var(--mod-ai);
+  outline: 2.5px solid var(--mod-ai);
   outline-offset: 3px;
 }
 
 .cartridge-top {
-  padding: 9px 12px 7px;
+  padding: 10px 26px 8px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   border-bottom: 1.5px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.03);
-}
-
-.cartridge-notch {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--bg-recessed);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.025);
 }
 
 .grip-ribs {
   display: flex;
   flex-direction: column;
   gap: 2.5px;
-  flex: 1;
+  width: 34px;
+  flex-shrink: 0;
 }
 
 .grip-ribs span {
   height: 2px;
-  background: var(--bg-shell-shadow);
+  background: var(--border-subtle);
   border-radius: 2px;
 }
 
-.cartridge-code-tag {
+/* Classic Game Boy Engraved Oval */
+.gb-oval-badge {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.gb-oval-badge span {
   font-family: var(--font-pixel);
-  font-size: 9px;
-  color: var(--text-secondary);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.cartridge-code-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .cartridge-body-shell {
-  padding: 10px 12px;
+  padding: 10px 12px 6px;
   display: flex;
   flex: 1;
   position: relative;
@@ -365,7 +411,7 @@
   content: '';
   position: absolute;
   top: 12px;
-  bottom: 12px;
+  bottom: 10px;
   width: 3px;
   border-radius: 2px;
   background: rgba(0, 0, 0, 0.08);
@@ -374,14 +420,53 @@
 .cartridge-body-shell::before { left: 4px; }
 .cartridge-body-shell::after { right: 4px; }
 
+/* Recessed Plastic Pocket for the Printed Sticker Label */
+.cartridge-label-recess {
+  flex: 1;
+  display: flex;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--bg-recessed);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
 .cartridge-label {
+  position: relative;
   background: var(--bg-surface);
   border: 1.5px solid var(--border-hard);
-  border-radius: 6px;
+  border-radius: 5px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+
+.label-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 58%
+  );
+  opacity: var(--glare-opacity);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gb-bottom-guide {
+  display: flex;
+  justify-content: center;
+  padding: 3px 0 5px;
+}
+
+.gb-insert-triangle {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--border-subtle);
 }
 
 .cartridge-label-banner {
