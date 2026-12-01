@@ -1,0 +1,67 @@
+import { ModuleId, ModuleMetadata } from '../types/portfolio';
+
+export const MODULE_ORDER: ModuleId[] = ['mod-01', 'mod-02', 'mod-03'];
+
+export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
+  'mod-01': {
+    code: 'MOD-01',
+    buttonLetter: 'A',
+    colorVar: 'var(--mod-ai)',
+    softVar: 'var(--mod-ai-soft)',
+    name: { pt: 'IA Aplicada & Agentes', en: 'Applied AI & Agents' },
+    shortName: { pt: 'IA & AGENTES', en: 'AI & AGENTS' },
+    tags: 'RAG · Text-to-SQL · Tool Calling · LangGraph',
+    stack: [
+      'Python',
+      'LangChain',
+      'LangGraph',
+      'RAG',
+      'FAISS',
+      'Tool Calling',
+      'Gemini / OpenAI APIs',
+      'Ollama',
+      'DeepEval',
+    ],
+  },
+  'mod-02': {
+    code: 'MOD-02',
+    buttonLetter: 'X',
+    colorVar: 'var(--mod-be)',
+    softVar: 'var(--mod-be-soft)',
+    name: { pt: 'Backend & APIs', en: 'Backend & APIs' },
+    shortName: { pt: 'BACKEND', en: 'BACKEND' },
+    tags: 'Node.js · TypeScript · Python · Docker',
+    stack: [
+      'Node.js',
+      'TypeScript',
+      'Fastify',
+      'Flask',
+      'Prisma ORM',
+      'PostgreSQL',
+      'MySQL',
+      'SQLite',
+      'Docker',
+      'Vitest',
+      'n8n',
+    ],
+  },
+  'mod-03': {
+    code: 'MOD-03',
+    buttonLetter: 'Y',
+    colorVar: 'var(--mod-hw)',
+    softVar: 'var(--mod-hw-soft)',
+    name: { pt: 'Embarcados & IoT', en: 'Embedded & IoT' },
+    shortName: { pt: 'EMBARCADOS & IoT', en: 'EMBEDDED & IoT' },
+    tags: 'ESP32 · C/C++ · PCB · Li-Fi · Robótica',
+    stack: [
+      'C / C++',
+      'ESP32',
+      'Arduino',
+      'MicroPython',
+      'MQTT',
+      'EasyEDA (PCB)',
+      'Eletrônica Analógica/Digital',
+      'Linux',
+    ],
+  },
+};
