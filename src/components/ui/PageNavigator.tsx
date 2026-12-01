@@ -12,15 +12,6 @@ interface Props {
   onNext: () => void;
 }
 
-const PAGE_LABELS: Record<PageId, Record<Lang, string>> = {
-  home: { pt: '00. CONSOLE', en: '00. CONSOLE' },
-  modules: { pt: '01. MÓDULOS', en: '01. MODULES' },
-  patchbay: { pt: '02. PATCHBAY', en: '02. PATCHBAY' },
-  questlog: { pt: '03. QUEST LOG', en: '03. QUEST LOG' },
-  lab: { pt: '04. LAB', en: '04. LAB' },
-  contact: { pt: '05. I/O PORTS', en: '05. I/O PORTS' },
-};
-
 export function PageNavigator({
   lang,
   activePage,
@@ -31,6 +22,13 @@ export function PageNavigator({
   onNext,
 }: Props) {
   const copy = UI_COPY[lang];
+  const labels: Record<PageId, string> = {
+    home: copy.nav.home,
+    engineering: copy.nav.engineering,
+    lab: copy.nav.lab,
+    contact: copy.nav.contact,
+  };
+
   const prevPage = currentIndex > 0 ? PAGE_ORDER[currentIndex - 1] : null;
   const nextPage = currentIndex < totalPages - 1 ? PAGE_ORDER[currentIndex + 1] : null;
 
@@ -45,7 +43,7 @@ export function PageNavigator({
             onClick={onPrev}
           >
             <ChevronLeft size={14} />
-            <span>{prevPage ? PAGE_LABELS[prevPage][lang] : copy.paginationPrev}</span>
+            <span>{prevPage ? labels[prevPage] : copy.paginationPrev}</span>
           </button>
 
           <div className="page-dots-group" role="tablist" aria-label="Page switcher">
@@ -59,11 +57,11 @@ export function PageNavigator({
                   type="button"
                   role="tab"
                   aria-selected={activePage === pageId}
-                  title={PAGE_LABELS[pageId][lang]}
+                  title={labels[pageId]}
                   className={`page-dot-btn ${activePage === pageId ? 'active' : ''}`}
                   onClick={() => onSelectPage(pageId)}
                 >
-                  0{idx}
+                  0{idx + 1}
                 </button>
               ))}
             </div>
@@ -75,7 +73,7 @@ export function PageNavigator({
             disabled={!nextPage}
             onClick={onNext}
           >
-            <span>{nextPage ? PAGE_LABELS[nextPage][lang] : copy.paginationNext}</span>
+            <span>{nextPage ? labels[nextPage] : copy.paginationNext}</span>
             <ChevronRight size={14} />
           </button>
         </div>

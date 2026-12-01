@@ -3,11 +3,10 @@ import { UiCopy } from '../../types/portfolio';
 export const PT_COPY: UiCopy = {
   status: 'DISPONÍVEL · ESTÁGIO / JR',
   nav: {
-    modules: '01. MÓDULOS',
-    patchbay: '02. PATCHBAY',
-    questlog: '03. QUEST LOG',
-    lab: '04. LAB',
-    contact: '05. I/O PORTS',
+    home: '01. CONSOLE',
+    engineering: '02. BASE & LOG',
+    lab: '03. BANCADA',
+    contact: '04. CONTATO',
   },
   heroTag: 'ENGENHARIA DA COMPUTAÇÃO · UFRPE · PESQUISADOR ADJUNTO AO NEES',
   heroTitle: 'Do baixo nível à IA aplicada.',
