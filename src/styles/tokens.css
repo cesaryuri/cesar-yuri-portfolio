@@ -49,39 +49,41 @@
 }
 
 [data-theme='dark'] {
-  --bg-chassis: #101215;
-  --bg-dot: #232730;
-  --bg-shell: #1a1d23;
-  --bg-shell-highlight: #242830;
-  --bg-shell-shadow: #121419;
-  --bg-surface: #20242c;
-  --bg-recessed: #14171d;
-  --bg-slot: #090b0f;
+  /* Matte Retro-Hardware (N64 Charcoal / Sega Genesis / Teenage Engineering Dark) */
+  --bg-chassis: #181715;
+  --bg-dot: #2b2925;
+  --bg-shell: #24221f;
+  --bg-shell-highlight: #312e2a;
+  --bg-shell-shadow: #141311;
+  --bg-surface: #2a2824;
+  --bg-recessed: #1d1c19;
+  --bg-slot: #11100e;
 
-  --screen-bg: #0b0e17;
-  --screen-bg-alt: #0d1511;
-  --screen-border: #2f3e5c;
-  --screen-text: #f2f5ff;
-  --screen-muted: #8b9bb8;
-  --screen-green: #4ade80;
-  --screen-gold: #facc15;
+  --screen-bg: #151715;
+  --screen-bg-alt: #171a16;
+  --screen-border: #3f433c;
+  --screen-text: #e6e3da;
+  --screen-muted: #9b978c;
+  --screen-green: #69b87a;
+  --screen-gold: #d6ad45;
 
-  --border-hard: #3a4150;
-  --border-subtle: #272c36;
-  --shadow-hard: #050608;
-  --pin-gold: #e5b52b;
-  --pin-gold-bright: #ffd35c;
+  --border-hard: #4c4840;
+  --border-subtle: #36332d;
+  --shadow-hard: #0a0908;
+  --pin-gold: #b88b28;
+  --pin-gold-bright: #d4a63e;
 
-  --text-primary: #f2f1ec;
-  --text-secondary: #a4abb8;
-  --text-muted: #767d8a;
+  --text-primary: #eae6dc;
+  --text-secondary: #a8a296;
+  --text-muted: #787369;
 
-  --mod-ai: #ff6b35;
-  --mod-ai-soft: rgba(255, 107, 53, 0.14);
-  --mod-be: #4b7bff;
-  --mod-be-soft: rgba(75, 123, 255, 0.15);
-  --mod-hw: #2ecc71;
-  --mod-hw-soft: rgba(46, 204, 113, 0.14);
-  --mod-lab: #f5c518;
-  --mod-lab-soft: rgba(245, 197, 24, 0.14);
+  /* Physical Matte Button Accents (No Neon Glow) */
+  --mod-ai: #c9562e;
+  --mod-ai-soft: rgba(201, 86, 46, 0.16);
+  --mod-be: #3e64b8;
+  --mod-be-soft: rgba(62, 100, 184, 0.16);
+  --mod-hw: #2e8b5d;
+  --mod-hw-soft: rgba(46, 139, 93, 0.16);
+  --mod-lab: #c89b2b;
+  --mod-lab-soft: rgba(200, 155, 43, 0.16);
 }

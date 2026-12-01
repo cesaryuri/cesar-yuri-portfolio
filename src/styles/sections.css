@@ -118,8 +118,8 @@
 
 .rpg-window {
   background: var(--screen-bg);
-  border: 3px solid #dce6ff;
-  box-shadow: inset 0 0 0 3px #1e2a45;
+  border: 3px solid var(--screen-border);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.35);
   border-radius: 8px;
   padding: 26px;
   color: var(--screen-text);
