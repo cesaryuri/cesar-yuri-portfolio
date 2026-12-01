@@ -67,30 +67,48 @@
   padding: 6px 4px;
 }
 
-.hero-specs-strip {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+.hero-active-pak {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  border-left: 5px solid var(--mod-ai);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  margin-bottom: 18px;
   max-width: 520px;
 }
 
-.spec-chip {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  padding: 9px 12px;
+.hero-active-pak-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
-.spec-k {
+.hero-active-pak-badge {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
-.spec-v {
-  font-size: 11.5px;
-  color: var(--text-secondary);
+.hero-active-pak-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-active-pak-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tray-section {
+  padding-top: 24px;
 }
 
 /* ==========================================================================
@@ -103,10 +121,10 @@
   perspective: 1100px;
 }
 
-/* Top Cartridge Plugged into the Game Boy Slot */
+/* Top Physical Game Boy Cartridge (Matches Cartridge3D Anatomy) */
 .gb-top-cartridge-bay {
-  width: 240px;
-  height: 44px;
+  width: 268px;
+  height: 58px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -116,32 +134,69 @@
 }
 
 .gb-top-cartridge {
-  width: 210px;
-  background: linear-gradient(180deg, var(--bg-shell-highlight), var(--bg-shell));
+  width: 244px;
+  position: relative;
+  background: linear-gradient(175deg, var(--bg-shell-highlight), var(--bg-shell));
   border: 2px solid var(--border-hard);
   border-bottom: none;
-  border-radius: 8px 16px 0 0;
-  padding: 7px 12px 10px;
+  border-radius: 8px 18px 0 0;
+  padding: 8px 22px 12px 10px;
   box-shadow: 4px 0 0 var(--shadow-hard), inset 0 2px 0 rgba(255, 255, 255, 0.35);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transform: translateY(8px);
+  gap: 6px;
+  transform: translateY(10px);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
 }
 
+/* Matching Game Boy top-right diagonal notch */
+.gb-top-cartridge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(225deg, var(--bg-chassis) 48%, var(--border-hard) 49%, var(--border-hard) 55%, transparent 56%);
+  pointer-events: none;
+}
+
+.gb-top-cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gb-top-oval {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+}
+
+.gb-top-code {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
 .gb-top-cartridge.motion-ejecting {
-  transform: translateY(-28px);
+  transform: translateY(-30px);
   opacity: 0.2;
 }
 
 .gb-top-cartridge.motion-inserting {
-  transform: translateY(-18px);
-  opacity: 0.9;
+  transform: translateY(-16px);
+  opacity: 0.92;
 }
 
 .gb-top-cartridge.motion-seated {
-  transform: translateY(8px);
+  transform: translateY(10px);
   opacity: 1;
 }
 
@@ -149,7 +204,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  width: 48px;
+  width: 28px;
 }
 
 .gb-top-cart-ribs span {
@@ -159,14 +214,16 @@
 }
 
 .gb-top-cart-sticker {
-  font-family: var(--font-pixel);
-  font-size: 9px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
   color: #ffffff;
-  padding: 3px 8px;
+  padding: 4px 8px;
   border-radius: 3px;
-  text-align: center;
-  letter-spacing: 0.04em;
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(0, 0, 0, 0.28);
 }
 
 /* 3D Game Boy Shell (Signature Rounded Bottom-Right Corner) */
@@ -381,6 +438,33 @@
   flex-direction: column;
   justify-content: center;
   gap: 6px;
+}
+
+.gb-lcd-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--screen-gold);
+  letter-spacing: 0.05em;
+}
+
+.gb-lcd-cta {
+  margin-top: 4px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--screen-green);
+  padding: 4px 8px;
+  border: 1px solid var(--screen-green);
+  border-radius: 3px;
+  background: rgba(105, 184, 122, 0.1);
+}
+
+.gb-lcd-cta:hover {
+  background: rgba(105, 184, 122, 0.22);
 }
 
 .gb-specs-title {
