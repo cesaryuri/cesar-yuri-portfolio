@@ -9,6 +9,8 @@ import {
 } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
 import { Cartridge3D } from './Cartridge3D';
+import { SectionHeader } from './ui/SectionHeader';
+import { StackPills } from './ui/StackPills';
 
 interface Props {
   lang: Lang;
@@ -39,15 +41,12 @@ export function CartridgeBay({
   return (
     <section id="modulos" className="section">
       <div className="container">
-        <div className="section-header">
-          <div className="section-kicker-row">
-            <span className="section-kicker">{copy.projectsKicker}</span>
-            <span className="section-line" />
-            <span className="serigraphy">MODEL: CY-SNES26 // BUS: 16-BIT</span>
-          </div>
-          <h2 className="section-title">{copy.projectsTitle}</h2>
-          <p className="section-sub">{copy.projectsSub}</p>
-        </div>
+        <SectionHeader
+          kicker={copy.projectsKicker}
+          serigraphy="MODEL: CY-SNES26 // BUS: 16-BIT"
+          title={copy.projectsTitle}
+          subtitle={copy.projectsSub}
+        />
 
         {/* Module Filter Bar */}
         <div className="filter-bar">
@@ -120,13 +119,7 @@ export function CartridgeBay({
                 <div className="decision-text">{activeProject.decision[lang]}</div>
               </div>
 
-              <div className="stack-list">
-                {activeProject.stack.map((tech) => (
-                  <span className="stack-pill" key={tech}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <StackPills items={activeProject.stack} />
 
               <div className="reader-actions">
                 <button

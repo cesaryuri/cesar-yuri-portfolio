@@ -1,5 +1,6 @@
 import { FileDown, Moon, Sun } from 'lucide-react';
 import { Lang, Theme, UI_COPY } from '../data/portfolio';
+import { RockerSwitch } from './ui/RockerSwitch';
 
 interface Props {
   lang: Lang;
@@ -35,43 +36,25 @@ export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
           </nav>
 
           <div className="topbar-controls">
-            {/* PT / EN Hardware Rocker Switch */}
-            <div className="rocker-switch" role="group" aria-label="Language switch">
-              <button
-                type="button"
-                className={`rocker-btn ${lang === 'pt' ? 'active' : ''}`}
-                onClick={() => onChangeLang('pt')}
-              >
-                PT
-              </button>
-              <button
-                type="button"
-                className={`rocker-btn ${lang === 'en' ? 'active' : ''}`}
-                onClick={() => onChangeLang('en')}
-              >
-                EN
-              </button>
-            </div>
+            <RockerSwitch<Lang>
+              ariaLabel="Language switch"
+              value={lang}
+              onChange={onChangeLang}
+              options={[
+                { value: 'pt', label: 'PT' },
+                { value: 'en', label: 'EN' },
+              ]}
+            />
 
-            {/* Light / Dark Hardware Rocker Switch */}
-            <div className="rocker-switch" role="group" aria-label="Theme switch">
-              <button
-                type="button"
-                className={`rocker-btn ${theme === 'light' ? 'active' : ''}`}
-                onClick={() => onChangeTheme('light')}
-                title="Light Mode — Warm Hardware"
-              >
-                <Sun size={12} />
-              </button>
-              <button
-                type="button"
-                className={`rocker-btn ${theme === 'dark' ? 'active' : ''}`}
-                onClick={() => onChangeTheme('dark')}
-                title="Dark Mode — CRT Bancada"
-              >
-                <Moon size={12} />
-              </button>
-            </div>
+            <RockerSwitch<Theme>
+              ariaLabel="Theme switch"
+              value={theme}
+              onChange={onChangeTheme}
+              options={[
+                { value: 'light', label: <Sun size={12} />, title: 'Light Mode — Warm Hardware' },
+                { value: 'dark', label: <Moon size={12} />, title: 'Dark Mode — Retro Hardware' },
+              ]}
+            />
 
             <a href="#contato" className="hw-btn hw-btn-secondary hw-btn-sm">
               <FileDown size={13} />

@@ -1,4 +1,5 @@
 import { Lang, UI_COPY } from '../data/portfolio';
+import { SectionHeader } from './ui/SectionHeader';
 
 interface Props {
   lang: Lang;
@@ -10,14 +11,11 @@ export function ExpansionPaks({ lang }: Props) {
   return (
     <section id="lab" className="section lab-band">
       <div className="container">
-        <div className="section-header">
-          <div className="section-kicker-row">
-            <span className="section-kicker">{copy.labKicker}</span>
-            <span className="section-line" />
-            <span className="serigraphy">AUXILIARY MODULES // BENCH</span>
-          </div>
-          <h2 className="section-title">{copy.labTitle}</h2>
-        </div>
+        <SectionHeader
+          kicker={copy.labKicker}
+          serigraphy="AUXILIARY MODULES // BENCH"
+          title={copy.labTitle}
+        />
 
         <div className="lab-grid">
           <div className="expansion-list">
