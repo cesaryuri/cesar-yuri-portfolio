@@ -1,0 +1,362 @@
+/* Patchbay — Principles & Stack */
+.patchbay-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rack-panel {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-hard);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rack-header {
+  background: var(--bg-slot);
+  color: #f4f3ee;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+.rack-channel {
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rack-channel:last-child { border-bottom: none; }
+
+.jack-socket {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.jack-hole {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-slot);
+}
+
+.channel-code {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--mod-ai);
+  margin-bottom: 3px;
+}
+
+.channel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.channel-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.stack-row {
+  padding: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.stack-row:last-child { border-bottom: none; }
+
+.stack-mod-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stack-mod-code {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stack-mod-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Quest Log — 16-bit RPG Window */
+.quest-chassis {
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
+}
+
+.rpg-window {
+  background: var(--screen-bg);
+  border: 3px solid #dce6ff;
+  box-shadow: inset 0 0 0 3px #1e2a45;
+  border-radius: 8px;
+  padding: 26px;
+  color: var(--screen-text);
+}
+
+.rpg-window-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--screen-gold);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed rgba(220, 230, 255, 0.25);
+}
+
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quest-item {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.quest-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--screen-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quest-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.quest-desc {
+  font-size: 14px;
+  color: var(--screen-muted);
+}
+
+/* Expansion Paks & Off-Duty */
+.lab-band {
+  background: var(--bg-recessed);
+  border-top: 2px solid var(--border-hard);
+  border-bottom: 2px solid var(--border-hard);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.expansion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.expansion-pak {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.exp-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--mod-lab);
+  color: #181816;
+  border: 1.5px solid var(--border-hard);
+  flex-shrink: 0;
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.exp-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.offduty-card {
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+}
+
+.offduty-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--border-hard);
+}
+
+.offduty-quote {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.offduty-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pixel-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 6px 10px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+}
+
+/* I/O Ports Footer */
+.io-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-hard);
+  border-radius: 14px;
+  padding: 34px;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
+}
+
+.io-ports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.io-port-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-hard);
+  background: var(--bg-surface);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.io-port-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+}
+
+.io-port-btn.primary {
+  background: var(--mod-ai);
+  color: #ffffff;
+}
+
+.io-port-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.io-port-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.io-port-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footer-bottom {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 980px) {
+  .patchbay-grid,
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .io-ports-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .quest-item,
+  .stack-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .io-ports-grid {
+    grid-template-columns: 1fr;
+  }
+}
