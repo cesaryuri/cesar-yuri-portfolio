@@ -16,9 +16,9 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Substituir preto azulado + cores neon por plástico grafite fosco quente (estilo N64 Charcoal / Sega Genesis / Teenage Engineering Dark)
 - [x] Ajustar contrastes, sombras físicas e remover efeitos de glow artificial
 
-## Frente 3 — Paginação & Experiência de Navegação
-- [x] **Prioridade (Opção B):** Paginação física na Bandeja de Cartuchos (`◀ PREV` / `NEXT ▶`, 3 cartuchos por página + indicador de banco estilo console)
-- [ ] **Experimento (Opção A):** Testar em branch separada um modo de navegação por telas estilo console (`Console/Home`, `Cartuchos`, `Base & Log`, `Lab & Contato`) para comparar UX
+## Frente 3 — Paginação & Experiência de Navegação *(Concluída)*
+- [x] **Paginação da Bandeja (Opção B):** Paginação física na Bandeja de Cartuchos (`◀ PREV` / `NEXT ▶`, 3 cartuchos por página + indicador de banco estilo console)
+- [x] **Paginação Completa da Página (Opção A):** Navegação por telas estilo console (`00. Console`, `01. Módulos`, `02. Patchbay`, `03. Quest Log`, `04. Lab`, `05. I/O Ports`) sincronizada com hash de URL e barra inferior física de paginação
 
 ## Frente 4 — Refinamento Real dos Cartuchos 3D
 - [ ] Adicionar volume físico/lateral 3D em perspectiva real nos cartuchos

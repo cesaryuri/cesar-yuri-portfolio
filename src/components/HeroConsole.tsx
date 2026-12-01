@@ -1,15 +1,14 @@
 import { useState } from 'react';
-import { ArrowDown, ExternalLink, Github } from 'lucide-react';
-import { Lang, MODULES_META, ModuleId, UI_COPY } from '../data/portfolio';
+import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { Lang, MODULE_ORDER, MODULES_META, ModuleId, PageId, UI_COPY } from '../data/portfolio';
 
 interface Props {
   lang: Lang;
   onSelectModuleFilter: (mod: ModuleId) => void;
+  onNavigatePage: (page: PageId) => void;
 }
 
-const MODULE_ORDER: ModuleId[] = ['mod-01', 'mod-02', 'mod-03'];
-
-export function HeroConsole({ lang, onSelectModuleFilter }: Props) {
+export function HeroConsole({ lang, onSelectModuleFilter, onNavigatePage }: Props) {
   const copy = UI_COPY[lang];
   const [selectedMod, setSelectedMod] = useState<ModuleId>('mod-01');
 
@@ -17,7 +16,7 @@ export function HeroConsole({ lang, onSelectModuleFilter }: Props) {
     setSelectedMod(mod);
     if (jump) {
       onSelectModuleFilter(mod);
-      document.getElementById('modulos')?.scrollIntoView({ behavior: 'smooth' });
+      onNavigatePage('modules');
     }
   };
 
@@ -35,11 +34,15 @@ export function HeroConsole({ lang, onSelectModuleFilter }: Props) {
             <p className="hero-bio">{copy.heroBio}</p>
 
             <div className="hero-actions">
-              <a href="#modulos" className="hw-btn hw-btn-primary">
+              <button
+                type="button"
+                className="hw-btn hw-btn-primary"
+                onClick={() => onNavigatePage('modules')}
+              >
                 <span>▶</span>
                 <span>{copy.ctaPrimary}</span>
-                <ArrowDown size={15} />
-              </a>
+                <ArrowRight size={15} />
+              </button>
               <a
                 href="https://github.com/cesaryuri"
                 target="_blank"
@@ -191,9 +194,7 @@ export function HeroConsole({ lang, onSelectModuleFilter }: Props) {
                   className="snes-face-btn"
                   style={{ background: 'var(--mod-lab)', color: '#181816' }}
                   title="LAB / Expansion Paks"
-                  onClick={() =>
-                    document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' })
-                  }
+                  onClick={() => onNavigatePage('lab')}
                 >
                   B
                 </button>
