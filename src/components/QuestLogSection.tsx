@@ -1,4 +1,5 @@
 import { Lang, UI_COPY } from '../data/portfolio';
+import { SectionHeader } from './ui/SectionHeader';
 
 interface Props {
   lang: Lang;
@@ -10,14 +11,11 @@ export function QuestLogSection({ lang }: Props) {
   return (
     <section id="questlog" className="section">
       <div className="container">
-        <div className="section-header">
-          <div className="section-kicker-row">
-            <span className="section-kicker">{copy.questKicker}</span>
-            <span className="section-line" />
-            <span className="serigraphy">SAVE SLOT 01 // CHRONICLE</span>
-          </div>
-          <h2 className="section-title">{copy.questTitle}</h2>
-        </div>
+        <SectionHeader
+          kicker={copy.questKicker}
+          serigraphy="SAVE SLOT 01 // CHRONICLE"
+          title={copy.questTitle}
+        />
 
         <div className="quest-chassis">
           <div className="rpg-window">

@@ -1,4 +1,5 @@
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
+import { StackPills } from './ui/StackPills';
 
 interface Props {
   project: ProjectCartridge;
@@ -61,13 +62,7 @@ export function Cartridge3D({
               <div className="cartridge-title">{project.title[lang]}</div>
               <p className="cartridge-desc">{project.shortDesc[lang]}</p>
 
-              <div className="stack-list" style={{ marginBottom: 4 }}>
-                {project.stack.slice(0, isWide ? 5 : 4).map((tech) => (
-                  <span className="stack-pill" key={tech}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <StackPills items={project.stack} limit={isWide ? 5 : 4} compact />
 
               <div className="cartridge-footer-row">
                 <span style={{ color: meta.colorVar }}>
