@@ -35,6 +35,9 @@ export const PT_COPY: UiCopy = {
   insertLabel: 'INSERT',
   pluggedLabel: 'PLUGADO NO LEITOR',
   trayLabel: 'CARTRIDGE TRAY // SELECIONE UM CARTUCHO PARA ENCAIXAR',
+  paginationPrev: 'ANTERIOR',
+  paginationNext: 'PRÓXIMO',
+  paginationBank: 'BANCO',
   patchbayKicker: '// 02. HARDWARE PATCHBAY',
   patchbayTitle: 'Princípios & Stack',
   principles: [

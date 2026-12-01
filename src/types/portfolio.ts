@@ -89,6 +89,9 @@ export interface UiCopy {
   insertLabel: string;
   pluggedLabel: string;
   trayLabel: string;
+  paginationPrev: string;
+  paginationNext: string;
+  paginationBank: string;
   patchbayKicker: string;
   patchbayTitle: string;
   principles: PrincipleItem[];
