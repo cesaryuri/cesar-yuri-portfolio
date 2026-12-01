@@ -1,6 +1,5 @@
 import { FileDown, Moon, Sun } from 'lucide-react';
-import { Lang, UI_COPY } from '../data/portfolio';
-import { Theme } from '../hooks/usePreferences';
+import { Lang, Theme, UI_COPY } from '../data/portfolio';
 
 interface Props {
   lang: Lang;
