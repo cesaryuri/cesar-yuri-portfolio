@@ -109,7 +109,7 @@ export function CartridgeBay({
             </div>
           </div>
 
-          <div className="reader-body">
+          <div className="reader-body cartridge-insert-anim" key={activeProject.id}>
             <div>
               <div className="reader-meta-row">
                 <span
