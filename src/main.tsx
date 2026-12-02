@@ -7,6 +7,7 @@ import './styles/console.css';
 import './styles/cartridge.css';
 import './styles/sections.css';
 import './styles/modal.css';
+import './styles/shell.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

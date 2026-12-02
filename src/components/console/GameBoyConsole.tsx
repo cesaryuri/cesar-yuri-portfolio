@@ -1,6 +1,7 @@
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../../data/portfolio';
 import { useCardTilt3D } from '../../hooks/useCardTilt3D';
 import { useConsoleState } from '../../hooks/useConsoleState';
+import { KonamiToken } from '../../hooks/useKonamiCode';
 import { ConsoleControls } from './ConsoleControls';
 import { ConsoleScreen } from './ConsoleScreen';
 
@@ -13,6 +14,7 @@ interface Props {
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
   onJumpToTray: () => void;
+  onKonamiInput?: (token: KonamiToken) => void;
 }
 
 export function GameBoyConsole({
@@ -24,6 +26,7 @@ export function GameBoyConsole({
   onCycleModule,
   onOpenCase,
   onJumpToTray,
+  onKonamiInput,
 }: Props) {
   const {
     displayedProject,
@@ -73,7 +76,11 @@ export function GameBoyConsole({
           {displayedProject && meta ? (
             <button
               type="button"
-              className={`gb-top-cartridge gb-top-cartridge-ejectable motion-${motion}`}
+              className={`gb-top-cartridge gb-top-cartridge-ejectable motion-${motion} ${
+                displayedProject.shellColor && displayedProject.shellColor !== 'default'
+                  ? `cartridge-shell-${displayedProject.shellColor}`
+                  : ''
+              }`}
               onClick={onEjectProject}
               title={
                 lang === 'pt'
@@ -87,14 +94,21 @@ export function GameBoyConsole({
                   <span />
                   <span />
                 </div>
-                <span className="gb-top-oval">▲ EJECT</span>
+                <span className="gb-top-oval">
+                  {displayedProject.isSecret ? 'GOLD PAK' : 'CY-16 PAK'}
+                </span>
                 <span className="gb-top-code">{displayedProject.code}</span>
               </div>
               <div
                 className="gb-top-cart-sticker"
-                style={{ background: meta.colorVar }}
+                style={
+                  displayedProject.isSecret
+                    ? { background: 'var(--mod-lab)', color: '#181816' }
+                    : { background: meta.colorVar }
+                }
               >
-                {meta.code} · {displayedProject.title[lang]}
+                {displayedProject.isSecret ? 'SYS' : meta.code} ·{' '}
+                {displayedProject.title[lang]}
               </div>
             </button>
           ) : (
@@ -149,11 +163,30 @@ export function GameBoyConsole({
           />
 
           <ConsoleControls
-            onUp={() => cycleProject(-1)}
-            onDown={() => cycleProject(1)}
-            onLeftRight={toggleScreenMode}
-            onPressA={pressA}
-            onPressB={pressB}
+            onUp={() => {
+              onKonamiInput?.('up');
+              cycleProject(-1);
+            }}
+            onDown={() => {
+              onKonamiInput?.('down');
+              cycleProject(1);
+            }}
+            onLeft={() => {
+              onKonamiInput?.('left');
+              toggleScreenMode();
+            }}
+            onRight={() => {
+              onKonamiInput?.('right');
+              toggleScreenMode();
+            }}
+            onPressA={() => {
+              onKonamiInput?.('a');
+              pressA();
+            }}
+            onPressB={() => {
+              onKonamiInput?.('b');
+              pressB();
+            }}
             onPressSelect={pressSelect}
             onPressStart={pressStart}
           />

@@ -1,0 +1,387 @@
+/* CY-00 // SHELL.ROM Diagnostic Terminal & Secret Unlock Toast */
+
+.shell-card {
+  width: 100%;
+  max-width: 740px;
+  max-height: 86vh;
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--shadow-hard);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-top {
+  background: var(--bg-slot);
+  color: #f4f3ee;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--border-hard);
+  flex-shrink: 0;
+}
+
+.shell-top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shell-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--mod-lab);
+  color: #181816;
+  border: 1.5px solid #000000;
+  flex-shrink: 0;
+}
+
+.shell-top-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shell-screen-wrap {
+  padding: 14px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.shell-screen {
+  width: 100%;
+  min-height: 340px;
+  max-height: 54vh;
+  background: var(--screen-bg);
+  border: 3px solid var(--screen-border);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shell-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--screen-border) transparent;
+}
+
+.shell-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.shell-line-system {
+  color: var(--screen-muted);
+}
+
+.shell-line-input {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.shell-line-output {
+  color: var(--screen-text);
+}
+
+.shell-line-accent {
+  color: var(--screen-gold);
+  font-weight: 700;
+}
+
+.shell-line-error {
+  color: #ff7b6b;
+}
+
+.shell-prompt-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.28);
+  border-top: 1.5px dashed rgba(220, 230, 255, 0.22);
+}
+
+.shell-prompt-prefix {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--screen-gold);
+  flex-shrink: 0;
+}
+
+.shell-prompt-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.shell-prompt-input::placeholder {
+  color: rgba(220, 230, 255, 0.38);
+}
+
+.shell-footer {
+  padding: 10px 16px;
+  background: var(--bg-shell);
+  border-top: 2px solid var(--border-hard);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.shell-footer-label {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--text-muted);
+}
+
+.shell-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shell-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-hard);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.shell-chip:hover {
+  background: var(--mod-lab);
+  color: #181816;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+/* Secret Unlocked Diagnostic Cartridge Pill in Filter Bar */
+.filter-btn-secret {
+  background: var(--mod-lab-soft);
+  color: var(--text-primary);
+  border-color: var(--mod-lab);
+  font-weight: 700;
+}
+
+.filter-btn-secret.active {
+  background: var(--mod-lab);
+  color: #181816;
+  border-color: var(--border-hard);
+}
+
+/* Collector-Edition N64 / GBC Colored Cartridge Shells
+   Each color overrides only the local --cart-* tokens, so front face,
+   3D side/bottom extrusion, label recess, ribs, oval & Game Boy top slot
+   all stay 100% color-matched without !important hacks. */
+
+.cartridge-shell-gold {
+  --cart-hi: #ebd06a;
+  --cart-mid: #c89b2b;
+  --cart-lo: #8d6812;
+  --cart-recess: #9e7616;
+  --cart-seam: rgba(43, 33, 8, 0.36);
+  --cart-rib: rgba(43, 33, 8, 0.42);
+  --cart-ink: #2b2108;
+  --cart-border: #2b2108;
+}
+
+.cartridge-shell-orange {
+  --cart-hi: #f27435;
+  --cart-mid: #d9521e;
+  --cart-lo: #98320c;
+  --cart-recess: #aa3a11;
+  --cart-seam: rgba(42, 20, 9, 0.36);
+  --cart-rib: rgba(42, 20, 9, 0.44);
+  --cart-ink: rgba(255, 245, 238, 0.92);
+  --cart-border: #2a1409;
+}
+
+.cartridge-shell-red {
+  --cart-hi: #dc4c4c;
+  --cart-mid: #b82c2c;
+  --cart-lo: #7e1919;
+  --cart-recess: #8f1f1f;
+  --cart-seam: rgba(42, 12, 12, 0.38);
+  --cart-rib: rgba(42, 12, 12, 0.45);
+  --cart-ink: rgba(255, 244, 244, 0.92);
+  --cart-border: #2a0c0c;
+}
+
+.cartridge-shell-blue {
+  --cart-hi: #4f7fe0;
+  --cart-mid: #2e59b5;
+  --cart-lo: #1b3878;
+  --cart-recess: #23458f;
+  --cart-seam: rgba(14, 28, 58, 0.38);
+  --cart-rib: rgba(14, 28, 58, 0.46);
+  --cart-ink: rgba(240, 246, 255, 0.92);
+  --cart-border: #0e1c3a;
+}
+
+.cartridge-shell-green {
+  --cart-hi: #43a36f;
+  --cart-mid: #277f51;
+  --cart-lo: #175233;
+  --cart-recess: #1e6540;
+  --cart-seam: rgba(12, 38, 24, 0.38);
+  --cart-rib: rgba(12, 38, 24, 0.46);
+  --cart-ink: rgba(238, 255, 245, 0.92);
+  --cart-border: #0c2618;
+}
+
+.cartridge-shell-yellow {
+  --cart-hi: #f2d356;
+  --cart-mid: #d4ac24;
+  --cart-lo: #98770e;
+  --cart-recess: #ac8713;
+  --cart-seam: rgba(43, 34, 7, 0.35);
+  --cart-rib: rgba(43, 34, 7, 0.42);
+  --cart-ink: #2b2207;
+  --cart-border: #2b2207;
+}
+
+.cartridge-shell-translucent {
+  --cart-hi: rgba(164, 178, 198, 0.78);
+  --cart-mid: rgba(110, 124, 146, 0.82);
+  --cart-lo: rgba(68, 80, 98, 0.88);
+  --cart-recess: rgba(62, 74, 92, 0.86);
+  --cart-seam: rgba(20, 26, 36, 0.38);
+  --cart-rib: rgba(20, 26, 36, 0.48);
+  --cart-ink: rgba(242, 246, 252, 0.9);
+  --cart-border: #202630;
+  backdrop-filter: blur(4px);
+}
+
+.gold-label {
+  background: var(--screen-bg);
+  color: var(--screen-text);
+  border-color: #2b2108;
+}
+
+.gold-label-banner {
+  background: linear-gradient(90deg, #c89b2b, #e7c65a);
+  color: #181816;
+}
+
+.gold-title {
+  color: #ffffff;
+}
+
+.gold-desc {
+  color: var(--screen-muted);
+}
+
+.gold-footer-row {
+  border-top-color: rgba(220, 230, 255, 0.18);
+  color: var(--screen-gold);
+}
+
+.gold-open-link {
+  color: #f3d26b;
+}
+
+.gold-triangle {
+  border-top-color: rgba(43, 33, 8, 0.55);
+}
+
+/* Discreet PCB-engraved Konami Code Serigraphy Clues (Pages 01–04) */
+.pcb-clue {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  opacity: 0.45;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.pcb-clue:hover {
+  opacity: 0.85;
+}
+
+.pcb-clue-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.pcb-clue-screen {
+  color: var(--screen-muted);
+  opacity: 0.42;
+}
+
+.pcb-clue-screen:hover {
+  opacity: 0.82;
+}
+
+/* Secret Unlock Toast */
+.secret-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--bg-slot);
+  color: #f4f3ee;
+  border: 2px solid var(--mod-lab);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  animation: toastSlideIn 0.25s ease-out;
+}
+
+.secret-toast-star {
+  color: var(--mod-lab);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

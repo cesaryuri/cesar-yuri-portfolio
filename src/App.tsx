@@ -1,7 +1,18 @@
-import { useState } from 'react';
-import { MODULE_ORDER, ModuleId, PROJECTS, ProjectCartridge } from './data/portfolio';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  CartridgeShellColor,
+  MODULE_ORDER,
+  ModuleId,
+  PROJECTS,
+  ProjectCartridge,
+  SECRET_SHELL_ID,
+  SECRET_SHELL_PROJECT,
+  TrayFilter,
+} from './data/portfolio';
 import { usePreferences } from './hooks/usePreferences';
 import { usePageNavigation } from './hooks/usePageNavigation';
+import { useKonamiCode } from './hooks/useKonamiCode';
+import { defaultStorage } from './services/storage';
 import { TopBar } from './components/TopBar';
 import { HeroConsole } from './components/HeroConsole';
 import { CartridgeBay } from './components/CartridgeBay';
@@ -10,33 +21,116 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { ExpansionPaks } from './components/ExpansionPaks';
 import { IoPortsFooter } from './components/IoPortsFooter';
 import { CaseModal } from './components/CaseModal';
+import { ShellModal } from './components/ShellModal';
 import { PageNavigator } from './components/ui/PageNavigator';
+
+const SHELL_UNLOCK_KEY = 'cy-shell-unlocked';
+const SHELL_COLORS_KEY = 'cy-shell-colors';
+
+function loadShellOverrides(): Record<string, CartridgeShellColor> {
+  try {
+    const raw = defaultStorage.getItem(SHELL_COLORS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, CartridgeShellColor>) : {};
+  } catch {
+    return {};
+  }
+}
 
 export function App() {
   const { lang, setLang, theme, setTheme } = usePreferences();
   const { activePage, currentIndex, totalPages, goToPage, goPrev, goNext } =
     usePageNavigation();
 
-  const [filter, setFilter] = useState<'all' | ModuleId>('all');
+  const [filter, setFilter] = useState<TrayFilter>('all');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
+  const [shellUnlocked, setShellUnlocked] = useState<boolean>(
+    () => defaultStorage.getItem(SHELL_UNLOCK_KEY) === '1'
+  );
+  const [shellOverrides, setShellOverrides] = useState<Record<string, CartridgeShellColor>>(
+    loadShellOverrides
+  );
+  const [isShellOpen, setIsShellOpen] = useState(false);
+  const [showUnlockToast, setShowUnlockToast] = useState(false);
+
+  const projectsWithColors = useMemo(
+    () =>
+      PROJECTS.map((p) =>
+        shellOverrides[p.id] ? { ...p, shellColor: shellOverrides[p.id] } : p
+      ),
+    [shellOverrides]
+  );
+
+  // Single source of truth for modal body scroll lock (prevents modal-to-modal lock bugs)
+  useEffect(() => {
+    document.body.style.overflow = modalProject || isShellOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [modalProject, isShellOpen]);
+
+  const handleUnlockShell = useCallback(() => {
+    setShellUnlocked(true);
+    defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
+    setFilter('secret');
+    setActiveProjectId(SECRET_SHELL_ID);
+    setShowUnlockToast(true);
+    setModalProject(null);
+    setIsShellOpen(true);
+    window.setTimeout(() => setShowUnlockToast(false), 4000);
+  }, []);
+
+  const handleLockShell = useCallback(() => {
+    setShellUnlocked(false);
+    defaultStorage.setItem(SHELL_UNLOCK_KEY, '0');
+    setFilter((prev) => (prev === 'secret' ? 'all' : prev));
+    setActiveProjectId((prev) => (prev === SECRET_SHELL_ID ? null : prev));
+  }, []);
+
+  const handlePaintCartridge = useCallback(
+    (projectId: string | 'reset', color?: CartridgeShellColor) => {
+      if (projectId === 'reset') {
+        setShellOverrides({});
+        defaultStorage.setItem(SHELL_COLORS_KEY, '{}');
+        return;
+      }
+      if (!color) return;
+      setShellOverrides((prev) => {
+        const next = { ...prev, [projectId]: color };
+        defaultStorage.setItem(SHELL_COLORS_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    []
+  );
+
+  const { pushInput: pushKonamiInput } = useKonamiCode(handleUnlockShell);
 
   const filteredProjects =
-    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
+    filter === 'all' || filter === 'secret'
+      ? projectsWithColors
+      : projectsWithColors.filter((p) => p.module === filter);
 
-  const activeProject = activeProjectId
-    ? PROJECTS.find((p) => p.id === activeProjectId) ?? null
-    : null;
+  const activeProject =
+    activeProjectId === SECRET_SHELL_ID
+      ? SECRET_SHELL_PROJECT
+      : activeProjectId
+        ? projectsWithColors.find((p) => p.id === activeProjectId) ?? null
+        : null;
+
+  const handleOpenCase = useCallback((proj: ProjectCartridge) => {
+    if (proj.isSecret || proj.id === SECRET_SHELL_ID) {
+      setIsShellOpen(true);
+      return;
+    }
+    setModalProject(proj);
+  }, []);
 
   const handleCycleModule = () => {
-    const cycle: ('all' | ModuleId)[] = ['all', ...MODULE_ORDER];
-    const nextFilter = cycle[(cycle.indexOf(filter) + 1) % cycle.length];
+    const cycle: TrayFilter[] = ['all', ...MODULE_ORDER];
+    const idx = cycle.indexOf(filter);
+    const nextFilter = cycle[(idx + 1) % cycle.length];
     setFilter(nextFilter);
-    const nextList =
-      nextFilter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.module === nextFilter);
-    if (nextList[0]) setActiveProjectId(nextList[0].id);
   };
 
   const handleSelectModuleFromStack = (modId: ModuleId) => {
@@ -80,16 +174,20 @@ export function App() {
               onSelectProject={setActiveProjectId}
               onEjectProject={() => setActiveProjectId(null)}
               onCycleModule={handleCycleModule}
-              onOpenCase={setModalProject}
+              onOpenCase={handleOpenCase}
+              onKonamiInput={pushKonamiInput}
             />
             <CartridgeBay
               lang={lang}
+              projects={projectsWithColors}
               filter={filter}
               onChangeFilter={setFilter}
               activeProjectId={activeProjectId}
               onSelectProject={setActiveProjectId}
               onEjectProject={() => setActiveProjectId(null)}
-              onOpenModal={setModalProject}
+              onOpenModal={handleOpenCase}
+              shellUnlocked={shellUnlocked}
+              onOpenShell={() => setIsShellOpen(true)}
             />
           </>
         )}
@@ -125,6 +223,32 @@ export function App() {
           modalIndex >= 0 ? `${modalIndex + 1} / ${PROJECTS.length}` : undefined
         }
       />
+
+      <ShellModal
+        isOpen={isShellOpen}
+        lang={lang}
+        theme={theme}
+        onClose={() => setIsShellOpen(false)}
+        onOpenProject={(proj) => {
+          setActiveProjectId(proj.id);
+          setModalProject(proj);
+        }}
+        onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        onToggleLang={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+        onPaintCartridge={handlePaintCartridge}
+        onLockShell={handleLockShell}
+      />
+
+      {showUnlockToast && (
+        <div className="secret-toast" role="status" aria-live="polite">
+          <span className="secret-toast-star">★</span>
+          <span>
+            {lang === 'pt'
+              ? 'CARTUCHO SECRETO DESBLOQUEADO · CY-00 // SHELL.ROM'
+              : 'SECRET ROM UNLOCKED · CY-00 // SHELL.ROM'}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

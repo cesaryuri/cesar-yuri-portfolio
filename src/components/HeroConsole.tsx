@@ -6,6 +6,7 @@ import {
   UI_COPY,
 } from '../data/portfolio';
 import { GameBoyConsole } from './console/GameBoyConsole';
+import { KonamiToken } from '../hooks/useKonamiCode';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,7 @@ interface Props {
   onEjectProject: () => void;
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
+  onKonamiInput?: (token: KonamiToken) => void;
 }
 
 export function HeroConsole({
@@ -25,6 +27,7 @@ export function HeroConsole({
   onEjectProject,
   onCycleModule,
   onOpenCase,
+  onKonamiInput,
 }: Props) {
   const copy = UI_COPY[lang];
   const activeMeta = activeProject ? MODULES_META[activeProject.module] : null;
@@ -50,14 +53,22 @@ export function HeroConsole({
             {activeProject && activeMeta ? (
               <div
                 className="hero-active-pak"
-                style={{ borderLeftColor: activeMeta.colorVar }}
+                style={{
+                  borderLeftColor: activeProject.isSecret
+                    ? 'var(--mod-lab)'
+                    : activeMeta.colorVar,
+                }}
               >
                 <div className="hero-active-pak-top">
                   <span
                     className="mod-code-pill"
-                    style={{ background: activeMeta.colorVar }}
+                    style={
+                      activeProject.isSecret
+                        ? { background: 'var(--mod-lab)', color: '#181816' }
+                        : { background: activeMeta.colorVar }
+                    }
                   >
-                    {activeProject.code} · {activeMeta.code}
+                    {activeProject.code} · {activeProject.isSecret ? 'SYS' : activeMeta.code}
                   </span>
                   <span className="hero-active-pak-badge">
                     {activeProject.badge[lang]}
@@ -70,11 +81,21 @@ export function HeroConsole({
                   <button
                     type="button"
                     className="hw-btn hw-btn-primary hw-btn-sm"
-                    style={{ background: activeMeta.colorVar }}
+                    style={
+                      activeProject.isSecret
+                        ? { background: 'var(--mod-lab)', color: '#181816' }
+                        : { background: activeMeta.colorVar }
+                    }
                     onClick={() => onOpenCase(activeProject)}
                   >
                     <span>▶</span>
-                    <span>{copy.inspectCase}</span>
+                    <span>
+                      {activeProject.isSecret
+                        ? lang === 'pt'
+                          ? 'ABRIR TERMINAL'
+                          : 'OPEN SHELL'
+                        : copy.inspectCase}
+                    </span>
                   </button>
                   <button
                     type="button"
@@ -154,6 +175,7 @@ export function HeroConsole({
             onCycleModule={onCycleModule}
             onOpenCase={onOpenCase}
             onJumpToTray={jumpToTray}
+            onKonamiInput={onKonamiInput}
           />
         </div>
       </div>

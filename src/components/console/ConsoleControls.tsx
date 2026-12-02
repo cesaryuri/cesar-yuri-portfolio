@@ -1,7 +1,8 @@
 interface Props {
   onUp: () => void;
   onDown: () => void;
-  onLeftRight: () => void;
+  onLeft: () => void;
+  onRight: () => void;
   onPressA: () => void;
   onPressB: () => void;
   onPressSelect: () => void;
@@ -11,7 +12,8 @@ interface Props {
 export function ConsoleControls({
   onUp,
   onDown,
-  onLeftRight,
+  onLeft,
+  onRight,
   onPressA,
   onPressB,
   onPressSelect,
@@ -42,7 +44,7 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-left"
             aria-label="Toggle screen mode"
-            onClick={onLeftRight}
+            onClick={onLeft}
           >
             ◀
           </button>
@@ -50,7 +52,7 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-right"
             aria-label="Toggle screen mode"
-            onClick={onLeftRight}
+            onClick={onRight}
           >
             ▶
           </button>
