@@ -30,7 +30,6 @@ export function ConsoleScreen({
 }: Props) {
   const meta = project ? MODULES_META[project.module] : null;
   const copy = UI_COPY[lang];
-  const isEmptyStandby = !project;
 
   return (
     <div className="gb-bezel">
@@ -57,13 +56,25 @@ export function ConsoleScreen({
         >
           <div className="gb-lcd-glare" aria-hidden="true" />
 
-          {isEmptyStandby ? (
+          {!isPoweredOn ? (
+            <button
+              type="button"
+              className="gb-poweroff-screen"
+              onClick={onPowerOn}
+              title={lang === 'pt' ? 'Ligar console' : 'Power on console'}
+            >
+              <span className="gb-off-title">SYSTEM STANDBY</span>
+              <span className="gb-off-hint">
+                {lang === 'pt' ? 'FLIP ON PARA LIGAR' : 'FLIP ON TO POWER UP'}
+              </span>
+            </button>
+          ) : !project ? (
             <div className="gb-empty-standby">
               <span className="gb-empty-badge">NO CARTRIDGE</span>
               <p className="gb-empty-text">
                 {lang === 'pt'
-                  ? 'Clique em um cartucho na bandeja abaixo para ligar o console e explorar o projeto.'
-                  : 'Click any cartridge in the tray below to power on the console and inspect the project.'}
+                  ? 'Encaixe um cartucho na bandeja abaixo para iniciar o projeto.'
+                  : 'Insert a cartridge from the tray below to boot the project.'}
               </p>
               <div className="gb-empty-actions">
                 <button
@@ -73,35 +84,20 @@ export function ConsoleScreen({
                 >
                   {lang === 'pt' ? '▶ VER CARTUCHOS ↓' : '▶ BROWSE CARTRIDGES ↓'}
                 </button>
-                <button
-                  type="button"
-                  className="gb-empty-subbtn"
-                  onClick={onPowerOn}
-                >
-                  {lang === 'pt' ? 'ou ligar [ON]' : 'or power [ON]'}
-                </button>
               </div>
             </div>
-          ) : !isPoweredOn ? (
-            <button
-              type="button"
-              className="gb-poweroff-screen"
-              onClick={onPowerOn}
-              title={lang === 'pt' ? 'Ligar console' : 'Power on console'}
-            >
-              <span className="gb-off-title">SYSTEM STANDBY</span>
-              <span className="gb-off-hint">
-                {lang === 'pt' ? 'FLIP ON OU APERTE [A]' : 'FLIP ON OR PRESS [A]'}
-              </span>
-            </button>
           ) : (
             <>
               <div className="screen-header">
                 <span>
-                  {project.code} · {projectIndex + 1}/{totalProjects}
+                  {project.isSecret
+                    ? `${project.code} · GOLD`
+                    : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
                 </span>
                 <span>
-                  {isBooting ? 'BOOTING...' : `${meta?.code} · [A]`}
+                  {isBooting
+                    ? 'BOOTING...'
+                    : `${project.isSecret ? 'SYS' : meta?.code} · [A]`}
                 </span>
               </div>
 
@@ -122,7 +118,13 @@ export function ConsoleScreen({
                   <div className="gb-lcd-bottom-row">
                     <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
                       <span>▶</span>
-                      <span>{copy.inspectCase} [A]</span>
+                      <span>
+                        {project.isSecret
+                          ? lang === 'pt'
+                            ? 'ABRIR TERMINAL [A]'
+                            : 'OPEN SHELL [A]'
+                          : `${copy.inspectCase} [A]`}
+                      </span>
                     </button>
                     <span className="gb-lcd-page-ind">◀ 1/2 ▶</span>
                   </div>
