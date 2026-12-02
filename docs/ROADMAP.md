@@ -40,13 +40,20 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] **7.1 — Onboarding "Sem Cartucho / Standby":** console inicia desligado e sem cartucho no topo, fluxo de ejeção + slot vazio na bandeja, cavidade `B/A` fiel ao Game Boy e paginação interna `1/2` no LCD
 - [x] **7.2 — Navegação mais clara (Desktop & Mobile):** TopBar enxuto com `Home` + `Contato` + `CV.PDF` e Dock flutuante inferior no estilo clássico `PageNavigator`
 
-## Frente 8 — Cartucho Especial de Sistema & Easter Eggs *(Personalidade & Brilho)*
-- [ ] **8.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial estilo *Diagnostic / GameShark* que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `guide`, `open cy-01`, `zelda`, `chrono`, `clear`)
-- [ ] **8.2 — Segredos de dev apaixonado:** Konami Code no D-Pad/teclado e referências sutis a *Zelda* / *Chrono Trigger* / *SNES* sem poluir a interface profissional
+## Frente 8 — Padronização Visual (3 Camadas) & UX das Telas *(Em andamento)*
+> Regra de superfícies: Bancada (`--bg-chassis`) → Carcaça de Hardware (`--bg-shell`) → Folha/Etiqueta de Leitura (`--bg-surface`).
+- [x] **8.1 — `CaseModal`:** corrigir scrollbar (scroll só no miolo, header/footer fixos, travar scroll do `body`), moldura em carcaça `--bg-shell` e `Contexto + Resultados` em 2 colunas
+- [ ] **8.2 — Página 02 (`Stack & Log`):** padronizar `Patchbay` nas 3 camadas, atalho direto de cada módulo da stack para os projetos filtrados e tags de impacto no `Quest Log`
+- [ ] **8.3 — Página 03 (`Bancada / Lab`):** remover faixa recortada `.lab-band`, dar acabamento de Expansion Paks físicos e harmonizar `Off-Duty`
+- [ ] **8.4 — Página 04 (`Contato / I/O Ports`):** moldura estilo painel traseiro de console (`I/O_BACKPANEL`) + resumo prático para recrutadores
 
-## Frente 9 — Conteúdo Real, SEO & Publicação *(Lançamento)*
-- [ ] **9.1 — Links reais dos projetos:** URLs específicas de cada repositório, artigo ou demo em `src/data/projects/{ai,backend,embedded}.ts`
-- [ ] **9.2 — Mídia real nos Cases (`ProjectMediaFrame`):** adicionar fotos/prints reais em `public/projects/` (PCB do Li-Fi, robô na RCX 2024, telas dos agentes de IA)
-- [ ] **9.3 — `CV.PDF` real:** colocar currículo em `public/` e ligar no botão `CV.PDF` do TopBar e Contato
-- [ ] **9.4 — Favicon & Open Graph:** favicon retrô + meta tags `og:title` / `og:description` para preview bonito no LinkedIn e WhatsApp
-- [ ] **9.5 — Release:** Pull Request `develop → main` e deploy em produção (Vercel / Netlify / GitHub Pages)
+## Frente 9 — Cartucho Especial de Sistema & Easter Eggs *(Penúltima)*
+- [ ] **9.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial estilo *Diagnostic / GameShark* que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `guide`, `open cy-01`, `zelda`, `chrono`, `clear`)
+- [ ] **9.2 — Segredos de dev apaixonado:** Konami Code no D-Pad/teclado e referências sutis a *Zelda* / *Chrono Trigger* / *SNES* sem poluir a interface profissional
+
+## Frente 10 — Conteúdo Real, SEO & Publicação *(Última — Faxina & Produção)*
+- [ ] **10.1 — Links reais dos projetos:** URLs específicas de cada repositório, artigo ou demo em `src/data/projects/{ai,backend,embedded}.ts`
+- [ ] **10.2 — Mídia real nos Cases (`ProjectMediaFrame`):** adicionar fotos/prints reais em `public/projects/` (PCB do Li-Fi, robô na RCX 2024, telas dos agentes de IA)
+- [ ] **10.3 — `CV.PDF` real:** colocar currículo em `public/` e ligar no botão `CV.PDF` do TopBar e Contato
+- [ ] **10.4 — Favicon & Open Graph:** favicon retrô + meta tags `og:title` / `og:description` para preview bonito no LinkedIn e WhatsApp
+- [ ] **10.5 — Release:** Pull Request `develop → main` e deploy em produção (Vercel / Netlify / GitHub Pages)
