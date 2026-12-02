@@ -1,5 +1,8 @@
-import { FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/portfolio';
+
+const EMAIL_ADDRESS = 'cesaryurisam@gmail.com';
 
 interface Props {
   lang: Lang;
@@ -7,6 +10,17 @@ interface Props {
 
 export function IoPortsFooter({ lang }: Props) {
   const copy = UI_COPY[lang];
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+    }
+  };
 
   return (
     <footer id="contato" className="section">
@@ -20,17 +34,36 @@ export function IoPortsFooter({ lang }: Props) {
           </h2>
           <p className="section-sub">{copy.contactSub}</p>
 
+          <div className="availability-strip">
+            <span className="led led-online" />
+            <span>
+              {lang === 'pt'
+                ? 'Estágio ou Desenvolvedor Júnior · Remoto ou Pernambuco (PE) · IA Aplicada, Backend & IoT'
+                : 'Internship or Junior Engineer · Remote or Pernambuco (BR) · Applied AI, Backend & IoT'}
+            </span>
+          </div>
+
           <div className="io-ports-grid">
-            <a
-              href="mailto:cesaryurisam@gmail.com"
+            <button
+              type="button"
+              onClick={handleCopyEmail}
               className="io-port-btn primary"
+              style={{ textAlign: 'left' }}
             >
-              <Mail size={18} />
+              {copied ? <Check size={18} /> : <Copy size={18} />}
               <div className="io-port-meta">
-                <span className="io-port-code">[PORT 01 · USB-C]</span>
-                <span className="io-port-name">Email</span>
+                <span className="io-port-code">[PORT 01 · EMAIL]</span>
+                <span className="io-port-name">
+                  {copied
+                    ? lang === 'pt'
+                      ? 'Copiado!'
+                      : 'Copied!'
+                    : lang === 'pt'
+                      ? 'Copiar E-mail'
+                      : 'Copy Email'}
+                </span>
               </div>
-            </a>
+            </button>
 
             <a
               href="https://www.linkedin.com/in/cesaryuri"
@@ -58,19 +91,26 @@ export function IoPortsFooter({ lang }: Props) {
               </div>
             </a>
 
-            <a href="#contato" className="io-port-btn">
-              <FileDown size={18} />
+            <a href={`mailto:${EMAIL_ADDRESS}`} className="io-port-btn">
+              <Mail size={18} />
               <div className="io-port-meta">
-                <span className="io-port-code">[PORT 04 · ROM]</span>
-                <span className="io-port-name">CV.pdf ↓</span>
+                <span className="io-port-code">[PORT 04 · MAILTO]</span>
+                <span className="io-port-name">
+                  {lang === 'pt' ? 'Abrir E-mail' : 'Send Email'} ↗
+                </span>
               </div>
             </a>
+          </div>
+
+          <div className="cv-hint-row">
+            <FileDown size={14} />
+            <span>{EMAIL_ADDRESS}</span>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>{copy.footerNote}</span>
-          <span>CY-SNES26 // LIGHT &amp; DARK MODULAR BUILD</span>
+          <span>CY-GB26 // LIGHT &amp; MATTE DARK BUILD</span>
         </div>
       </div>
     </footer>

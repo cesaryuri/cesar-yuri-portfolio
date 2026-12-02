@@ -1,10 +1,10 @@
-import { Lang, MODULES_META, ModuleId, UI_COPY } from '../data/portfolio';
+import { Lang, MODULE_ORDER, MODULES_META, UI_COPY } from '../data/portfolio';
+import { SectionHeader } from './ui/SectionHeader';
+import { StackPills } from './ui/StackPills';
 
 interface Props {
   lang: Lang;
 }
-
-const MODS: ModuleId[] = ['mod-01', 'mod-02', 'mod-03'];
 
 export function PatchbaySection({ lang }: Props) {
   const copy = UI_COPY[lang];
@@ -12,17 +12,13 @@ export function PatchbaySection({ lang }: Props) {
   return (
     <section id="patchbay" className="section">
       <div className="container">
-        <div className="section-header">
-          <div className="section-kicker-row">
-            <span className="section-kicker">{copy.patchbayKicker}</span>
-            <span className="section-line" />
-            <span className="serigraphy">I/O MATRIX // SIGNAL INTEGRITY</span>
-          </div>
-          <h2 className="section-title">{copy.patchbayTitle}</h2>
-        </div>
+        <SectionHeader
+          kicker={copy.patchbayKicker}
+          serigraphy="I/O MATRIX // SIGNAL INTEGRITY"
+          title={copy.patchbayTitle}
+        />
 
         <div className="patchbay-grid">
-          {/* Left: 3-Channel Hardware Rack */}
           <div className="rack-panel">
             <div className="rack-header">
               <span>ENGINEERING_PRINCIPLES // 3 CHANNELS</span>
@@ -42,13 +38,12 @@ export function PatchbaySection({ lang }: Props) {
             ))}
           </div>
 
-          {/* Right: Technical Stack Datasheet */}
           <div className="rack-panel">
             <div className="rack-header">
               <span>MODULE_SPECS // STACK DATASHEET</span>
               <span>REV.26</span>
             </div>
-            {MODS.map((modId) => {
+            {MODULE_ORDER.map((modId) => {
               const meta = MODULES_META[modId];
               return (
                 <div className="stack-row" key={modId}>
@@ -59,13 +54,7 @@ export function PatchbaySection({ lang }: Props) {
                     </span>
                     <span className="stack-mod-name">{meta.shortName[lang]}</span>
                   </div>
-                  <div className="stack-list" style={{ marginBottom: 0 }}>
-                    {meta.stack.map((tech) => (
-                      <span className="stack-pill" key={tech}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <StackPills items={meta.stack} compact />
                 </div>
               );
             })}

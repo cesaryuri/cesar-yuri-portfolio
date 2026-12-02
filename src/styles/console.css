@@ -1,0 +1,888 @@
+.hero {
+  padding: 46px 0 42px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: var(--bg-shell);
+  border: 1px solid var(--border-hard);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.2vw, 22px);
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.hero-bio {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.hero-text-link {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 6px 4px;
+}
+
+.hero-active-pak {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  border-left: 5px solid var(--mod-ai);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  margin-bottom: 18px;
+  max-width: 520px;
+}
+
+.hero-active-pak-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hero-active-pak-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.hero-active-pak-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-active-pak-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tray-section {
+  padding-top: 24px;
+}
+
+/* ==========================================================================
+   3D GAME BOY COLOR CONSOLE STAGE
+   ========================================================================== */
+.gb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1100px;
+}
+
+/* Unified 3D Rigid Body: Plugged Cartridge + Game Boy Move Together */
+.gb-unit-3d {
+  width: 100%;
+  max-width: 424px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform: rotateY(-3.5deg) rotateX(1.8deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gb-unit-3d:hover {
+  transform: rotateY(-1deg) rotateX(0.6deg) translateY(-2px);
+}
+
+/* Top Physical Game Boy Cartridge (Matches Cartridge3D Depth & Bevel) */
+.gb-top-cartridge-bay {
+  width: 288px;
+  height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.gb-top-cartridge {
+  width: 268px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    var(--bg-shell-highlight) 0%,
+    var(--bg-shell) 55%,
+    var(--bg-shell-shadow) 100%
+  );
+  border: 2px solid var(--border-hard);
+  border-bottom: none;
+  border-radius: 10px 22px 0 0;
+  padding: 9px 26px 12px 11px;
+  box-shadow:
+    4px 0 0 var(--bg-shell-shadow),
+    7px 2px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 3px 0 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateY(10px);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+/* Exact same inner corner notch geometry as Cartridge3D in the tray */
+.gb-top-cartridge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(
+    225deg,
+    var(--bg-recessed) 48%,
+    var(--border-hard) 49%,
+    var(--border-hard) 54%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.gb-top-cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gb-top-oval {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+}
+
+.gb-top-code {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.gb-top-cartridge.motion-ejecting {
+  transform: translateY(-30px);
+  opacity: 0.2;
+}
+
+.gb-top-cartridge.motion-inserting {
+  transform: translateY(-16px);
+  opacity: 0.92;
+}
+
+.gb-top-cartridge.motion-seated {
+  transform: translateY(10px);
+  opacity: 1;
+}
+
+.gb-top-cart-ribs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 28px;
+}
+
+.gb-top-cart-ribs span {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+}
+
+.gb-top-cart-sticker {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+/* 3D Game Boy Shell (Signature Rounded Bottom-Right Corner) */
+.gb-shell-3d {
+  width: 100%;
+  max-width: 424px;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    160deg,
+    var(--bg-shell-highlight) 0%,
+    var(--bg-shell) 55%,
+    var(--bg-shell-shadow) 100%
+  );
+  border: 2px solid var(--border-hard);
+  border-radius: 14px 14px 54px 14px;
+  padding: 16px 18px 22px;
+  box-shadow:
+    5px 6px 0 var(--bg-shell-shadow),
+    9px 11px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 3px 0 0 rgba(255, 255, 255, 0.16),
+    inset -4px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.gb-hw-switches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gb-slot-seam {
+  flex: 1;
+  max-width: 170px;
+  height: 4px;
+  background: var(--bg-slot);
+  border-radius: 4px;
+}
+
+.gb-mini-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bg-recessed);
+  border: 1.5px solid var(--border-hard);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-secondary);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  transition: all 0.14s ease;
+}
+
+.gb-mini-switch:hover {
+  color: var(--text-primary);
+}
+
+.gb-switch-knob {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--text-muted);
+  border: 1px solid var(--border-hard);
+  transition: background-color 0.15s ease;
+}
+
+.gb-mini-switch.is-on .gb-switch-knob {
+  background: var(--mod-hw);
+}
+
+.gb-mini-switch.is-dmg .gb-switch-knob {
+  background: #8bac0f;
+}
+
+/* Screen Bezel & Embedded LCD */
+.gb-bezel {
+  background: #232426;
+  border: 2px solid var(--border-hard);
+  border-radius: 10px 10px 28px 10px;
+  padding: 10px 12px 10px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.gb-bezel-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gb-bezel-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mod-ai), var(--mod-be));
+  opacity: 0.7;
+}
+
+.gb-bezel-brand {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: #9e9b93;
+  white-space: nowrap;
+}
+
+.gb-screen-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.gb-battery-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.gb-battery-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mod-ai);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--mod-ai) 65%, transparent);
+}
+
+.gb-battery-led.flash {
+  background: var(--screen-gold);
+}
+
+.gb-battery-led.off {
+  background: #3d3c3a;
+  box-shadow: none;
+}
+
+/* Classic Game Boy DMG-01 Green LCD Palette */
+.gb-lcd.palette-dmg {
+  background: #8bac0f;
+  border-color: #306230;
+  color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .screen-header {
+  color: #0f380f;
+  border-bottom-color: rgba(15, 56, 15, 0.35);
+}
+
+.gb-lcd.palette-dmg .gb-lcd-badge,
+.gb-lcd.palette-dmg .gb-specs-title,
+.gb-lcd.palette-dmg .gb-specs-stack,
+.gb-lcd.palette-dmg .gb-boot-logo,
+.gb-lcd.palette-dmg .gb-boot-sub {
+  color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .gb-specs-desc {
+  color: #1f4b1f;
+}
+
+.gb-lcd.palette-dmg .gb-lcd-cta {
+  color: #0f380f;
+  border-color: #0f380f;
+  background: rgba(15, 56, 15, 0.12);
+}
+
+/* Powered-Off Standby Screen */
+.gb-lcd.powered-off {
+  background: #2e332c;
+  border-color: #1b1e1a;
+}
+
+.gb-poweroff-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.gb-off-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.08em;
+}
+
+.gb-off-hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.gb-battery-text {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: #8c8982;
+}
+
+.console-screen {
+  background: var(--screen-bg);
+  border: 2px solid var(--screen-border);
+  border-radius: 4px;
+  padding: 13px 14px;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  color: var(--screen-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.console-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.gb-lcd.booting {
+  filter: brightness(1.12);
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--screen-green);
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(147, 164, 200, 0.3);
+}
+
+.screen-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.screen-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  color: var(--screen-muted);
+  text-align: left;
+  width: 100%;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.screen-menu-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.screen-cursor {
+  font-family: var(--font-pixel);
+  color: var(--screen-gold);
+  margin-right: 6px;
+  display: inline-block;
+  width: 11px;
+}
+
+.screen-status-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--screen-green);
+}
+
+.gb-boot-splash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.gb-boot-logo {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--screen-gold);
+  letter-spacing: 0.06em;
+}
+
+.gb-boot-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--screen-green);
+}
+
+.gb-specs-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gb-lcd-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--screen-gold);
+  letter-spacing: 0.05em;
+}
+
+.gb-lcd-cta {
+  margin-top: 4px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--screen-green);
+  padding: 4px 8px;
+  border: 1px solid var(--screen-green);
+  border-radius: 3px;
+  background: rgba(105, 184, 122, 0.1);
+}
+
+.gb-lcd-cta:hover {
+  background: rgba(105, 184, 122, 0.22);
+}
+
+.gb-specs-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gb-specs-desc {
+  font-size: 12.5px;
+  color: var(--screen-muted);
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gb-specs-stack {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--screen-gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gb-key-legend {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.gb-bezel-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #b7b4ab;
+}
+
+.gb-color-mark {
+  font-family: var(--font-pixel);
+  font-style: normal;
+  font-size: 9px;
+  color: var(--mod-ai);
+}
+
+/* ==========================================================================
+   GAME BOY CONTROLS: INTERACTIVE D-PAD + 2 BUTTONS (B / A) + SELECT / START
+   ========================================================================== */
+.gb-controls-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 2px 6px 0;
+}
+
+.gb-main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gb-dpad {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #272726;
+  border: 1.5px solid #111110;
+  color: #8f8c84;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 #111110;
+  transition: transform 0.08s ease, color 0.1s ease;
+}
+
+.dpad-btn:hover {
+  color: #ffffff;
+}
+
+.dpad-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.dpad-up { top: 0; left: 28px; border-radius: 4px 4px 0 0; }
+.dpad-down { bottom: 0; left: 28px; border-radius: 0 0 4px 4px; }
+.dpad-left { top: 28px; left: 0; border-radius: 4px 0 0 4px; }
+.dpad-right { top: 28px; right: 0; border-radius: 0 4px 4px 0; }
+
+.dpad-pivot {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 28px;
+  height: 28px;
+  background: #222221;
+  border-radius: 2px;
+}
+
+/* Classic 2 Angled Buttons (B & A) */
+.gb-ab-cluster {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.gb-btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.gb-b-pos { transform: translateY(10px); }
+.gb-a-pos { transform: translateY(-8px); }
+
+.gb-round-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #272726;
+  border: 2px solid #111110;
+  box-shadow: 0 3px 0 #111110, inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  color: #eae6dc;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.gb-round-btn-a {
+  background: var(--mod-ai);
+  color: #ffffff;
+}
+
+.gb-round-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #111110;
+}
+
+.gb-btn-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Lower Strip: Centered SELECT / START + Corner Speaker Slots */
+.gb-lower-strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px 0 2px;
+  min-height: 44px;
+}
+
+.gb-select-start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.gb-pill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: var(--text-muted);
+}
+
+.gb-pill-btn {
+  width: 34px;
+  height: 10px;
+  border-radius: 999px;
+  background: #46443f;
+  border: 1.5px solid var(--border-hard);
+  box-shadow: 0 2px 0 var(--shadow-hard);
+  transform: rotate(-20deg);
+}
+
+.gb-pill-btn:active {
+  transform: rotate(-20deg) translateY(1px);
+  box-shadow: none;
+}
+
+.gb-speaker-slots {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  display: flex;
+  gap: 5px;
+  transform: rotate(-28deg);
+}
+
+.gb-speaker-slots span {
+  width: 4px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Compact Pocket Cartridge Switcher */
+.gb-pocket-paks {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gb-pocket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  color: var(--text-secondary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.gb-pocket-btn:hover {
+  transform: translateY(-1px);
+  color: var(--text-primary);
+}
+
+.gb-pocket-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-chassis);
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gb-unit-3d {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .gb-speaker-slots {
+    display: none;
+  }
+}
