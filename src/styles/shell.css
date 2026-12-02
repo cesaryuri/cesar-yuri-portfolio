@@ -485,6 +485,180 @@
   color: #0f380f;
 }
 
+/* Secret Speaker Grille Trigger for CY-88 SYNTH.ROM */
+.gb-speaker-secret-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.gb-note-pop {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--mod-ai);
+  pointer-events: none;
+  animation: coinPopFloat 0.65s ease-out forwards;
+}
+
+/* CY-88 // SYNTH.ROM Translucent Cartridge & Playable 8-bit LCD Synth */
+.synth-label {
+  background: var(--screen-bg);
+  color: var(--screen-text);
+  border-color: #202630;
+}
+
+.synth-label-banner {
+  background: linear-gradient(90deg, #3c4a62, #627490);
+  color: #ffffff;
+}
+
+.synth-footer-row {
+  border-top-color: rgba(220, 230, 255, 0.18);
+  color: #9ec0f5;
+}
+
+.synth-lcd-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  user-select: none;
+}
+
+.synth-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--screen-gold);
+}
+
+.synth-wave-btn {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: var(--screen-green);
+  background: rgba(105, 184, 122, 0.14);
+  border: 1px solid var(--screen-green);
+  border-radius: 3px;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+
+.synth-meter {
+  height: 28px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.synth-bar {
+  display: block;
+  background: var(--screen-green);
+  border-radius: 1px;
+  transition: height 0.12s ease;
+}
+
+.synth-keys {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+}
+
+.synth-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 1px;
+  border-radius: 3px;
+  background: rgba(220, 230, 255, 0.12);
+  border: 1px solid rgba(220, 230, 255, 0.3);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.08s ease, transform 0.08s ease;
+}
+
+.synth-key:hover,
+.synth-key.is-hit {
+  background: var(--screen-gold);
+  color: #13192b;
+  transform: translateY(1px);
+}
+
+.synth-key-note {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.synth-key-bind {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  opacity: 0.72;
+}
+
+.synth-presets {
+  display: flex;
+  gap: 6px;
+}
+
+.synth-preset-btn {
+  flex: 1;
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  color: var(--screen-text);
+  background: rgba(220, 230, 255, 0.1);
+  border: 1px solid rgba(220, 230, 255, 0.28);
+  border-radius: 3px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.synth-preset-btn:hover {
+  background: rgba(220, 230, 255, 0.22);
+}
+
+.gb-lcd.palette-dmg .synth-hud,
+.gb-lcd.palette-dmg .synth-wave-btn,
+.gb-lcd.palette-dmg .synth-key,
+.gb-lcd.palette-dmg .synth-preset-btn {
+  color: #0f380f;
+  border-color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .synth-meter {
+  background: rgba(15, 56, 15, 0.14);
+}
+
+.gb-lcd.palette-dmg .synth-bar {
+  background: #0f380f;
+}
+
+.gb-lcd.palette-dmg .synth-key,
+.gb-lcd.palette-dmg .synth-preset-btn,
+.gb-lcd.palette-dmg .synth-wave-btn {
+  background: rgba(15, 56, 15, 0.12);
+}
+
+.gb-lcd.palette-dmg .synth-key:hover,
+.gb-lcd.palette-dmg .synth-key.is-hit {
+  background: #0f380f;
+  color: #8bac0f;
+}
+
 /* Secret Unlock Toast */
 .secret-toast {
   position: fixed;
@@ -512,12 +686,16 @@
 }
 
 @keyframes toastSlideIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translate(-50%, -10px);
+    transform: translate(-50%, -14px) scale(0.92);
   }
-  to {
+  65% {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, 2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
 }

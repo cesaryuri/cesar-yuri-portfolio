@@ -9,13 +9,15 @@ import {
   SECRET_MARIO_PROJECT,
   SECRET_SHELL_ID,
   SECRET_SHELL_PROJECT,
+  SECRET_SYNTH_ID,
+  SECRET_SYNTH_PROJECT,
   TrayFilter,
 } from './data/portfolio';
 import { usePreferences } from './hooks/usePreferences';
 import { usePageNavigation } from './hooks/usePageNavigation';
 import { useKonamiCode } from './hooks/useKonamiCode';
 import { defaultStorage } from './services/storage';
-import { playOneUpChime } from './services/retroAudio';
+import { playSecretChime } from './services/retroAudio';
 import { TopBar } from './components/TopBar';
 import { HeroConsole } from './components/HeroConsole';
 import { CartridgeBay } from './components/CartridgeBay';
@@ -29,6 +31,7 @@ import { PageNavigator } from './components/ui/PageNavigator';
 
 const SHELL_UNLOCK_KEY = 'cy-shell-unlocked';
 const MARIO_UNLOCK_KEY = 'cy-mario-unlocked';
+const SYNTH_UNLOCK_KEY = 'cy-synth-unlocked';
 const SHELL_COLORS_KEY = 'cy-shell-colors';
 
 function loadShellOverrides(): Record<string, CartridgeShellColor> {
@@ -54,11 +57,14 @@ export function App() {
   const [marioUnlocked, setMarioUnlocked] = useState<boolean>(
     () => defaultStorage.getItem(MARIO_UNLOCK_KEY) === '1'
   );
+  const [synthUnlocked, setSynthUnlocked] = useState<boolean>(
+    () => defaultStorage.getItem(SYNTH_UNLOCK_KEY) === '1'
+  );
   const [shellOverrides, setShellOverrides] = useState<Record<string, CartridgeShellColor>>(
     loadShellOverrides
   );
   const [isShellOpen, setIsShellOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastState, setToastState] = useState<{ id: number; msg: string } | null>(null);
 
   const projectsWithColors = useMemo(
     () =>
@@ -77,8 +83,11 @@ export function App() {
   }, [modalProject, isShellOpen]);
 
   const showToast = useCallback((msg: string) => {
-    setToastMessage(msg);
-    window.setTimeout(() => setToastMessage(null), 4200);
+    const id = Date.now();
+    setToastState({ id, msg });
+    window.setTimeout(() => {
+      setToastState((prev) => (prev?.id === id ? null : prev));
+    }, 4200);
   }, []);
 
   const handleUnlockShell = useCallback(() => {
@@ -86,6 +95,7 @@ export function App() {
     defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
     setFilter('secret');
     setActiveProjectId(SECRET_SHELL_ID);
+    playSecretChime('square');
     showToast(
       lang === 'pt'
         ? 'CARTUCHO SECRETO DESBLOQUEADO · CY-00 // SHELL.ROM'
@@ -100,7 +110,7 @@ export function App() {
     defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
     setFilter('secret');
     setActiveProjectId(SECRET_MARIO_ID);
-    playOneUpChime();
+    playSecretChime('square');
     showToast(
       lang === 'pt'
         ? '1-UP! CARTUCHO SECRETO DESBLOQUEADO · CY-1UP // JUMP.ROM'
@@ -108,12 +118,61 @@ export function App() {
     );
   }, [lang, showToast]);
 
-  const handleLockShell = useCallback(() => {
-    setShellUnlocked(false);
-    defaultStorage.setItem(SHELL_UNLOCK_KEY, '0');
-    setFilter((prev) => (prev === 'secret' && !marioUnlocked ? 'all' : prev));
-    setActiveProjectId((prev) => (prev === SECRET_SHELL_ID ? null : prev));
-  }, [marioUnlocked]);
+  const handleUnlockSynth = useCallback(() => {
+    setSynthUnlocked(true);
+    defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
+    setFilter('secret');
+    setActiveProjectId(SECRET_SYNTH_ID);
+    playSecretChime('square');
+    showToast(
+      lang === 'pt'
+        ? '♪ SYNTH DESBLOQUEADO · CY-88 // SYNTH.ROM'
+        : '♪ SYNTH UNLOCKED · CY-88 // SYNTH.ROM'
+    );
+  }, [lang, showToast]);
+
+  const handleUnlockAllSecrets = useCallback(() => {
+    setShellUnlocked(true);
+    setMarioUnlocked(true);
+    setSynthUnlocked(true);
+    defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
+    defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
+    defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
+    setFilter('secret');
+    playSecretChime('square');
+    showToast(
+      lang === 'pt'
+        ? 'TODOS OS 3 CARTUCHOS SECRETOS DESBLOQUEADOS!'
+        : 'ALL 3 SECRET CARTRIDGES UNLOCKED!'
+    );
+  }, [lang, showToast]);
+
+  const handleLockShell = useCallback(
+    (all = false) => {
+      setShellUnlocked(false);
+      defaultStorage.setItem(SHELL_UNLOCK_KEY, '0');
+      if (all) {
+        setMarioUnlocked(false);
+        setSynthUnlocked(false);
+        defaultStorage.setItem(MARIO_UNLOCK_KEY, '0');
+        defaultStorage.setItem(SYNTH_UNLOCK_KEY, '0');
+        setFilter((prev) => (prev === 'secret' ? 'all' : prev));
+        setActiveProjectId((prev) =>
+          prev === SECRET_SHELL_ID ||
+          prev === SECRET_MARIO_ID ||
+          prev === SECRET_SYNTH_ID
+            ? null
+            : prev
+        );
+        return;
+      }
+      setFilter((prev) =>
+        prev === 'secret' && !marioUnlocked && !synthUnlocked ? 'all' : prev
+      );
+      setActiveProjectId((prev) => (prev === SECRET_SHELL_ID ? null : prev));
+    },
+    [marioUnlocked, synthUnlocked]
+  );
 
   const handlePaintCartridge = useCallback(
     (projectId: string | 'reset', color?: CartridgeShellColor) => {
@@ -144,12 +203,14 @@ export function App() {
       ? SECRET_SHELL_PROJECT
       : activeProjectId === SECRET_MARIO_ID
         ? SECRET_MARIO_PROJECT
-        : activeProjectId
-          ? projectsWithColors.find((p) => p.id === activeProjectId) ?? null
-          : null;
+        : activeProjectId === SECRET_SYNTH_ID
+          ? SECRET_SYNTH_PROJECT
+          : activeProjectId
+            ? projectsWithColors.find((p) => p.id === activeProjectId) ?? null
+            : null;
 
   const handleOpenCase = useCallback((proj: ProjectCartridge) => {
-    if (proj.id === SECRET_MARIO_ID) return;
+    if (proj.id === SECRET_MARIO_ID || proj.id === SECRET_SYNTH_ID) return;
     if (proj.isSecret || proj.id === SECRET_SHELL_ID) {
       setIsShellOpen(true);
       return;
@@ -208,6 +269,7 @@ export function App() {
               onOpenCase={handleOpenCase}
               onKonamiInput={pushKonamiInput}
               onUnlockMario={handleUnlockMario}
+              onUnlockSynth={handleUnlockSynth}
             />
             <CartridgeBay
               lang={lang}
@@ -220,6 +282,7 @@ export function App() {
               onOpenModal={handleOpenCase}
               shellUnlocked={shellUnlocked}
               marioUnlocked={marioUnlocked}
+              synthUnlocked={synthUnlocked}
               onOpenShell={() => setIsShellOpen(true)}
             />
           </>
@@ -269,13 +332,19 @@ export function App() {
         onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
         onToggleLang={() => setLang(lang === 'pt' ? 'en' : 'pt')}
         onPaintCartridge={handlePaintCartridge}
+        onUnlockAllSecrets={handleUnlockAllSecrets}
         onLockShell={handleLockShell}
       />
 
-      {toastMessage && (
-        <div className="secret-toast" role="status" aria-live="polite">
+      {toastState && (
+        <div
+          key={toastState.id}
+          className="secret-toast"
+          role="status"
+          aria-live="polite"
+        >
           <span className="secret-toast-star">★</span>
-          <span>{toastMessage}</span>
+          <span>{toastState.msg}</span>
         </div>
       )}
     </div>

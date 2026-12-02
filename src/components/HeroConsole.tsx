@@ -4,6 +4,7 @@ import {
   MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
+  SECRET_SYNTH_ID,
   UI_COPY,
 } from '../data/portfolio';
 import { GameBoyConsole } from './console/GameBoyConsole';
@@ -19,6 +20,7 @@ interface Props {
   onOpenCase: (project: ProjectCartridge) => void;
   onKonamiInput?: (token: KonamiToken) => void;
   onUnlockMario?: () => void;
+  onUnlockSynth?: () => void;
 }
 
 export function HeroConsole({
@@ -31,6 +33,7 @@ export function HeroConsole({
   onOpenCase,
   onKonamiInput,
   onUnlockMario,
+  onUnlockSynth,
 }: Props) {
   const copy = UI_COPY[lang];
   const activeMeta = activeProject ? MODULES_META[activeProject.module] : null;
@@ -60,9 +63,11 @@ export function HeroConsole({
                   borderLeftColor:
                     activeProject.id === SECRET_MARIO_ID
                       ? '#dc4c4c'
-                      : activeProject.isSecret
-                        ? 'var(--mod-lab)'
-                        : activeMeta.colorVar,
+                      : activeProject.id === SECRET_SYNTH_ID
+                        ? '#6e7c92'
+                        : activeProject.isSecret
+                          ? 'var(--mod-lab)'
+                          : activeMeta.colorVar,
                 }}
               >
                 <div className="hero-active-pak-top">
@@ -71,17 +76,21 @@ export function HeroConsole({
                     style={
                       activeProject.id === SECRET_MARIO_ID
                         ? { background: '#b82c2c', color: '#ffffff' }
-                        : activeProject.isSecret
-                          ? { background: 'var(--mod-lab)', color: '#181816' }
-                          : { background: activeMeta.colorVar }
+                        : activeProject.id === SECRET_SYNTH_ID
+                          ? { background: '#4b5a73', color: '#ffffff' }
+                          : activeProject.isSecret
+                            ? { background: 'var(--mod-lab)', color: '#181816' }
+                            : { background: activeMeta.colorVar }
                     }
                   >
                     {activeProject.code} ·{' '}
                     {activeProject.id === SECRET_MARIO_ID
                       ? '1-UP'
-                      : activeProject.isSecret
-                        ? 'SYS'
-                        : activeMeta.code}
+                      : activeProject.id === SECRET_SYNTH_ID
+                        ? '♪ 8B'
+                        : activeProject.isSecret
+                          ? 'SYS'
+                          : activeMeta.code}
                   </span>
                   <span className="hero-active-pak-badge">
                     {activeProject.badge[lang]}
@@ -91,7 +100,8 @@ export function HeroConsole({
                   {activeProject.title[lang]}
                 </div>
                 <div className="hero-active-pak-actions">
-                  {activeProject.id !== SECRET_MARIO_ID && (
+                  {activeProject.id !== SECRET_MARIO_ID &&
+                    activeProject.id !== SECRET_SYNTH_ID && (
                     <button
                       type="button"
                       className="hw-btn hw-btn-primary hw-btn-sm"
@@ -192,6 +202,7 @@ export function HeroConsole({
             onJumpToTray={jumpToTray}
             onKonamiInput={onKonamiInput}
             onUnlockMario={onUnlockMario}
+            onUnlockSynth={onUnlockSynth}
           />
         </div>
       </div>

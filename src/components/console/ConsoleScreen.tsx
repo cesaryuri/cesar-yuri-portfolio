@@ -4,11 +4,13 @@ import {
   MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
+  SECRET_SYNTH_ID,
   UI_COPY,
 } from '../../data/portfolio';
 import { LcdPalette, ScreenMode } from '../../hooks/useConsoleState';
 import { playCoinBeep } from '../../services/retroAudio';
 import { MarioLcdGame } from './MarioLcdGame';
+import { SynthLcdApp } from './SynthLcdApp';
 
 interface Props {
   lang: Lang;
@@ -20,6 +22,7 @@ interface Props {
   isPoweredOn: boolean;
   isBooting: boolean;
   jumpSignal: number;
+  waveSignal: number;
   onConfirm: () => void;
   onPowerOn: () => void;
   onJumpToTray: () => void;
@@ -36,6 +39,7 @@ export function ConsoleScreen({
   isPoweredOn,
   isBooting,
   jumpSignal,
+  waveSignal,
   onConfirm,
   onPowerOn,
   onJumpToTray,
@@ -141,6 +145,8 @@ export function ConsoleScreen({
                   lcdPalette={lcdPalette}
                   jumpSignal={jumpSignal}
                 />
+              ) : project.id === SECRET_SYNTH_ID ? (
+                <SynthLcdApp waveSignal={waveSignal} />
               ) : screenMode === 'overview' ? (
                 <div className="gb-specs-view">
                   <div className="gb-specs-content">
