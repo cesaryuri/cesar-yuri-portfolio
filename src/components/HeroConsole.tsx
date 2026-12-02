@@ -10,8 +10,9 @@ import { GameBoyConsole } from './console/GameBoyConsole';
 interface Props {
   lang: Lang;
   projects: ProjectCartridge[];
-  activeProject: ProjectCartridge;
+  activeProject: ProjectCartridge | null;
   onSelectProject: (id: string) => void;
+  onEjectProject: () => void;
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
 }
@@ -21,11 +22,12 @@ export function HeroConsole({
   projects,
   activeProject,
   onSelectProject,
+  onEjectProject,
   onCycleModule,
   onOpenCase,
 }: Props) {
   const copy = UI_COPY[lang];
-  const activeMeta = MODULES_META[activeProject.module];
+  const activeMeta = activeProject ? MODULES_META[activeProject.module] : null;
 
   const jumpToTray = () => {
     document.getElementById('cartridge-tray')?.scrollIntoView({ behavior: 'smooth' });
@@ -44,43 +46,75 @@ export function HeroConsole({
             <p className="hero-sub">{copy.heroSub}</p>
             <p className="hero-bio">{copy.heroBio}</p>
 
-            {/* Quick Active Cartridge Summary Strip */}
-            <div
-              className="hero-active-pak"
-              style={{ borderLeftColor: activeMeta.colorVar }}
-            >
-              <div className="hero-active-pak-top">
-                <span
-                  className="mod-code-pill"
-                  style={{ background: activeMeta.colorVar }}
-                >
-                  {activeProject.code} · {activeMeta.code}
-                </span>
-                <span className="hero-active-pak-badge">
-                  {activeProject.badge[lang]}
-                </span>
+            {/* Onboarding Prompt when empty, or Active Cartridge Summary once plugged */}
+            {activeProject && activeMeta ? (
+              <div
+                className="hero-active-pak"
+                style={{ borderLeftColor: activeMeta.colorVar }}
+              >
+                <div className="hero-active-pak-top">
+                  <span
+                    className="mod-code-pill"
+                    style={{ background: activeMeta.colorVar }}
+                  >
+                    {activeProject.code} · {activeMeta.code}
+                  </span>
+                  <span className="hero-active-pak-badge">
+                    {activeProject.badge[lang]}
+                  </span>
+                </div>
+                <div className="hero-active-pak-title">
+                  {activeProject.title[lang]}
+                </div>
+                <div className="hero-active-pak-actions">
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-primary hw-btn-sm"
+                    style={{ background: activeMeta.colorVar }}
+                    onClick={() => onOpenCase(activeProject)}
+                  >
+                    <span>▶</span>
+                    <span>{copy.inspectCase}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-secondary hw-btn-sm"
+                    onClick={onEjectProject}
+                  >
+                    <span>▲</span>
+                    <span>{lang === 'pt' ? 'Ejetar' : 'Eject'}</span>
+                  </button>
+                </div>
               </div>
-              <div className="hero-active-pak-title">{activeProject.title[lang]}</div>
-              <div className="hero-active-pak-actions">
-                <button
-                  type="button"
-                  className="hw-btn hw-btn-primary hw-btn-sm"
-                  style={{ background: activeMeta.colorVar }}
-                  onClick={() => onOpenCase(activeProject)}
-                >
-                  <span>▶</span>
-                  <span>{copy.inspectCase}</span>
-                </button>
-                <button
-                  type="button"
-                  className="hw-btn hw-btn-secondary hw-btn-sm"
-                  onClick={jumpToTray}
-                >
-                  <span>{copy.ctaPrimary}</span>
-                  <ArrowDown size={13} />
-                </button>
+            ) : (
+              <div className="hero-active-pak hero-empty-pak">
+                <div className="hero-active-pak-top">
+                  <span className="hero-empty-slot-pill">
+                    <span className="led led-standby" />
+                    SLOT 01 · STANDBY
+                  </span>
+                  <span className="hero-active-pak-badge">
+                    {lang === 'pt' ? 'AGUARDANDO CARTUCHO' : 'AWAITING CARTRIDGE'}
+                  </span>
+                </div>
+                <div className="hero-active-pak-title">
+                  {lang === 'pt'
+                    ? 'Escolha um cartucho na bandeja abaixo para iniciar.'
+                    : 'Pick a cartridge from the tray below to power on.'}
+                </div>
+                <div className="hero-active-pak-actions">
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-primary hw-btn-sm"
+                    onClick={jumpToTray}
+                  >
+                    <span>▶</span>
+                    <span>{copy.ctaPrimary}</span>
+                    <ArrowDown size={13} />
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="hero-actions">
               <a
@@ -93,7 +127,7 @@ export function HeroConsole({
                 <span>{copy.ctaGithub}</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/cesar-yuri/"
+                href="https://www.linkedin.com/in/cesaryuri"
                 target="_blank"
                 rel="noreferrer"
                 className="hero-text-link"
@@ -108,6 +142,7 @@ export function HeroConsole({
             projects={projects}
             activeProject={activeProject}
             onSelectProject={onSelectProject}
+            onEjectProject={onEjectProject}
             onCycleModule={onCycleModule}
             onOpenCase={onOpenCase}
             onJumpToTray={jumpToTray}

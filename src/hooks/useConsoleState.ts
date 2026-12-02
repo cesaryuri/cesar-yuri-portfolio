@@ -3,11 +3,11 @@ import { ProjectCartridge } from '../data/portfolio';
 
 export type ScreenMode = 'overview' | 'specs';
 export type LcdPalette = '16bit' | 'dmg';
-export type CartridgeMotion = 'seated' | 'ejecting' | 'inserting';
+export type CartridgeMotion = 'empty' | 'seated' | 'ejecting' | 'inserting';
 
 interface Params {
   projects: ProjectCartridge[];
-  activeProject: ProjectCartridge;
+  activeProject: ProjectCartridge | null;
   onSelectProject: (id: string) => void;
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
@@ -23,11 +23,13 @@ export function useConsoleState({
   onJumpToTray,
 }: Params) {
   const [displayedProject, setDisplayedProject] =
-    useState<ProjectCartridge>(activeProject);
+    useState<ProjectCartridge | null>(activeProject);
   const [screenMode, setScreenMode] = useState<ScreenMode>('overview');
   const [lcdPalette, setLcdPalette] = useState<LcdPalette>('16bit');
-  const [isPoweredOn, setIsPoweredOn] = useState(true);
-  const [motion, setMotion] = useState<CartridgeMotion>('seated');
+  const [isPoweredOn, setIsPoweredOn] = useState<boolean>(Boolean(activeProject));
+  const [motion, setMotion] = useState<CartridgeMotion>(
+    activeProject ? 'seated' : 'empty'
+  );
   const [isBooting, setIsBooting] = useState(false);
 
   const timersRef = useRef<number[]>([]);
@@ -39,13 +41,43 @@ export function useConsoleState({
 
   useEffect(() => clearTimers, []);
 
-  // Trigger physical eject -> boot -> insert whenever activeProject changes
+  // Trigger physical insert (from empty) or eject -> boot -> insert (when swapping)
   useEffect(() => {
-    if (activeProject.id === displayedProject.id) return;
+    if (!activeProject) {
+      setDisplayedProject(null);
+      setMotion('empty');
+      setIsPoweredOn(false);
+      setIsBooting(false);
+      return;
+    }
+
+    if (displayedProject && activeProject.id === displayedProject.id) return;
 
     clearTimers();
+
+    // First cartridge insertion from empty standby
+    if (!displayedProject) {
+      setDisplayedProject(activeProject);
+      setIsPoweredOn(true);
+      setMotion('inserting');
+      setIsBooting(true);
+
+      const t1 = window.setTimeout(() => {
+        setMotion('seated');
+      }, 60);
+
+      const t2 = window.setTimeout(() => {
+        setIsBooting(false);
+      }, 480);
+
+      timersRef.current.push(t1, t2);
+      return;
+    }
+
+    // Swapping from one cartridge to another
     setMotion('ejecting');
-    if (isPoweredOn) setIsBooting(true);
+    setIsPoweredOn(true);
+    setIsBooting(true);
 
     const t1 = window.setTimeout(() => {
       setDisplayedProject(activeProject);
@@ -55,25 +87,30 @@ export function useConsoleState({
     const t2 = window.setTimeout(() => {
       setMotion('seated');
       setIsBooting(false);
-    }, 390);
+    }, 420);
 
     timersRef.current.push(t1, t2);
-  }, [activeProject, displayedProject.id, isPoweredOn]);
+  }, [activeProject, displayedProject]);
 
   const togglePower = useCallback(() => {
     clearTimers();
+    if (!activeProject && projects[0]) {
+      onSelectProject(projects[0].id);
+      return;
+    }
+
     setIsPoweredOn((prev) => {
       const next = !prev;
       if (next) {
         setIsBooting(true);
-        const t = window.setTimeout(() => setIsBooting(false), 520);
+        const t = window.setTimeout(() => setIsBooting(false), 480);
         timersRef.current.push(t);
       } else {
         setIsBooting(false);
       }
       return next;
     });
-  }, []);
+  }, [activeProject, projects, onSelectProject]);
 
   const toggleLcdPalette = useCallback(() => {
     setLcdPalette((prev) => (prev === '16bit' ? 'dmg' : '16bit'));
@@ -81,27 +118,36 @@ export function useConsoleState({
 
   const cycleProject = useCallback(
     (delta: -1 | 1) => {
-      if (!isPoweredOn || projects.length === 0) return;
+      if (projects.length === 0) return;
+      if (!activeProject) {
+        onSelectProject(projects[0].id);
+        return;
+      }
+      if (!isPoweredOn) return;
       const idx = projects.findIndex((p) => p.id === activeProject.id);
       const safeIdx = idx === -1 ? 0 : idx;
       const nextIdx = (safeIdx + delta + projects.length) % projects.length;
       onSelectProject(projects[nextIdx].id);
     },
-    [isPoweredOn, projects, activeProject.id, onSelectProject]
+    [isPoweredOn, projects, activeProject, onSelectProject]
   );
 
   const toggleScreenMode = useCallback(() => {
-    if (!isPoweredOn) return;
+    if (!isPoweredOn || !activeProject) return;
     setScreenMode((prev) => (prev === 'overview' ? 'specs' : 'overview'));
-  }, [isPoweredOn]);
+  }, [isPoweredOn, activeProject]);
 
   const pressA = useCallback(() => {
+    if (!activeProject) {
+      if (projects[0]) onSelectProject(projects[0].id);
+      return;
+    }
     if (!isPoweredOn) {
       togglePower();
       return;
     }
     onOpenCase(activeProject);
-  }, [isPoweredOn, togglePower, activeProject, onOpenCase]);
+  }, [activeProject, projects, onSelectProject, isPoweredOn, togglePower, onOpenCase]);
 
   const pressB = useCallback(() => {
     if (!isPoweredOn) return;
@@ -117,6 +163,7 @@ export function useConsoleState({
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         !isPoweredOn ||
+        !activeProject ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement
       ) {
@@ -135,7 +182,7 @@ export function useConsoleState({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isPoweredOn, cycleProject, toggleScreenMode]);
+  }, [isPoweredOn, activeProject, cycleProject, toggleScreenMode]);
 
   return {
     displayedProject,

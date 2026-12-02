@@ -68,7 +68,7 @@
 }
 
 .hero-active-pak {
-  background: var(--bg-surface);
+  background: var(--bg-shell);
   border: 1.5px solid var(--border-hard);
   border-left: 5px solid var(--mod-ai);
   border-radius: 8px;
@@ -236,6 +236,15 @@
 .gb-top-cartridge.motion-seated {
   transform: translateY(10px);
   opacity: 1;
+}
+
+.gb-top-cartridge-ejectable {
+  text-align: left;
+  cursor: pointer;
+}
+
+.gb-top-cartridge-ejectable:hover {
+  transform: translateY(4px);
 }
 
 .gb-top-cart-ribs {
@@ -430,6 +439,95 @@
   color: #0f380f;
   border-color: #0f380f;
   background: rgba(15, 56, 15, 0.12);
+}
+
+.hero-empty-pak {
+  background: var(--bg-shell);
+  border: 1.5px solid var(--border-hard);
+  border-left: 5px solid var(--mod-lab);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+.hero-empty-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hard);
+  color: var(--text-primary);
+}
+
+.led-standby {
+  background: var(--mod-lab);
+}
+
+.gb-empty-slot-hint {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--text-muted);
+  padding: 5px 12px;
+  margin-bottom: 6px;
+  border: 1.5px dashed var(--border-subtle);
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+}
+
+.gb-empty-standby {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 4px;
+}
+
+.gb-empty-badge {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--screen-gold);
+  letter-spacing: 0.08em;
+}
+
+.gb-empty-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(235, 240, 232, 0.78);
+  max-width: 260px;
+}
+
+.gb-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gb-empty-btn {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--screen-green);
+  padding: 5px 10px;
+  border: 1px solid var(--screen-green);
+  border-radius: 4px;
+  background: rgba(105, 184, 122, 0.12);
+}
+
+.gb-empty-btn:hover {
+  background: rgba(105, 184, 122, 0.24);
+}
+
+.gb-empty-subbtn {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: rgba(235, 240, 232, 0.55);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Powered-Off Standby Screen */
@@ -746,27 +844,39 @@
   border-radius: 2px;
 }
 
-/* Classic 2 Angled Buttons (B & A) */
-.gb-ab-cluster {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-right: 6px;
-}
-
-.gb-btn-wrap {
+/* Classic Game Boy Tight Recessed Oval Well with B & A Labels Outside */
+.gb-ab-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  transform: rotate(-22deg);
+  margin-right: 6px;
 }
 
-.gb-b-pos { transform: translateY(10px); }
-.gb-a-pos { transform: translateY(-8px); }
+.gb-ab-well {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.gb-ab-labels {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 8px;
+}
 
 .gb-round-btn {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: #272726;
   border: 2px solid #111110;
@@ -777,6 +887,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: rotate(22deg);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
@@ -786,7 +897,7 @@
 }
 
 .gb-round-btn:active {
-  transform: translateY(2px);
+  transform: rotate(22deg) translateY(2px);
   box-shadow: 0 1px 0 #111110;
 }
 
@@ -794,6 +905,7 @@
   font-family: var(--font-pixel);
   font-size: 9px;
   color: var(--text-muted);
+  letter-spacing: 0.04em;
 }
 
 /* Lower Strip: Centered SELECT / START + Corner Speaker Slots */

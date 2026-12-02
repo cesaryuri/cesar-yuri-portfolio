@@ -57,9 +57,9 @@ export function ConsoleControls({
           <span className="dpad-pivot" aria-hidden="true" />
         </div>
 
-        {/* Classic Game Boy Color 2 Angled Buttons (B & A) */}
-        <div className="gb-ab-cluster" role="group" aria-label="A and B buttons">
-          <div className="gb-btn-wrap gb-b-pos">
+        {/* Classic Game Boy Angled B & A inside Tight Recessed Well, Labels Outside */}
+        <div className="gb-ab-group" role="group" aria-label="A and B buttons">
+          <div className="gb-ab-well">
             <button
               type="button"
               className="gb-round-btn"
@@ -68,17 +68,17 @@ export function ConsoleControls({
             >
               B
             </button>
-            <span className="gb-btn-label">B</span>
-          </div>
-          <div className="gb-btn-wrap gb-a-pos">
             <button
               type="button"
               className="gb-round-btn gb-round-btn-a"
               onClick={onPressA}
-              title="A — Open Module"
+              title="A — Open Project"
             >
               A
             </button>
+          </div>
+          <div className="gb-ab-labels" aria-hidden="true">
+            <span className="gb-btn-label">B</span>
             <span className="gb-btn-label">A</span>
           </div>
         </div>

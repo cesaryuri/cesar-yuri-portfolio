@@ -18,8 +18,9 @@ interface Props {
   lang: Lang;
   filter: 'all' | ModuleId;
   onChangeFilter: (f: 'all' | ModuleId) => void;
-  activeProjectId: string;
+  activeProjectId: string | null;
   onSelectProject: (id: string) => void;
+  onEjectProject: () => void;
   onOpenModal: (project: ProjectCartridge) => void;
 }
 
@@ -29,6 +30,7 @@ export function CartridgeBay({
   onChangeFilter,
   activeProjectId,
   onSelectProject,
+  onEjectProject,
   onOpenModal,
 }: Props) {
   const copy = UI_COPY[lang];
@@ -112,7 +114,13 @@ export function CartridgeBay({
                   lang={lang}
                   isSelected={isSelected}
                   isWide={false}
-                  onSelect={() => onSelectProject(project.id)}
+                  onSelect={() => {
+                    onSelectProject(project.id);
+                    if (window.scrollY > 220) {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  onEject={onEjectProject}
                   onOpenCase={() => onOpenModal(project)}
                 />
               );

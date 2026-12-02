@@ -18,14 +18,15 @@ export function App() {
     usePageNavigation();
 
   const [filter, setFilter] = useState<'all' | ModuleId>('all');
-  const [activeProjectId, setActiveProjectId] = useState<string>(PROJECTS[0].id);
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
 
   const filteredProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
 
-  const activeProject =
-    PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
+  const activeProject = activeProjectId
+    ? PROJECTS.find((p) => p.id === activeProjectId) ?? null
+    : null;
 
   const handleCycleModule = () => {
     const cycle: ('all' | ModuleId)[] = ['all', ...MODULE_ORDER];
@@ -69,6 +70,7 @@ export function App() {
               projects={filteredProjects}
               activeProject={activeProject}
               onSelectProject={setActiveProjectId}
+              onEjectProject={() => setActiveProjectId(null)}
               onCycleModule={handleCycleModule}
               onOpenCase={setModalProject}
             />
@@ -76,8 +78,9 @@ export function App() {
               lang={lang}
               filter={filter}
               onChangeFilter={setFilter}
-              activeProjectId={activeProject.id}
+              activeProjectId={activeProjectId}
               onSelectProject={setActiveProjectId}
+              onEjectProject={() => setActiveProjectId(null)}
               onOpenModal={setModalProject}
             />
           </>
