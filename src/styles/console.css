@@ -384,6 +384,7 @@
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: 8px;
+  padding-right: 18px;
   align-items: center;
 }
 
@@ -426,6 +427,7 @@
 .gb-lcd.palette-dmg .gb-lcd-badge,
 .gb-lcd.palette-dmg .gb-specs-title,
 .gb-lcd.palette-dmg .gb-specs-stack,
+.gb-lcd.palette-dmg .gb-lcd-page-ind,
 .gb-lcd.palette-dmg .gb-boot-logo,
 .gb-lcd.palette-dmg .gb-boot-sub {
   color: #0f380f;
@@ -689,8 +691,30 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+}
+
+.gb-specs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gb-lcd-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gb-lcd-page-ind {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--screen-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .gb-lcd-badge {
@@ -702,7 +726,6 @@
 }
 
 .gb-lcd-cta {
-  margin-top: 4px;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
@@ -737,18 +760,20 @@
   color: var(--screen-muted);
   line-height: 1.42;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .gb-specs-stack {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
+  line-height: 1.35;
   color: var(--screen-gold);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .gb-key-legend {

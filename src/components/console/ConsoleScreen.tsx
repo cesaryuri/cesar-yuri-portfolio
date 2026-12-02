@@ -114,20 +114,30 @@ export function ConsoleScreen({
                 </div>
               ) : screenMode === 'overview' ? (
                 <div className="gb-specs-view">
-                  <div className="gb-lcd-badge">{project.badge[lang]}</div>
-                  <div className="gb-specs-title">{project.title[lang]}</div>
-                  <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
-                  <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
-                    <span>▶</span>
-                    <span>{copy.inspectCase} [A]</span>
-                  </button>
+                  <div className="gb-specs-content">
+                    <div className="gb-lcd-badge">{project.badge[lang]}</div>
+                    <div className="gb-specs-title">{project.title[lang]}</div>
+                    <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
+                  </div>
+                  <div className="gb-lcd-bottom-row">
+                    <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
+                      <span>▶</span>
+                      <span>{copy.inspectCase} [A]</span>
+                    </button>
+                    <span className="gb-lcd-page-ind">◀ 1/2 ▶</span>
+                  </div>
                 </div>
               ) : (
                 <div className="gb-specs-view">
-                  <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
-                  <p className="gb-specs-desc">{project.decision[lang]}</p>
-                  <div className="gb-specs-stack">
-                    {project.stack.slice(0, 5).join(' · ')}
+                  <div className="gb-specs-content">
+                    <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
+                    <p className="gb-specs-desc">{project.decision[lang]}</p>
+                  </div>
+                  <div className="gb-lcd-bottom-row">
+                    <div className="gb-specs-stack">
+                      {project.stack.slice(0, 6).join(' · ')}
+                    </div>
+                    <span className="gb-lcd-page-ind">◀ 2/2 ▶</span>
                   </div>
                 </div>
               )}
