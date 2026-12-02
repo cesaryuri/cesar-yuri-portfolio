@@ -90,16 +90,19 @@ export const PT_COPY: UiCopy = {
   labs: [
     {
       code: 'EXP-01',
-      title: 'Debugger Físico MicroPython (Conceito)',
+      status: 'CONCEITO',
+      title: 'Debugger Físico MicroPython',
       desc: 'Proposta de ferramenta física programável para validar pinos analógicos/digitais, frequência e protocolos de microcontroladores.',
     },
     {
       code: 'EXP-02',
+      status: 'BANCADA',
       title: 'Áudio DIY & Eletrônica Analógica',
       desc: 'Amplificador de baixo 15" e caixa Bluetooth com ajuste de curva de potenciômetro (resistor 2,2k linear para resposta logarítmica).',
     },
     {
       code: 'EXP-03',
+      status: 'IOT',
       title: 'Automação & Sistemas Físicos',
       desc: 'Integração de dispositivos IoT em rede local e diagnóstico prático de controle hidráulico.',
     },

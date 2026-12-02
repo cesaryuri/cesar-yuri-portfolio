@@ -90,16 +90,19 @@ export const EN_COPY: UiCopy = {
   labs: [
     {
       code: 'EXP-01',
-      title: 'MicroPython Physical Debugger (Concept)',
+      status: 'CONCEPT',
+      title: 'MicroPython Physical Debugger',
       desc: 'Programmable hardware tool concept to automatically validate analog/digital pins, frequency, and MCU protocols.',
     },
     {
       code: 'EXP-02',
+      status: 'BENCH',
       title: 'DIY Audio & Analog Electronics',
       desc: '15" bass amp and custom Bluetooth speaker with linear-to-log potentiometer curve correction (2.2k resistor).',
     },
     {
       code: 'EXP-03',
+      status: 'IOT',
       title: 'Automation & Physical Systems',
       desc: 'Local-network IoT device integration and hands-on hydraulic control diagnostics.',
     },
