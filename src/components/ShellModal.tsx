@@ -183,7 +183,7 @@ export function ShellModal({
               ? [
                   'CESAR YURI E SILVA SANTOS',
                   'Formação : Engenharia da Computação — UFRPE (UABJ)',
-                  'Pesquisa : Pesquisador de IA (CNPq) adjunto ao NEES',
+                  'Pesquisa : Aluno pesquisador de IA, vinculado ao NEES',
                   'Robótica : Ex-Líder Autobots UFRPE (9º Nacional RCX 2024)',
                   'Foco     : IA Aplicada (RAG/LangGraph) · Backend · Embarcados/IoT',
                   'Contato  : cesaryurisam@gmail.com | github.com/cesaryuri',
@@ -191,7 +191,7 @@ export function ShellModal({
               : [
                   'CESAR YURI E SILVA SANTOS',
                   'Degree   : B.Sc. Computer Engineering — UFRPE (UABJ)',
-                  'Research : Undergraduate AI Researcher (CNPq) affiliated with NEES',
+                  'Research : AI student researcher, affiliated with NEES',
                   'Robotics : Former Autobots UFRPE Lead (9th Nationally RCX 2024)',
                   'Focus    : Applied AI (RAG/LangGraph) · Backend · Embedded/IoT',
                   'Contact  : cesaryurisam@gmail.com | github.com/cesaryuri',
