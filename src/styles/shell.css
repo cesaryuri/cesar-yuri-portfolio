@@ -349,6 +349,142 @@
   opacity: 0.82;
 }
 
+/* Secret Coin-Block Trigger on GAME BOY Bezel */
+.gb-bezel-secret-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.gb-bezel-secret-btn:hover {
+  color: #e6e3da;
+}
+
+.gb-coin-pop {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel);
+  font-style: normal;
+  font-size: 9px;
+  color: var(--mod-lab);
+  pointer-events: none;
+  animation: coinPopFloat 0.65s ease-out forwards;
+}
+
+@keyframes coinPopFloat {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+}
+
+/* CY-1UP // JUMP.ROM Red Cartridge Label & Playable Game Boy LCD Runner */
+.mario-label {
+  background: var(--screen-bg);
+  color: var(--screen-text);
+  border-color: #2a0c0c;
+}
+
+.mario-label-banner {
+  background: linear-gradient(90deg, #b82c2c, #dc4c4c);
+  color: #ffffff;
+}
+
+.mario-footer-row {
+  border-top-color: rgba(220, 230, 255, 0.18);
+  color: #ff8c7a;
+}
+
+.mario-lcd-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mario-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--screen-gold);
+  margin-bottom: 4px;
+}
+
+.gb-lcd.palette-dmg .mario-hud {
+  color: #0f380f;
+}
+
+.mario-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gb-lcd.palette-dmg .mario-stage {
+  border-color: rgba(15, 56, 15, 0.45);
+}
+
+.mario-lcd-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.mario-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 28, 0.62);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 6px;
+}
+
+.gb-lcd.palette-dmg .mario-overlay {
+  background: rgba(139, 172, 15, 0.82);
+}
+
+.mario-overlay-title {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--screen-gold);
+  letter-spacing: 0.05em;
+}
+
+.mario-overlay-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gb-lcd.palette-dmg .mario-overlay-title,
+.gb-lcd.palette-dmg .mario-overlay-sub {
+  color: #0f380f;
+}
+
 /* Secret Unlock Toast */
 .secret-toast {
   position: fixed;

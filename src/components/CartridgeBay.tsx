@@ -4,12 +4,14 @@ import {
   MODULE_ORDER,
   MODULES_META,
   ProjectCartridge,
+  SECRET_MARIO_ID,
   SECRET_SHELL_ID,
   TrayFilter,
   UI_COPY,
 } from '../data/portfolio';
 import { Cartridge3D } from './Cartridge3D';
 import { GoldShellCartridge3D } from './GoldShellCartridge3D';
+import { MarioCartridge3D } from './MarioCartridge3D';
 import { CartridgePagination } from './ui/CartridgePagination';
 import { SectionHeader } from './ui/SectionHeader';
 
@@ -25,6 +27,7 @@ interface Props {
   onEjectProject: () => void;
   onOpenModal: (project: ProjectCartridge) => void;
   shellUnlocked?: boolean;
+  marioUnlocked?: boolean;
   onOpenShell?: () => void;
 }
 
@@ -38,12 +41,14 @@ export function CartridgeBay({
   onEjectProject,
   onOpenModal,
   shellUnlocked,
+  marioUnlocked,
   onOpenShell,
 }: Props) {
   const copy = UI_COPY[lang];
   const [currentPage, setCurrentPage] = useState(1);
 
-  const isSecretTab = filter === 'secret' && Boolean(shellUnlocked);
+  const secretCount = Number(Boolean(shellUnlocked)) + Number(Boolean(marioUnlocked));
+  const isSecretTab = filter === 'secret' && secretCount > 0;
 
   const filteredProjects =
     filter === 'all' || filter === 'secret'
@@ -98,7 +103,7 @@ export function CartridgeBay({
               </button>
             );
           })}
-          {shellUnlocked && (
+          {secretCount > 0 && (
             <button
               type="button"
               className={`filter-btn filter-btn-secret ${isSecretTab ? 'active' : ''}`}
@@ -106,11 +111,11 @@ export function CartridgeBay({
               onClick={() => onChangeFilter('secret')}
               title={
                 lang === 'pt'
-                  ? 'Bandeja secreta desbloqueada via Konami Code'
-                  : 'Secret tray unlocked via Konami Code'
+                  ? 'Bandeja secreta de cartuchos desbloqueados'
+                  : 'Secret tray of unlocked cartridges'
               }
             >
-              ★ SYS · SECRET (1)
+              ★ SYS · SECRET ({secretCount})
             </button>
           )}
         </div>
@@ -121,13 +126,13 @@ export function CartridgeBay({
             <span>
               {isSecretTab
                 ? lang === 'pt'
-                  ? 'BANDEJA SECRETA // GOLD EDITION'
-                  : 'SECRET BAY // GOLD EDITION'
+                  ? 'BANDEJA SECRETA // SPECIAL EDITIONS'
+                  : 'SECRET BAY // SPECIAL EDITIONS'
                 : copy.trayLabel}
             </span>
             <span>
               {isSecretTab
-                ? '[1 / 1 SECRET ROM]'
+                ? `[${secretCount} / 2 SECRET ROMS]`
                 : `[${startIndex + 1}–${Math.min(
                     startIndex + PAGE_SIZE,
                     filteredProjects.length
@@ -136,19 +141,36 @@ export function CartridgeBay({
           </div>
 
           <div className="cartridge-grid">
-            {isSecretTab && onOpenShell ? (
-              <GoldShellCartridge3D
-                lang={lang}
-                isSelected={activeProjectId === SECRET_SHELL_ID}
-                onSelect={() => {
-                  onSelectProject(SECRET_SHELL_ID);
-                  if (window.scrollY > 220) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                }}
-                onEject={onEjectProject}
-                onOpenShell={onOpenShell}
-              />
+            {isSecretTab ? (
+              <>
+                {shellUnlocked && onOpenShell && (
+                  <GoldShellCartridge3D
+                    lang={lang}
+                    isSelected={activeProjectId === SECRET_SHELL_ID}
+                    onSelect={() => {
+                      onSelectProject(SECRET_SHELL_ID);
+                      if (window.scrollY > 220) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    onEject={onEjectProject}
+                    onOpenShell={onOpenShell}
+                  />
+                )}
+                {marioUnlocked && (
+                  <MarioCartridge3D
+                    lang={lang}
+                    isSelected={activeProjectId === SECRET_MARIO_ID}
+                    onSelect={() => {
+                      onSelectProject(SECRET_MARIO_ID);
+                      if (window.scrollY > 220) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    onEject={onEjectProject}
+                  />
+                )}
+              </>
             ) : (
               paginatedProjects.map((project) => {
                 const isSelected = project.id === activeProjectId;

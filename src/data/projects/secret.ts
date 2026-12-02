@@ -1,6 +1,7 @@
 import { ProjectCartridge } from '../../types/portfolio';
 
 export const SECRET_SHELL_ID = 'cy-00-shell';
+export const SECRET_MARIO_ID = 'cy-1up-jump';
 
 export const SECRET_SHELL_PROJECT: ProjectCartridge = {
   id: SECRET_SHELL_ID,
@@ -44,6 +45,52 @@ export const SECRET_SHELL_PROJECT: ProjectCartridge = {
       core: { label: 'CY-00 // SHELL.ROM', accent: true },
       branches: [{ label: 'CLI' }],
       output: { label: 'DIAGNOSTIC' },
+    },
+  },
+};
+
+export const SECRET_MARIO_PROJECT: ProjectCartridge = {
+  id: SECRET_MARIO_ID,
+  code: 'CY-1UP',
+  module: 'mod-01',
+  shellColor: 'red',
+  isSecret: true,
+  title: {
+    pt: 'JUMP.ROM // 1-UP Runner',
+    en: 'JUMP.ROM // 1-UP Runner',
+  },
+  badge: {
+    pt: 'MINI-JOGO · 1-UP',
+    en: 'MINI-GAME · 1-UP',
+  },
+  shortDesc: {
+    pt: 'Mini-runner pixelado 60fps rodando direto no LCD do Game Boy (16-bit e DMG). Aperte [A] ou Espaço para pular canos e coletar moedas!',
+    en: '60fps pixel runner running right inside the Game Boy LCD (16-bit & DMG). Press [A] or Space to jump pipes and collect coins!',
+  },
+  decisionTitle: {
+    pt: 'CONTROLES DO JOGO',
+    en: 'GAME CONTROLS',
+  },
+  decision: {
+    pt: 'Use o botão [A] do Game Boy, Espaço ou seta ▲ para pular. Funciona em 16-bit e no modo clássico DMG verde!',
+    en: 'Use the Game Boy [A] button, Space, or ▲ to jump. Works in both 16-bit and classic green DMG mode!',
+  },
+  context: { pt: '', en: '' },
+  results: { pt: '', en: '' },
+  stack: ['CANVAS', '60FPS', 'WEB AUDIO', 'DMG'],
+  githubUrl: 'https://github.com/cesaryuri',
+  diagram: {
+    pt: {
+      input: { label: '5× GAME BOY' },
+      core: { label: 'CY-1UP // JUMP.ROM', accent: true },
+      branches: [{ label: 'CANVAS 60FPS' }],
+      output: { label: 'LCD' },
+    },
+    en: {
+      input: { label: '5× GAME BOY' },
+      core: { label: 'CY-1UP // JUMP.ROM', accent: true },
+      branches: [{ label: 'CANVAS 60FPS' }],
+      output: { label: 'LCD' },
     },
   },
 };

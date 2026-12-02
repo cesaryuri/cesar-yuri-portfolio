@@ -1,5 +1,14 @@
-import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../../data/portfolio';
+import { useState } from 'react';
+import {
+  Lang,
+  MODULES_META,
+  ProjectCartridge,
+  SECRET_MARIO_ID,
+  UI_COPY,
+} from '../../data/portfolio';
 import { LcdPalette, ScreenMode } from '../../hooks/useConsoleState';
+import { playCoinBeep } from '../../services/retroAudio';
+import { MarioLcdGame } from './MarioLcdGame';
 
 interface Props {
   lang: Lang;
@@ -10,9 +19,11 @@ interface Props {
   lcdPalette: LcdPalette;
   isPoweredOn: boolean;
   isBooting: boolean;
+  jumpSignal: number;
   onConfirm: () => void;
   onPowerOn: () => void;
   onJumpToTray: () => void;
+  onUnlockMario?: () => void;
 }
 
 export function ConsoleScreen({
@@ -24,12 +35,28 @@ export function ConsoleScreen({
   lcdPalette,
   isPoweredOn,
   isBooting,
+  jumpSignal,
   onConfirm,
   onPowerOn,
   onJumpToTray,
+  onUnlockMario,
 }: Props) {
   const meta = project ? MODULES_META[project.module] : null;
   const copy = UI_COPY[lang];
+  const [coinTaps, setCoinTaps] = useState(0);
+  const [coinPopKey, setCoinPopKey] = useState(0);
+
+  const handleBezelTap = () => {
+    const next = coinTaps + 1;
+    setCoinPopKey((k) => k + 1);
+    if (next >= 5) {
+      setCoinTaps(0);
+      onUnlockMario?.();
+    } else {
+      setCoinTaps(next);
+      playCoinBeep();
+    }
+  };
 
   return (
     <div className="gb-bezel">
@@ -108,6 +135,12 @@ export function ConsoleScreen({
                     &gt; MOUNT {project.code} [OK]
                   </div>
                 </div>
+              ) : project.id === SECRET_MARIO_ID ? (
+                <MarioLcdGame
+                  lang={lang}
+                  lcdPalette={lcdPalette}
+                  jumpSignal={jumpSignal}
+                />
               ) : screenMode === 'overview' ? (
                 <div className="gb-specs-view">
                   <div className="gb-specs-content">
@@ -149,7 +182,19 @@ export function ConsoleScreen({
       </div>
 
       <div className="gb-bezel-footer">
-        <span>GAME BOY</span>
+        <button
+          type="button"
+          className="gb-bezel-secret-btn"
+          onClick={handleBezelTap}
+          aria-label="Game Boy"
+        >
+          <span>GAME BOY</span>
+          {coinPopKey > 0 && (
+            <span key={coinPopKey} className="gb-coin-pop" aria-hidden="true">
+              +1
+            </span>
+          )}
+        </button>
         <span className="gb-color-mark">
           {lcdPalette === 'dmg' ? 'DMG-01' : 'MODULAR'}
         </span>
