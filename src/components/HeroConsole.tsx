@@ -84,6 +84,14 @@ export function HeroConsole({
                     <span>▲</span>
                     <span>{lang === 'pt' ? 'Ejetar' : 'Eject'}</span>
                   </button>
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-secondary hw-btn-sm"
+                    onClick={jumpToTray}
+                  >
+                    <span>{copy.ctaPrimary}</span>
+                    <ArrowDown size={13} />
+                  </button>
                 </div>
               </div>
             ) : (
