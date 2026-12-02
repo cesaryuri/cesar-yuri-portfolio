@@ -68,7 +68,7 @@
 }
 
 .hero-active-pak {
-  background: var(--bg-shell);
+  background: var(--bg-surface);
   border: 1.5px solid var(--border-hard);
   border-left: 5px solid var(--mod-ai);
   border-radius: 8px;
