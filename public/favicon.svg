@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Classic Game Boy DMG-01 Silhouette (Signature Rounded Bottom-Right Corner) -->
+  <path
+    d="M14 4 H50 A5 5 0 0 1 55 9 V43 A17 17 0 0 1 38 60 H14 A5 5 0 0 1 9 55 V9 A5 5 0 0 1 14 4 Z"
+    fill="#e8e6de"
+    stroke="#181816"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Slate-Gray Screen Bezel -->
+  <rect
+    x="15"
+    y="10"
+    width="34"
+    height="25"
+    rx="3.5"
+    fill="#6d7076"
+    stroke="#181816"
+    stroke-width="2.5"
+  />
+  <!-- Classic DMG-01 Green LCD Screen -->
+  <rect
+    x="20"
+    y="14"
+    width="24"
+    height="17"
+    rx="1.5"
+    fill="#8bac0f"
+    stroke="#0f380f"
+    stroke-width="2"
+  />
+  <!-- Tiny Power LED -->
+  <circle cx="17.5" cy="21" r="1.4" fill="#d9521e" />
+  <!-- Crisp D-Pad Cross -->
+  <path
+    d="M21 41 H25 V45 H29 V49 H25 V53 H21 V49 H17 V45 H21 Z"
+    fill="#181816"
+  />
+  <!-- Angled B & A Buttons -->
+  <circle cx="38" cy="49" r="3.6" fill="#232426" stroke="#181816" stroke-width="1.2" />
+  <circle cx="46.5" cy="44" r="3.6" fill="#d9521e" stroke="#181816" stroke-width="1.2" />
+</svg>

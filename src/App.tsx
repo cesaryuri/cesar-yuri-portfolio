@@ -1,7 +1,17 @@
-import { useState } from 'react';
-import { MODULE_ORDER, ModuleId, PROJECTS, ProjectCartridge } from './data/portfolio';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  MODULE_ORDER,
+  ModuleId,
+  PROJECTS,
+  ProjectCartridge,
+  SECRET_MARIO_ID,
+  SECRET_SHELL_ID,
+  SECRET_SYNTH_ID,
+  TrayFilter,
+} from './data/portfolio';
 import { usePreferences } from './hooks/usePreferences';
 import { usePageNavigation } from './hooks/usePageNavigation';
+import { useSecrets } from './hooks/useSecrets';
 import { TopBar } from './components/TopBar';
 import { HeroConsole } from './components/HeroConsole';
 import { CartridgeBay } from './components/CartridgeBay';
@@ -10,6 +20,8 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { ExpansionPaks } from './components/ExpansionPaks';
 import { IoPortsFooter } from './components/IoPortsFooter';
 import { CaseModal } from './components/CaseModal';
+import { CvModal } from './components/CvModal';
+import { ShellModal } from './components/ShellModal';
 import { PageNavigator } from './components/ui/PageNavigator';
 
 export function App() {
@@ -17,25 +29,73 @@ export function App() {
   const { activePage, currentIndex, totalPages, goToPage, goPrev, goNext } =
     usePageNavigation();
 
-  const [filter, setFilter] = useState<'all' | ModuleId>('all');
-  const [activeProjectId, setActiveProjectId] = useState<string>(PROJECTS[0].id);
+  const [filter, setFilter] = useState<TrayFilter>('all');
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
+  const [isShellOpen, setIsShellOpen] = useState(false);
+  const [isCvOpen, setIsCvOpen] = useState(false);
+
+  const handleCloseCaseModal = useCallback(() => setModalProject(null), []);
+  const handleOpenShellModal = useCallback(() => setIsShellOpen(true), []);
+
+  const {
+    shellUnlocked,
+    marioUnlocked,
+    synthUnlocked,
+    projectsWithColors,
+    toastState,
+    pushKonamiInput,
+    handleUnlockMario,
+    handleUnlockSynth,
+    handleUnlockAllSecrets,
+    handleLockShell,
+    handlePaintCartridge,
+    resolveActiveProject,
+  } = useSecrets({
+    lang,
+    onSelectFilter: setFilter,
+    onSelectProject: setActiveProjectId,
+    onOpenShellModal: handleOpenShellModal,
+    onCloseCaseModal: handleCloseCaseModal,
+  });
+
+  // Single source of truth for modal body scroll lock
+  useEffect(() => {
+    document.body.style.overflow =
+      modalProject || isShellOpen || isCvOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [modalProject, isShellOpen, isCvOpen]);
 
   const filteredProjects =
-    filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
+    filter === 'all' || filter === 'secret'
+      ? projectsWithColors
+      : projectsWithColors.filter((p) => p.module === filter);
 
-  const activeProject =
-    PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
+  const activeProject = resolveActiveProject(activeProjectId);
+
+  const handleOpenCase = useCallback((proj: ProjectCartridge) => {
+    if (proj.id === SECRET_MARIO_ID || proj.id === SECRET_SYNTH_ID) return;
+    if (proj.isSecret || proj.id === SECRET_SHELL_ID) {
+      setIsShellOpen(true);
+      return;
+    }
+    setModalProject(proj);
+  }, []);
 
   const handleCycleModule = () => {
-    const cycle: ('all' | ModuleId)[] = ['all', ...MODULE_ORDER];
-    const nextFilter = cycle[(cycle.indexOf(filter) + 1) % cycle.length];
-    setFilter(nextFilter);
-    const nextList =
-      nextFilter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.module === nextFilter);
-    if (nextList[0]) setActiveProjectId(nextList[0].id);
+    const cycle: TrayFilter[] = ['all', ...MODULE_ORDER];
+    const idx = cycle.indexOf(filter);
+    setFilter(cycle[(idx + 1) % cycle.length]);
+  };
+
+  const handleSelectModuleFromStack = (modId: ModuleId) => {
+    setFilter(modId);
+    goToPage('home');
+    window.setTimeout(() => {
+      document.getElementById('cartridge-tray')?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
   };
 
   const modalIndex = modalProject
@@ -59,6 +119,7 @@ export function App() {
         onChangeTheme={setTheme}
         activePage={activePage}
         onSelectPage={goToPage}
+        onOpenCvModal={() => setIsCvOpen(true)}
       />
 
       <main className="page-viewport" key={activePage}>
@@ -69,29 +130,41 @@ export function App() {
               projects={filteredProjects}
               activeProject={activeProject}
               onSelectProject={setActiveProjectId}
+              onEjectProject={() => setActiveProjectId(null)}
               onCycleModule={handleCycleModule}
-              onOpenCase={setModalProject}
+              onOpenCase={handleOpenCase}
+              onKonamiInput={pushKonamiInput}
+              onUnlockMario={handleUnlockMario}
+              onUnlockSynth={handleUnlockSynth}
             />
             <CartridgeBay
               lang={lang}
+              projects={projectsWithColors}
               filter={filter}
               onChangeFilter={setFilter}
-              activeProjectId={activeProject.id}
+              activeProjectId={activeProjectId}
               onSelectProject={setActiveProjectId}
-              onOpenModal={setModalProject}
+              onEjectProject={() => setActiveProjectId(null)}
+              onOpenModal={handleOpenCase}
+              shellUnlocked={shellUnlocked}
+              marioUnlocked={marioUnlocked}
+              synthUnlocked={synthUnlocked}
+              onOpenShell={handleOpenShellModal}
             />
           </>
         )}
 
         {activePage === 'engineering' && (
           <div className="stacked-page">
-            <PatchbaySection lang={lang} />
+            <PatchbaySection lang={lang} onSelectModule={handleSelectModuleFromStack} />
             <QuestLogSection lang={lang} />
           </div>
         )}
 
         {activePage === 'lab' && <ExpansionPaks lang={lang} />}
-        {activePage === 'contact' && <IoPortsFooter lang={lang} />}
+        {activePage === 'contact' && (
+          <IoPortsFooter lang={lang} onOpenCvModal={() => setIsCvOpen(true)} />
+        )}
       </main>
 
       <PageNavigator
@@ -107,13 +180,43 @@ export function App() {
       <CaseModal
         project={modalProject}
         lang={lang}
-        onClose={() => setModalProject(null)}
+        onClose={handleCloseCaseModal}
         onPrevProject={() => stepModalProject(-1)}
         onNextProject={() => stepModalProject(1)}
         positionLabel={
           modalIndex >= 0 ? `${modalIndex + 1} / ${PROJECTS.length}` : undefined
         }
       />
+
+      <CvModal isOpen={isCvOpen} lang={lang} onClose={() => setIsCvOpen(false)} />
+
+      <ShellModal
+        isOpen={isShellOpen}
+        lang={lang}
+        theme={theme}
+        onClose={() => setIsShellOpen(false)}
+        onOpenProject={(proj) => {
+          setActiveProjectId(proj.id);
+          setModalProject(proj);
+        }}
+        onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        onToggleLang={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+        onPaintCartridge={handlePaintCartridge}
+        onUnlockAllSecrets={handleUnlockAllSecrets}
+        onLockShell={handleLockShell}
+      />
+
+      {toastState && (
+        <div
+          key={toastState.id}
+          className="secret-toast"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="secret-toast-star">★</span>
+          <span>{toastState.msg}</span>
+        </div>
+      )}
     </div>
   );
 }

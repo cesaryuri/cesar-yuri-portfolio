@@ -1,7 +1,17 @@
 export type Lang = 'pt' | 'en';
 export type Theme = 'light' | 'dark';
 export type ModuleId = 'mod-01' | 'mod-02' | 'mod-03';
+export type TrayFilter = 'all' | ModuleId | 'secret';
 export type PageId = 'home' | 'engineering' | 'lab' | 'contact';
+export type CartridgeShellColor =
+  | 'default'
+  | 'orange'
+  | 'red'
+  | 'blue'
+  | 'green'
+  | 'yellow'
+  | 'gold'
+  | 'translucent';
 
 export interface ArchNode {
   label: string;
@@ -27,12 +37,20 @@ export interface ModuleMetadata {
   stack: string[];
 }
 
+export interface ProjectMedia {
+  src: string;
+  alt?: Record<Lang, string>;
+  caption?: Record<Lang, string>;
+}
+
 export interface ProjectCartridge {
   id: string;
   code: string;
   module: ModuleId;
   featured?: boolean;
   wide?: boolean;
+  shellColor?: CartridgeShellColor;
+  isSecret?: boolean;
   title: Record<Lang, string>;
   badge: Record<Lang, string>;
   shortDesc: Record<Lang, string>;
@@ -41,7 +59,9 @@ export interface ProjectCartridge {
   context: Record<Lang, string>;
   results: Record<Lang, string>;
   stack: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  externalLinks?: { label: Record<Lang, string>; url: string }[];
+  media?: ProjectMedia;
   diagram: Record<Lang, ArchDiagram>;
 }
 
@@ -55,10 +75,12 @@ export interface QuestItem {
   tag: string;
   title: string;
   desc: string;
+  tags?: string[];
 }
 
 export interface LabItem {
   code: string;
+  status?: string;
   title: string;
   desc: string;
 }
@@ -94,6 +116,7 @@ export interface UiCopy {
   paginationBank: string;
   patchbayKicker: string;
   patchbayTitle: string;
+  viewModuleProjects: string;
   principles: PrincipleItem[];
   questKicker: string;
   questTitle: string;

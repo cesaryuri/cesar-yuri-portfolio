@@ -3,17 +3,24 @@ import {
   Lang,
   MODULES_META,
   ProjectCartridge,
+  SECRET_MARIO_ID,
+  SECRET_SYNTH_ID,
   UI_COPY,
 } from '../data/portfolio';
 import { GameBoyConsole } from './console/GameBoyConsole';
+import { KonamiToken } from '../hooks/useKonamiCode';
 
 interface Props {
   lang: Lang;
   projects: ProjectCartridge[];
-  activeProject: ProjectCartridge;
+  activeProject: ProjectCartridge | null;
   onSelectProject: (id: string) => void;
+  onEjectProject: () => void;
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
+  onKonamiInput?: (token: KonamiToken) => void;
+  onUnlockMario?: () => void;
+  onUnlockSynth?: () => void;
 }
 
 export function HeroConsole({
@@ -21,11 +28,15 @@ export function HeroConsole({
   projects,
   activeProject,
   onSelectProject,
+  onEjectProject,
   onCycleModule,
   onOpenCase,
+  onKonamiInput,
+  onUnlockMario,
+  onUnlockSynth,
 }: Props) {
   const copy = UI_COPY[lang];
-  const activeMeta = MODULES_META[activeProject.module];
+  const activeMeta = activeProject ? MODULES_META[activeProject.module] : null;
 
   const jumpToTray = () => {
     document.getElementById('cartridge-tray')?.scrollIntoView({ behavior: 'smooth' });
@@ -44,43 +55,120 @@ export function HeroConsole({
             <p className="hero-sub">{copy.heroSub}</p>
             <p className="hero-bio">{copy.heroBio}</p>
 
-            {/* Quick Active Cartridge Summary Strip */}
-            <div
-              className="hero-active-pak"
-              style={{ borderLeftColor: activeMeta.colorVar }}
-            >
-              <div className="hero-active-pak-top">
-                <span
-                  className="mod-code-pill"
-                  style={{ background: activeMeta.colorVar }}
-                >
-                  {activeProject.code} · {activeMeta.code}
-                </span>
-                <span className="hero-active-pak-badge">
-                  {activeProject.badge[lang]}
-                </span>
+            {/* Onboarding Prompt when empty, or Active Cartridge Summary once plugged */}
+            {activeProject && activeMeta ? (
+              <div
+                className="hero-active-pak"
+                style={{
+                  borderLeftColor:
+                    activeProject.id === SECRET_MARIO_ID
+                      ? '#dc4c4c'
+                      : activeProject.id === SECRET_SYNTH_ID
+                        ? '#6e7c92'
+                        : activeProject.isSecret
+                          ? 'var(--mod-lab)'
+                          : activeMeta.colorVar,
+                }}
+              >
+                <div className="hero-active-pak-top">
+                  <span
+                    className="mod-code-pill"
+                    style={
+                      activeProject.id === SECRET_MARIO_ID
+                        ? { background: '#b82c2c', color: '#ffffff' }
+                        : activeProject.id === SECRET_SYNTH_ID
+                          ? { background: '#4b5a73', color: '#ffffff' }
+                          : activeProject.isSecret
+                            ? { background: 'var(--mod-lab)', color: '#181816' }
+                            : { background: activeMeta.colorVar }
+                    }
+                  >
+                    {activeProject.code} ·{' '}
+                    {activeProject.id === SECRET_MARIO_ID
+                      ? '1-UP'
+                      : activeProject.id === SECRET_SYNTH_ID
+                        ? '♪ 8B'
+                        : activeProject.isSecret
+                          ? 'SYS'
+                          : activeMeta.code}
+                  </span>
+                  <span className="hero-active-pak-badge">
+                    {activeProject.badge[lang]}
+                  </span>
+                </div>
+                <div className="hero-active-pak-title">
+                  {activeProject.title[lang]}
+                </div>
+                <div className="hero-active-pak-actions">
+                  {activeProject.id !== SECRET_MARIO_ID &&
+                    activeProject.id !== SECRET_SYNTH_ID && (
+                    <button
+                      type="button"
+                      className="hw-btn hw-btn-primary hw-btn-sm"
+                      style={
+                        activeProject.isSecret
+                          ? { background: 'var(--mod-lab)', color: '#181816' }
+                          : { background: activeMeta.colorVar }
+                      }
+                      onClick={() => onOpenCase(activeProject)}
+                    >
+                      <span>▶</span>
+                      <span>
+                        {activeProject.isSecret
+                          ? lang === 'pt'
+                            ? 'ABRIR TERMINAL'
+                            : 'OPEN SHELL'
+                          : copy.inspectCase}
+                      </span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-secondary hw-btn-sm"
+                    onClick={onEjectProject}
+                  >
+                    <span>▲</span>
+                    <span>{lang === 'pt' ? 'Ejetar' : 'Eject'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-secondary hw-btn-sm"
+                    onClick={jumpToTray}
+                  >
+                    <span>{copy.ctaPrimary}</span>
+                    <ArrowDown size={13} />
+                  </button>
+                </div>
               </div>
-              <div className="hero-active-pak-title">{activeProject.title[lang]}</div>
-              <div className="hero-active-pak-actions">
-                <button
-                  type="button"
-                  className="hw-btn hw-btn-primary hw-btn-sm"
-                  style={{ background: activeMeta.colorVar }}
-                  onClick={() => onOpenCase(activeProject)}
-                >
-                  <span>▶</span>
-                  <span>{copy.inspectCase}</span>
-                </button>
-                <button
-                  type="button"
-                  className="hw-btn hw-btn-secondary hw-btn-sm"
-                  onClick={jumpToTray}
-                >
-                  <span>{copy.ctaPrimary}</span>
-                  <ArrowDown size={13} />
-                </button>
+            ) : (
+              <div className="hero-active-pak hero-empty-pak">
+                <div className="hero-active-pak-top">
+                  <span className="hero-empty-slot-pill">
+                    <span className="led led-standby" />
+                    SLOT 01 · STANDBY
+                  </span>
+                  <span className="hero-active-pak-badge">
+                    {lang === 'pt' ? 'AGUARDANDO CARTUCHO' : 'AWAITING CARTRIDGE'}
+                  </span>
+                </div>
+                <div className="hero-active-pak-title">
+                  {lang === 'pt'
+                    ? 'Escolha um cartucho na bandeja abaixo para iniciar.'
+                    : 'Pick a cartridge from the tray below to power on.'}
+                </div>
+                <div className="hero-active-pak-actions">
+                  <button
+                    type="button"
+                    className="hw-btn hw-btn-primary hw-btn-sm"
+                    onClick={jumpToTray}
+                  >
+                    <span>▶</span>
+                    <span>{copy.ctaPrimary}</span>
+                    <ArrowDown size={13} />
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="hero-actions">
               <a
@@ -108,9 +196,13 @@ export function HeroConsole({
             projects={projects}
             activeProject={activeProject}
             onSelectProject={onSelectProject}
+            onEjectProject={onEjectProject}
             onCycleModule={onCycleModule}
             onOpenCase={onOpenCase}
             onJumpToTray={jumpToTray}
+            onKonamiInput={onKonamiInput}
+            onUnlockMario={onUnlockMario}
+            onUnlockSynth={onUnlockSynth}
           />
         </div>
       </div>

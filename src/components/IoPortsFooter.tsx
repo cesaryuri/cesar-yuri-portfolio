@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/portfolio';
+import { SectionHeader } from './ui/SectionHeader';
 
 const EMAIL_ADDRESS = 'cesaryurisam@gmail.com';
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}`;
 
 interface Props {
   lang: Lang;
+  onOpenCvModal: () => void;
 }
 
-export function IoPortsFooter({ lang }: Props) {
+export function IoPortsFooter({ lang, onOpenCvModal }: Props) {
   const copy = UI_COPY[lang];
   const [copied, setCopied] = useState(false);
 
@@ -22,94 +25,139 @@ export function IoPortsFooter({ lang }: Props) {
     }
   };
 
+  const quickSpecs =
+    lang === 'pt'
+      ? [
+          { k: 'OBJETIVO', v: 'Estágio ou Dev Júnior' },
+          { k: 'MODALIDADE', v: 'Remoto · Híbrido (PE)' },
+          { k: 'ATUAÇÃO', v: 'IA Aplicada · Backend · IoT' },
+        ]
+      : [
+          { k: 'TARGET ROLE', v: 'Internship or Junior Engineer' },
+          { k: 'MODALITY', v: 'Remote · Hybrid (PE, BR)' },
+          { k: 'FOCUS AREAS', v: 'Applied AI · Backend · IoT' },
+        ];
+
   return (
     <footer id="contato" className="section">
       <div className="container">
-        <div className="io-card">
-          <div className="section-kicker" style={{ marginBottom: 8 }}>
-            {copy.contactKicker}
-          </div>
-          <h2 className="section-title" style={{ marginBottom: 10 }}>
-            {copy.contactTitle}
-          </h2>
-          <p className="section-sub">{copy.contactSub}</p>
+        <SectionHeader
+          kicker={copy.contactKicker}
+          serigraphy="REAR PANEL // DIRECT LINK"
+          title={copy.contactTitle}
+          subtitle={copy.contactSub}
+        />
 
-          <div className="availability-strip">
-            <span className="led led-online" />
-            <span>
-              {lang === 'pt'
-                ? 'Estágio ou Desenvolvedor Júnior · Remoto ou Pernambuco (PE) · IA Aplicada, Backend & IoT'
-                : 'Internship or Junior Engineer · Remote or Pernambuco (BR) · Applied AI, Backend & IoT'}
+        <div className="rack-panel io-backpanel">
+          <div className="rack-header">
+            <span>I/O_BACKPANEL // 4 PORTS</span>
+            <span className="io-status-indicator">
+              <span className="led led-online" />
+              <span>{lang === 'pt' ? 'DISPONÍVEL' : 'AVAILABLE'}</span>
             </span>
           </div>
 
-          <div className="io-ports-grid">
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="io-port-btn primary"
-              style={{ textAlign: 'left' }}
-            >
-              {copied ? <Check size={18} /> : <Copy size={18} />}
-              <div className="io-port-meta">
-                <span className="io-port-code">[PORT 01 · EMAIL]</span>
-                <span className="io-port-name">
-                  {copied
-                    ? lang === 'pt'
-                      ? 'Copiado!'
-                      : 'Copied!'
-                    : lang === 'pt'
-                      ? 'Copiar E-mail'
-                      : 'Copy Email'}
-                </span>
-              </div>
-            </button>
+          <div className="io-panel-body">
+            <div className="io-specs-grid">
+              {quickSpecs.map((spec) => (
+                <div className="io-spec-cell" key={spec.k}>
+                  <span className="io-spec-k">{spec.k}</span>
+                  <span className="io-spec-v">{spec.v}</span>
+                </div>
+              ))}
+            </div>
 
-            <a
-              href="https://www.linkedin.com/in/cesaryuri"
-              target="_blank"
-              rel="noreferrer"
-              className="io-port-btn"
-            >
-              <Linkedin size={18} />
-              <div className="io-port-meta">
-                <span className="io-port-code">[PORT 02 · NET]</span>
-                <span className="io-port-name">LinkedIn ↗</span>
-              </div>
-            </a>
+            <div className="io-ports-grid">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="io-port-btn primary"
+                style={{ textAlign: 'left' }}
+              >
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+                <div className="io-port-meta">
+                  <span className="io-port-code">[PORT 01 · EMAIL]</span>
+                  <span className="io-port-name">
+                    {copied
+                      ? lang === 'pt'
+                        ? 'Copiado!'
+                        : 'Copied!'
+                      : lang === 'pt'
+                        ? 'Copiar E-mail'
+                        : 'Copy Email'}
+                  </span>
+                </div>
+              </button>
 
-            <a
-              href="https://github.com/cesaryuri"
-              target="_blank"
-              rel="noreferrer"
-              className="io-port-btn"
-            >
-              <Github size={18} />
-              <div className="io-port-meta">
-                <span className="io-port-code">[PORT 03 · GIT]</span>
-                <span className="io-port-name">GitHub (@cesaryuri) ↗</span>
-              </div>
-            </a>
+              <a
+                href="https://www.linkedin.com/in/cesar-yuri/"
+                target="_blank"
+                rel="noreferrer"
+                className="io-port-btn"
+              >
+                <Linkedin size={18} />
+                <div className="io-port-meta">
+                  <span className="io-port-code">[PORT 02 · NET]</span>
+                  <span className="io-port-name">LinkedIn ↗</span>
+                </div>
+              </a>
 
-            <a href={`mailto:${EMAIL_ADDRESS}`} className="io-port-btn">
-              <Mail size={18} />
-              <div className="io-port-meta">
-                <span className="io-port-code">[PORT 04 · MAILTO]</span>
-                <span className="io-port-name">
-                  {lang === 'pt' ? 'Abrir E-mail' : 'Send Email'} ↗
-                </span>
-              </div>
-            </a>
-          </div>
+              <a
+                href="https://github.com/cesaryuri"
+                target="_blank"
+                rel="noreferrer"
+                className="io-port-btn"
+              >
+                <Github size={18} />
+                <div className="io-port-meta">
+                  <span className="io-port-code">[PORT 03 · GIT]</span>
+                  <span className="io-port-name">GitHub (@cesaryuri) ↗</span>
+                </div>
+              </a>
 
-          <div className="cv-hint-row">
-            <FileDown size={14} />
-            <span>{EMAIL_ADDRESS}</span>
+              <button
+                type="button"
+                onClick={onOpenCvModal}
+                className="io-port-btn"
+                style={{ textAlign: 'left' }}
+              >
+                <FileDown size={18} />
+                <div className="io-port-meta">
+                  <span className="io-port-code">[PORT 04 · DOC]</span>
+                  <span className="io-port-name">
+                    {lang === 'pt' ? 'Currículos (4 Perfis) ↓' : 'Resumes (4 Profiles) ↓'}
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <div className="io-direct-bar">
+              <span className="io-direct-line">
+                <Mail size={13} />
+                <span>{lang === 'pt' ? 'CANAL DIRETO' : 'DIRECT LINE'} ·</span>
+                <a
+                  href={GMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="io-direct-email"
+                >
+                  {EMAIL_ADDRESS}
+                </a>
+              </span>
+              <span className="io-direct-meta">
+                {lang === 'pt'
+                  ? 'UFRPE · ENGENHARIA DA COMPUTAÇÃO'
+                  : 'UFRPE · COMPUTER ENGINEERING'}
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>{copy.footerNote}</span>
+          <span className="pcb-clue" aria-hidden="true">
+            PCB-04 // B A
+          </span>
           <span>CY-GB26 // LIGHT &amp; MATTE DARK BUILD</span>
         </div>
       </div>

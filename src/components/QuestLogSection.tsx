@@ -34,9 +34,24 @@ export function QuestLogSection({ lang }: Props) {
                   <div>
                     <div className="quest-title">{q.title}</div>
                     <p className="quest-desc">{q.desc}</p>
+                    {q.tags && q.tags.length > 0 && (
+                      <div className="quest-tags">
+                        {q.tags.map((tag) => (
+                          <span className="quest-tag-chip" key={tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="pcb-clue-row">
+              <span className="pcb-clue pcb-clue-screen" aria-hidden="true">
+                PCB-02 // ↓ ↓
+              </span>
             </div>
           </div>
         </div>

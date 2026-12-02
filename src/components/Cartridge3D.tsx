@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react';
-import { Lang, MODULES_META, ProjectCartridge } from '../data/portfolio';
+import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { useCardTilt3D } from '../hooks/useCardTilt3D';
 import { StackPills } from './ui/StackPills';
 
@@ -9,6 +9,7 @@ interface Props {
   isSelected: boolean;
   isWide: boolean;
   onSelect: () => void;
+  onEject: () => void;
   onOpenCase: () => void;
 }
 
@@ -18,22 +19,70 @@ export function Cartridge3D({
   isSelected,
   isWide,
   onSelect,
+  onEject,
   onOpenCase,
 }: Props) {
   const meta = MODULES_META[project.module];
+  const copy = UI_COPY[lang];
   const { tiltStyle, onMouseMove, onMouseLeave } = useCardTilt3D();
+
+  // When plugged into the Game Boy, leave an empty recessed slot in the tray
+  if (isSelected) {
+    return (
+      <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
+        <div
+          className="cartridge-empty-slot"
+          style={{ borderColor: meta.colorVar }}
+        >
+          <div className="empty-slot-top">
+            <span className="led" style={{ background: meta.colorVar }} />
+            <span>
+              {project.code} · {copy.pluggedLabel}
+            </span>
+          </div>
+          <div className="empty-slot-title">{project.title[lang]}</div>
+          <p className="empty-slot-hint">
+            {lang === 'pt'
+              ? 'Cartucho encaixado no Game Boy lá em cima.'
+              : 'Cartridge currently loaded in the Game Boy above.'}
+          </p>
+          <div className="empty-slot-actions">
+            <button
+              type="button"
+              className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={onEject}
+            >
+              <span>▲</span>
+              <span>{lang === 'pt' ? 'Devolver' : 'Eject'}</span>
+            </button>
+            <button
+              type="button"
+              className="hw-btn hw-btn-primary hw-btn-sm"
+              style={{ background: meta.colorVar }}
+              onClick={onOpenCase}
+            >
+              <span>▶</span>
+              <span>{copy.inspectCase}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const cardStyle: CSSProperties = {
     ...tiltStyle,
-    outlineColor: isSelected ? meta.colorVar : undefined,
   };
+
+  const shellClass =
+    project.shellColor && project.shellColor !== 'default'
+      ? `cartridge-shell-${project.shellColor}`
+      : '';
 
   return (
     <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
-      <button
-        type="button"
-        className={`cartridge-card cartridge-gb-3d ${isSelected ? 'selected' : ''}`}
-        onClick={onSelect}
+      <article
+        className={`cartridge-card cartridge-gb-3d ${shellClass} ${isSelected ? 'selected' : ''}`}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
         style={cardStyle}
@@ -73,18 +122,19 @@ export function Cartridge3D({
 
                 <div className="cartridge-footer-row">
                   <span style={{ color: meta.colorVar }}>
-                    {isSelected ? '● ACTIVE' : '▶ INSERT'}
+                    {isSelected ? `● ${copy.pluggedLabel}` : `▶ ${copy.insertLabel}`}
                   </span>
-                  <span
+                  <button
+                    type="button"
                     className="cartridge-case-link"
-                    onClick={(e) => {
-                      e.stopPropagation();
+                    aria-label={`${copy.inspectCase}: ${project.title[lang]}`}
+                    onClick={() => {
                       onSelect();
                       onOpenCase();
                     }}
                   >
-                    CASE ↗
-                  </span>
+                    {copy.inspectCase} ↗
+                  </button>
                 </div>
               </div>
             </div>
@@ -100,7 +150,16 @@ export function Cartridge3D({
             <span className="edge-pin" key={idx} />
           ))}
         </div>
-      </button>
+        <button
+          type="button"
+          className="cartridge-select-overlay"
+          aria-label={`${project.title[lang]} — ${
+            isSelected ? copy.pluggedLabel : copy.insertLabel
+          }`}
+          aria-pressed={isSelected}
+          onClick={onSelect}
+        />
+      </article>
     </div>
   );
 }

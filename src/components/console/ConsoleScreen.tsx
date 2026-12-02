@@ -1,17 +1,32 @@
-import { Lang, MODULES_META, ProjectCartridge } from '../../data/portfolio';
+import { useState } from 'react';
+import {
+  Lang,
+  MODULES_META,
+  ProjectCartridge,
+  SECRET_MARIO_ID,
+  SECRET_SYNTH_ID,
+  UI_COPY,
+} from '../../data/portfolio';
 import { LcdPalette, ScreenMode } from '../../hooks/useConsoleState';
+import { playCoinBeep } from '../../services/retroAudio';
+import { MarioLcdGame } from './MarioLcdGame';
+import { SynthLcdApp } from './SynthLcdApp';
 
 interface Props {
   lang: Lang;
-  project: ProjectCartridge;
+  project: ProjectCartridge | null;
   projectIndex: number;
   totalProjects: number;
   screenMode: ScreenMode;
   lcdPalette: LcdPalette;
   isPoweredOn: boolean;
   isBooting: boolean;
+  jumpSignal: number;
+  waveSignal: number;
   onConfirm: () => void;
   onPowerOn: () => void;
+  onJumpToTray: () => void;
+  onUnlockMario?: () => void;
 }
 
 export function ConsoleScreen({
@@ -23,10 +38,29 @@ export function ConsoleScreen({
   lcdPalette,
   isPoweredOn,
   isBooting,
+  jumpSignal,
+  waveSignal,
   onConfirm,
   onPowerOn,
+  onJumpToTray,
+  onUnlockMario,
 }: Props) {
-  const meta = MODULES_META[project.module];
+  const meta = project ? MODULES_META[project.module] : null;
+  const copy = UI_COPY[lang];
+  const [coinTaps, setCoinTaps] = useState(0);
+  const [coinPopKey, setCoinPopKey] = useState(0);
+
+  const handleBezelTap = () => {
+    const next = coinTaps + 1;
+    setCoinPopKey((k) => k + 1);
+    if (next >= 5) {
+      setCoinTaps(0);
+      onUnlockMario?.();
+    } else {
+      setCoinTaps(next);
+      playCoinBeep();
+    }
+  };
 
   return (
     <div className="gb-bezel">
@@ -51,6 +85,8 @@ export function ConsoleScreen({
             !isPoweredOn ? 'powered-off' : isBooting ? 'booting' : ''
           }`}
         >
+          <div className="gb-lcd-glare" aria-hidden="true" />
+
           {!isPoweredOn ? (
             <button
               type="button"
@@ -60,16 +96,40 @@ export function ConsoleScreen({
             >
               <span className="gb-off-title">SYSTEM STANDBY</span>
               <span className="gb-off-hint">
-                {lang === 'pt' ? 'FLIP ON OU APERTE [A]' : 'FLIP ON OR PRESS [A]'}
+                {lang === 'pt' ? 'FLIP ON PARA LIGAR' : 'FLIP ON TO POWER UP'}
               </span>
             </button>
+          ) : !project ? (
+            <div className="gb-empty-standby">
+              <span className="gb-empty-badge">NO CARTRIDGE</span>
+              <p className="gb-empty-text">
+                {lang === 'pt'
+                  ? 'Encaixe um cartucho na bandeja abaixo para iniciar o projeto.'
+                  : 'Insert a cartridge from the tray below to boot the project.'}
+              </p>
+              <div className="gb-empty-actions">
+                <button
+                  type="button"
+                  className="gb-empty-btn"
+                  onClick={onJumpToTray}
+                >
+                  {lang === 'pt' ? '▶ VER CARTUCHOS ↓' : '▶ BROWSE CARTRIDGES ↓'}
+                </button>
+              </div>
+            </div>
           ) : (
             <>
               <div className="screen-header">
                 <span>
-                  {project.code} · {projectIndex + 1}/{totalProjects}
+                  {project.isSecret
+                    ? `${project.code} · GOLD`
+                    : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
                 </span>
-                <span>{isBooting ? 'BOOTING...' : `${meta.code} · [A]`}</span>
+                <span>
+                  {isBooting
+                    ? 'BOOTING...'
+                    : `${project.isSecret ? 'SYS' : meta?.code} · [A]`}
+                </span>
               </div>
 
               {isBooting ? (
@@ -79,22 +139,46 @@ export function ConsoleScreen({
                     &gt; MOUNT {project.code} [OK]
                   </div>
                 </div>
+              ) : project.id === SECRET_MARIO_ID ? (
+                <MarioLcdGame
+                  lang={lang}
+                  lcdPalette={lcdPalette}
+                  jumpSignal={jumpSignal}
+                />
+              ) : project.id === SECRET_SYNTH_ID ? (
+                <SynthLcdApp waveSignal={waveSignal} />
               ) : screenMode === 'overview' ? (
                 <div className="gb-specs-view">
-                  <div className="gb-lcd-badge">{project.badge[lang]}</div>
-                  <div className="gb-specs-title">{project.title[lang]}</div>
-                  <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
-                  <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
-                    <span>▶</span>
-                    <span>{lang === 'pt' ? 'ABRIR CASE [A]' : 'OPEN CASE [A]'}</span>
-                  </button>
+                  <div className="gb-specs-content">
+                    <div className="gb-lcd-badge">{project.badge[lang]}</div>
+                    <div className="gb-specs-title">{project.title[lang]}</div>
+                    <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
+                  </div>
+                  <div className="gb-lcd-bottom-row">
+                    <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
+                      <span>▶</span>
+                      <span>
+                        {project.isSecret
+                          ? lang === 'pt'
+                            ? 'ABRIR TERMINAL [A]'
+                            : 'OPEN SHELL [A]'
+                          : `${copy.inspectCase} [A]`}
+                      </span>
+                    </button>
+                    <span className="gb-lcd-page-ind">◀ 1/2 ▶</span>
+                  </div>
                 </div>
               ) : (
                 <div className="gb-specs-view">
-                  <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
-                  <p className="gb-specs-desc">{project.decision[lang]}</p>
-                  <div className="gb-specs-stack">
-                    {project.stack.slice(0, 5).join(' · ')}
+                  <div className="gb-specs-content">
+                    <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
+                    <p className="gb-specs-desc">{project.decision[lang]}</p>
+                  </div>
+                  <div className="gb-lcd-bottom-row">
+                    <div className="gb-specs-stack">
+                      {project.stack.slice(0, 6).join(' · ')}
+                    </div>
+                    <span className="gb-lcd-page-ind">◀ 2/2 ▶</span>
                   </div>
                 </div>
               )}
@@ -104,7 +188,19 @@ export function ConsoleScreen({
       </div>
 
       <div className="gb-bezel-footer">
-        <span>GAME BOY</span>
+        <button
+          type="button"
+          className="gb-bezel-secret-btn"
+          onClick={handleBezelTap}
+          aria-label="Game Boy"
+        >
+          <span>GAME BOY</span>
+          {coinPopKey > 0 && (
+            <span key={coinPopKey} className="gb-coin-pop" aria-hidden="true">
+              +1
+            </span>
+          )}
+        </button>
         <span className="gb-color-mark">
           {lcdPalette === 'dmg' ? 'DMG-01' : 'MODULAR'}
         </span>
