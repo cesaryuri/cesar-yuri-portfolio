@@ -8,12 +8,11 @@ export const EN_COPY: UiCopy = {
     lab: '03. WORKBENCH',
     contact: '04. CONTACT',
   },
-  heroTag: 'COMPUTER ENGINEERING · UFRPE · AI STUDENT RESEARCHER, AFFILIATED WITH NEES',
+  heroTag: 'COMPUTER ENGINEERING · UFRPE · STUDENT RESEARCHER AT NEES',
   heroTitle: 'From low-level to applied AI.',
-  heroSub:
-    'I build systems connecting applied AI, backend engineering, and real hardware.',
+  heroSub: 'I build AI applications, APIs, and web and mobile interfaces.',
   heroBio:
-    'Computer Engineering student at UFRPE and AI student researcher, affiliated with NEES. I build generative AI applications using RAG, LangGraph, and tool calling, alongside Node.js and Python backends, grounded in practical experience with embedded systems, IoT, and robotics.',
+    'I study Computer Engineering at UFRPE and am a student researcher at NEES. I work on generative AI applications, including RAG and agents that query databases. I also build APIs with Node.js and TypeScript and applications with React and Flutter. In IoT projects, I connect firmware, apps, and backend services.',
   ctaPrimary: 'EXPLORE PROJECTS',
   ctaGithub: 'GitHub (@cesaryuri)',
   consoleHeader: 'CY-16 // MODULAR CONSOLE',
@@ -81,7 +80,7 @@ export const EN_COPY: UiCopy = {
     {
       tag: 'CNPq/UFRPE RESEARCH · 2022–2024',
       title: 'Smart public lighting',
-      desc: 'Smart-city prototype using ambient-light and presence sensors, MQTT telemetry, and a web dashboard for real-time monitoring.',
+      desc: 'Smart-city prototype using ambient-light and presence sensors, MQTT telemetry, and a Flutter app for real-time monitoring.',
       tags: ['ESP32', 'MQTT', 'IoT', 'Smart Cities'],
     },
     {
@@ -127,8 +126,8 @@ export const EN_COPY: UiCopy = {
   ],
   offDutyTitle: 'OFF-DUTY // INTERESTS',
   offDutyText:
-    'Outside of code, I enjoy music and sound synthesis, maker electronics, and the modular engineering of classic games and consoles — from the SNES to Zelda and Chrono Trigger.',
-  offDutyBadges: ['♪ SYNTH & AUDIO', '⚡ MAKER ELECTRONICS', '◆ CLASSIC GAMES'],
+    'Outside of coding, I enjoy music, maker electronics, and video games, from current releases to SNES classics like Zelda and Chrono Trigger.',
+  offDutyBadges: ['♪ AUDIO', '⚡ MAKER ELECTRONICS', '◆ CLASSIC GAMES'],
   contactKicker: '// 04. CONTACT · OPEN TO OPPORTUNITIES',
   contactTitle: 'Let’s build something solid together.',
   contactSub:

@@ -79,10 +79,10 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       en: 'Developed as part of research affiliated with NEES to support end users and support teams through WhatsApp.',
     },
     results: {
-      pt: 'Pipeline multiusuário com LangChain, FAISS e Gemini, com suporte a modelos locais via Ollama e avaliação de respostas com DeepEval.',
-      en: 'Multi-user pipeline with LangChain, FAISS, and Gemini, plus local-model support through Ollama and response evaluation with DeepEval.',
+      pt: 'Integração com a API oficial do WhatsApp e testes comparativos com Gemini, GPT, Claude e modelos locais. A qualidade das respostas é avaliada com métricas para sistemas RAG.',
+      en: 'Integrated with the official WhatsApp API and evaluated across Gemini, GPT, Claude, and local models. RAG response quality is assessed with dedicated metrics.',
     },
-    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Gemini', 'Ollama', 'DeepEval', 'Meta API'],
+    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Gemini', 'GPT', 'Claude', 'Hugging Face', 'DeepEval', 'Meta WhatsApp API'],
     diagram: {
       pt: {
         input: { label: 'WhatsApp Meta API', sub: 'Webhooks Multi-usuário' },
@@ -114,41 +114,41 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'PESQUISA · NEES', en: 'RESEARCH · NEES' },
     shortDesc: {
-      pt: 'Ferramenta para gestores criarem relatórios de alocação de creches a partir de perguntas em linguagem natural.',
-      en: 'Tool for managers to create daycare allocation reports from natural-language questions.',
+      pt: 'Aplicação de IA generativa que transforma perguntas em linguagem natural em consultas a bancos de dados e relatórios textuais, acessível por uma interface Streamlit.',
+      en: 'Generative AI application that turns natural-language questions into database queries and written reports, accessed through a Streamlit interface.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O LangGraph coordena etapas de geração e validação de SQL, mantendo esse fluxo separado do assistente de suporte.',
-      en: 'LangGraph coordinates SQL generation and validation, keeping this workflow separate from the support assistant.',
+      pt: 'O LangGraph coordena a geração, validação e execução de SQL; os resultados consultados alimentam um modelo que redige o relatório em linguagem natural.',
+      en: 'LangGraph coordinates SQL generation, validation, and execution; query results then feed a model that writes the report in natural language.',
     },
     context: {
-      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES para consultar dados relacionais de filas escolares sem escrever SQL manualmente.',
-      en: 'Developed as part of research affiliated with NEES to query relational school-queue data without writing SQL manually.',
+      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES. A aplicação conecta uma interface de usuário ao banco relacional para explorar dados por perguntas, sem exigir que a pessoa escreva SQL manualmente.',
+      en: 'Developed as part of research affiliated with NEES. The application connects a user interface to a relational database, enabling data exploration through questions instead of manually written SQL.',
     },
     results: {
-      pt: 'Agente Text-to-SQL com interface Streamlit que entrega relatórios estruturados e planilhas Excel geradas com openpyxl.',
-      en: 'Text-to-SQL agent with a Streamlit interface that produces structured reports and Excel workbooks using openpyxl.',
+      pt: 'As consultas foram avaliadas com Exact Match (EM) e Execution Accuracy (EX). Também medimos a qualidade textual dos relatórios e obtivemos resultados positivos nessa avaliação.',
+      en: 'Queries were evaluated with Exact Match (EM) and Execution Accuracy (EX). We also assessed report writing quality and obtained positive results in that evaluation.',
     },
-    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'openpyxl'],
+    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'Text-to-SQL', 'EM · EX'],
     diagram: {
       pt: {
-        input: { label: 'Gestor / Streamlit', sub: 'Pergunta Analítica' },
+        input: { label: 'Usuário / Streamlit', sub: 'Pergunta em Linguagem Natural' },
         core: { label: 'Grafo LangGraph', sub: 'Validação & Estado', accent: true },
         branches: [
           { label: 'Gerador SQL', sub: 'Schema & Views' },
           { label: 'PostgreSQL', sub: 'Execução Segura' },
         ],
-        output: { label: 'Relatório Estruturado', sub: 'Indicadores & Tabelas' },
+        output: { label: 'Relatório em Texto', sub: 'Análise gerada pelo modelo na interface' },
       },
       en: {
-        input: { label: 'Manager / Streamlit', sub: 'Analytics Prompt' },
+        input: { label: 'User / Streamlit', sub: 'Natural-Language Question' },
         core: { label: 'LangGraph State', sub: 'Validation Flow', accent: true },
         branches: [
           { label: 'SQL Generator', sub: 'Schema & Views' },
           { label: 'PostgreSQL', sub: 'Safe Execution' },
         ],
-        output: { label: 'Structured Report', sub: 'Metrics & Tables' },
+        output: { label: 'Written Report', sub: 'Model-generated analysis in the app' },
       },
     },
   },

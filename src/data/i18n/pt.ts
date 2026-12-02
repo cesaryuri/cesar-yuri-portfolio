@@ -8,12 +8,11 @@ export const PT_COPY: UiCopy = {
     lab: '03. BANCADA',
     contact: '04. CONTATO',
   },
-  heroTag: 'ENGENHARIA DA COMPUTAÇÃO · UFRPE · ALUNO PESQUISADOR DE IA, VINCULADO AO NEES',
+  heroTag: 'ENGENHARIA DA COMPUTAÇÃO · UFRPE · ALUNO PESQUISADOR NO NEES',
   heroTitle: 'Do baixo nível à IA aplicada.',
-  heroSub:
-    'Construo sistemas que conectam IA aplicada, backend e hardware real.',
+  heroSub: 'Desenvolvo aplicações com IA, APIs e interfaces web e mobile.',
   heroBio:
-    'Estudante de Engenharia da Computação na UFRPE e aluno pesquisador de IA, vinculado ao NEES. Desenvolvo aplicações com IA generativa — RAG, LangGraph e tool calling — e backends com Node.js e Python, apoiado por uma base prática em sistemas embarcados, IoT e robótica.',
+    'Estudo Engenharia da Computação na UFRPE e sou aluno pesquisador no NEES. Trabalho com aplicações de IA generativa, como RAG e agentes que consultam bases de dados. Também desenvolvo APIs com Node.js e TypeScript e aplicações com React e Flutter. Em IoT, conecto firmware, aplicativos e serviços de backend.',
   ctaPrimary: 'EXPLORAR PROJETOS',
   ctaGithub: 'GitHub (@cesaryuri)',
   consoleHeader: 'CY-16 // CONSOLE MODULAR',
@@ -81,7 +80,7 @@ export const PT_COPY: UiCopy = {
     {
       tag: 'PESQUISA CNPq/UFRPE · 2022–2024',
       title: 'Iluminação pública inteligente',
-      desc: 'Protótipo de cidade inteligente com sensores de luminosidade e presença, telemetria MQTT e painel web para acompanhar o sistema em tempo real.',
+      desc: 'Protótipo de cidade inteligente com sensores de luminosidade e presença, telemetria MQTT e aplicativo Flutter para acompanhar o sistema em tempo real.',
       tags: ['ESP32', 'MQTT', 'IoT', 'Smart Cities'],
     },
     {
@@ -127,8 +126,8 @@ export const PT_COPY: UiCopy = {
   ],
   offDutyTitle: 'FORA DO CÓDIGO // REFERÊNCIAS',
   offDutyText:
-    'Fora do código, gosto de música e síntese sonora, eletrônica maker e da engenharia modular dos videogames clássicos — de SNES a Zelda e Chrono Trigger.',
-  offDutyBadges: ['♪ SÍNTESE & ÁUDIO', '⚡ ELETRÔNICA MAKER', '◆ VIDEOGAMES CLÁSSICOS'],
+    'Fora do código, gosto de música, eletrônica maker e videogames, dos lançamentos atuais aos clássicos do SNES, como Zelda e Chrono Trigger.',
+  offDutyBadges: ['♪ ÁUDIO', '⚡ ELETRÔNICA MAKER', '◆ VIDEOGAMES CLÁSSICOS'],
   contactKicker: '// 04. CONTATO · DISPONÍVEL PARA OPORTUNIDADES',
   contactTitle: 'Vamos construir algo sólido juntos?',
   contactSub:

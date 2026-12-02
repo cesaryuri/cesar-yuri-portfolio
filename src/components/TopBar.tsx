@@ -52,7 +52,7 @@ export function TopBar({
                 title={lang === 'pt' ? 'Voltar ao Console' : 'Back to Console'}
               >
                 <Home size={13} />
-                <span>Home</span>
+                <span>{lang === 'pt' ? 'Início' : 'Home'}</span>
               </button>
             )}
 
