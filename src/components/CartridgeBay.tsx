@@ -5,13 +5,18 @@ import {
   MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
+  SECRET_MARIO_PROJECT,
   SECRET_SHELL_ID,
+  SECRET_SHELL_PROJECT,
+  SECRET_SYNTH_ID,
+  SECRET_SYNTH_PROJECT,
   TrayFilter,
   UI_COPY,
 } from '../data/portfolio';
 import { Cartridge3D } from './Cartridge3D';
 import { GoldShellCartridge3D } from './GoldShellCartridge3D';
 import { MarioCartridge3D } from './MarioCartridge3D';
+import { SynthCartridge3D } from './SynthCartridge3D';
 import { CartridgePagination } from './ui/CartridgePagination';
 import { SectionHeader } from './ui/SectionHeader';
 
@@ -28,6 +33,7 @@ interface Props {
   onOpenModal: (project: ProjectCartridge) => void;
   shellUnlocked?: boolean;
   marioUnlocked?: boolean;
+  synthUnlocked?: boolean;
   onOpenShell?: () => void;
 }
 
@@ -42,18 +48,28 @@ export function CartridgeBay({
   onOpenModal,
   shellUnlocked,
   marioUnlocked,
+  synthUnlocked,
   onOpenShell,
 }: Props) {
   const copy = UI_COPY[lang];
   const [currentPage, setCurrentPage] = useState(1);
 
-  const secretCount = Number(Boolean(shellUnlocked)) + Number(Boolean(marioUnlocked));
+  const unlockedSecrets: ProjectCartridge[] = [];
+  if (shellUnlocked) unlockedSecrets.push(SECRET_SHELL_PROJECT);
+  if (marioUnlocked) unlockedSecrets.push(SECRET_MARIO_PROJECT);
+  if (synthUnlocked) unlockedSecrets.push(SECRET_SYNTH_PROJECT);
+
+  const secretCount = unlockedSecrets.length;
   const isSecretTab = filter === 'secret' && secretCount > 0;
 
+  const allWithSecrets = [...projects, ...unlockedSecrets];
+
   const filteredProjects =
-    filter === 'all' || filter === 'secret'
-      ? projects
-      : projects.filter((p) => p.module === filter);
+    filter === 'secret'
+      ? unlockedSecrets
+      : filter === 'all'
+        ? allWithSecrets
+        : projects.filter((p) => p.module === filter);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -63,6 +79,13 @@ export function CartridgeBay({
   useEffect(() => {
     setCurrentPage(1);
   }, [filter]);
+
+  const selectAndScroll = (id: string) => {
+    onSelectProject(id);
+    if (window.scrollY > 220) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <section id="cartridge-tray" className="section tray-section">
@@ -86,7 +109,7 @@ export function CartridgeBay({
             aria-pressed={filter === 'all'}
             onClick={() => onChangeFilter('all')}
           >
-            {copy.filterAll} ({projects.length})
+            {copy.filterAll} ({allWithSecrets.length})
           </button>
           {MODULE_ORDER.map((modId) => {
             const meta = MODULES_META[modId];
@@ -132,7 +155,7 @@ export function CartridgeBay({
             </span>
             <span>
               {isSecretTab
-                ? `[${secretCount} / 2 SECRET ROMS]`
+                ? `[${secretCount} / 3 SECRET ROMS]`
                 : `[${startIndex + 1}–${Math.min(
                     startIndex + PAGE_SIZE,
                     filteredProjects.length
@@ -141,71 +164,69 @@ export function CartridgeBay({
           </div>
 
           <div className="cartridge-grid">
-            {isSecretTab ? (
-              <>
-                {shellUnlocked && onOpenShell && (
+            {paginatedProjects.map((project) => {
+              const isSelected = project.id === activeProjectId;
+
+              if (project.id === SECRET_SHELL_ID && onOpenShell) {
+                return (
                   <GoldShellCartridge3D
+                    key={project.id}
                     lang={lang}
-                    isSelected={activeProjectId === SECRET_SHELL_ID}
-                    onSelect={() => {
-                      onSelectProject(SECRET_SHELL_ID);
-                      if (window.scrollY > 220) {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
+                    isSelected={isSelected}
+                    onSelect={() => selectAndScroll(SECRET_SHELL_ID)}
                     onEject={onEjectProject}
                     onOpenShell={onOpenShell}
                   />
-                )}
-                {marioUnlocked && (
-                  <MarioCartridge3D
-                    lang={lang}
-                    isSelected={activeProjectId === SECRET_MARIO_ID}
-                    onSelect={() => {
-                      onSelectProject(SECRET_MARIO_ID);
-                      if (window.scrollY > 220) {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
-                    onEject={onEjectProject}
-                  />
-                )}
-              </>
-            ) : (
-              paginatedProjects.map((project) => {
-                const isSelected = project.id === activeProjectId;
+                );
+              }
 
+              if (project.id === SECRET_MARIO_ID) {
                 return (
-                  <Cartridge3D
+                  <MarioCartridge3D
                     key={project.id}
-                    project={project}
                     lang={lang}
                     isSelected={isSelected}
-                    isWide={false}
-                    onSelect={() => {
-                      onSelectProject(project.id);
-                      if (window.scrollY > 220) {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
+                    onSelect={() => selectAndScroll(SECRET_MARIO_ID)}
                     onEject={onEjectProject}
-                    onOpenCase={() => onOpenModal(project)}
                   />
                 );
-              })
-            )}
+              }
+
+              if (project.id === SECRET_SYNTH_ID) {
+                return (
+                  <SynthCartridge3D
+                    key={project.id}
+                    lang={lang}
+                    isSelected={isSelected}
+                    onSelect={() => selectAndScroll(SECRET_SYNTH_ID)}
+                    onEject={onEjectProject}
+                  />
+                );
+              }
+
+              return (
+                <Cartridge3D
+                  key={project.id}
+                  project={project}
+                  lang={lang}
+                  isSelected={isSelected}
+                  isWide={false}
+                  onSelect={() => selectAndScroll(project.id)}
+                  onEject={onEjectProject}
+                  onOpenCase={() => onOpenModal(project)}
+                />
+              );
+            })}
           </div>
 
-          {!isSecretTab && (
-            <CartridgePagination
-              currentPage={safePage}
-              totalPages={totalPages}
-              prevLabel={copy.paginationPrev}
-              nextLabel={copy.paginationNext}
-              bankLabel={copy.paginationBank}
-              onPageChange={setCurrentPage}
-            />
-          )}
+          <CartridgePagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            prevLabel={copy.paginationPrev}
+            nextLabel={copy.paginationNext}
+            bankLabel={copy.paginationBank}
+            onPageChange={setCurrentPage}
+          />
 
           <div className="pcb-clue-row">
             <span className="pcb-clue" aria-hidden="true">

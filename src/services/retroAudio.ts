@@ -76,3 +76,40 @@ export function playGameOverBeep() {
   playTone(349.23, 0.11, 0.11, 'square', 0.04);
   playTone(261.63, 0.22, 0.22, 'triangle', 0.05);
 }
+
+export type SynthWave = 'square' | 'triangle' | 'sawtooth';
+
+export function playSynthNote(freq: number, wave: SynthWave = 'square') {
+  playTone(freq, 0, 0.24, wave, wave === 'triangle' ? 0.075 : 0.042);
+}
+
+export function playSynthUnlockChord() {
+  const chord = [523.25, 659.25, 783.99, 1046.5];
+  chord.forEach((f, idx) => {
+    playTone(f, idx * 0.065, 0.22, 'triangle', 0.065);
+  });
+}
+
+export function playSecretChime(wave: SynthWave = 'square') {
+  // Classic 8-note Zelda "Secret Discovered" chime: G5 F#5 D#5 A4 G#4 E5 G#5 C6
+  const notes = [
+    { f: 783.99, d: 0.1 },
+    { f: 739.99, d: 0.1 },
+    { f: 622.25, d: 0.1 },
+    { f: 440.0, d: 0.1 },
+    { f: 415.3, d: 0.1 },
+    { f: 659.25, d: 0.1 },
+    { f: 830.61, d: 0.1 },
+    { f: 1046.5, d: 0.32 },
+  ];
+  notes.forEach((n, idx) => {
+    playTone(n.f, idx * 0.09, n.d, wave, 0.048);
+  });
+}
+
+export function playArpeggio(wave: SynthWave = 'square') {
+  const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
+  notes.forEach((f, idx) => {
+    playTone(f, idx * 0.07, 0.11, wave, 0.042);
+  });
+}

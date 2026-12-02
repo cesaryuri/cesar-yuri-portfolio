@@ -2,6 +2,7 @@ import { ProjectCartridge } from '../../types/portfolio';
 
 export const SECRET_SHELL_ID = 'cy-00-shell';
 export const SECRET_MARIO_ID = 'cy-1up-jump';
+export const SECRET_SYNTH_ID = 'cy-88-synth';
 
 export const SECRET_SHELL_PROJECT: ProjectCartridge = {
   id: SECRET_SHELL_ID,
@@ -91,6 +92,52 @@ export const SECRET_MARIO_PROJECT: ProjectCartridge = {
       core: { label: 'CY-1UP // JUMP.ROM', accent: true },
       branches: [{ label: 'CANVAS 60FPS' }],
       output: { label: 'LCD' },
+    },
+  },
+};
+
+export const SECRET_SYNTH_PROJECT: ProjectCartridge = {
+  id: SECRET_SYNTH_ID,
+  code: 'CY-88',
+  module: 'mod-03',
+  shellColor: 'translucent',
+  isSecret: true,
+  title: {
+    pt: 'SYNTH.ROM // Chiptune 8-bit',
+    en: 'SYNTH.ROM // 8-bit Chiptune',
+  },
+  badge: {
+    pt: 'ÁUDIO · WEB SYNTH',
+    en: 'AUDIO · WEB SYNTH',
+  },
+  shortDesc: {
+    pt: 'Mini-sintetizador 8-bit em Web Audio API rodando direto no LCD do Game Boy. Toque com o mouse ou teclas A–K e alterne ondas SQR / TRI / SAW.',
+    en: 'Real 8-bit Web Audio synthesizer running inside the Game Boy LCD. Play with mouse or keys A–K and switch SQR / TRI / SAW waveforms.',
+  },
+  decisionTitle: {
+    pt: 'CONTROLES DO SYNTH',
+    en: 'SYNTH CONTROLS',
+  },
+  decision: {
+    pt: 'Teclas A–K tocam a oitava C5–C6; botão [A] alterna a forma de onda (SQR/TRI/SAW) e presets disparam arpejos chiptune.',
+    en: 'Keys A–K play C5–C6; button [A] cycles waveforms (SQR/TRI/SAW) and presets trigger chiptune arpeggios.',
+  },
+  context: { pt: '', en: '' },
+  results: { pt: '', en: '' },
+  stack: ['WEB AUDIO', 'SQR/TRI/SAW', 'CHIPTUNE', '8-BIT'],
+  githubUrl: 'https://github.com/cesaryuri',
+  diagram: {
+    pt: {
+      input: { label: '3× SPEAKER' },
+      core: { label: 'CY-88 // SYNTH.ROM', accent: true },
+      branches: [{ label: 'WEB AUDIO API' }],
+      output: { label: 'CHIPTUNE' },
+    },
+    en: {
+      input: { label: '3× SPEAKER' },
+      core: { label: 'CY-88 // SYNTH.ROM', accent: true },
+      branches: [{ label: 'WEB AUDIO API' }],
+      output: { label: 'CHIPTUNE' },
     },
   },
 };

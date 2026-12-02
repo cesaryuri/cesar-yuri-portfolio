@@ -29,7 +29,8 @@ interface Props {
   onToggleTheme: () => void;
   onToggleLang: () => void;
   onPaintCartridge: (projectId: string | 'reset', color?: CartridgeShellColor) => void;
-  onLockShell: () => void;
+  onUnlockAllSecrets: () => void;
+  onLockShell: (all?: boolean) => void;
 }
 
 interface LogEntry {
@@ -75,6 +76,7 @@ export function ShellModal({
   onToggleTheme,
   onToggleLang,
   onPaintCartridge,
+  onUnlockAllSecrets,
   onLockShell,
 }: Props) {
   const [entries, setEntries] = useState<LogEntry[]>(() => getBootLines(lang));
@@ -150,7 +152,8 @@ export function ShellModal({
                   '  lang          Alterna PT / EN',
                   '  zelda         Segredo 16-bit #01',
                   '  chrono        Segredo 16-bit #02',
-                  '  lock          Oculta novamente o CY-00',
+                  '  unlock all    Desbloqueia todos os cartuchos secretos',
+                  '  lock [all]    Oculta CY-00 (ou todos os segredos)',
                   '  clear / exit  Limpa ou fecha o terminal',
                 ].join('\n')
               : [
@@ -165,7 +168,8 @@ export function ShellModal({
                   '  lang          Toggle PT / EN',
                   '  zelda         16-bit secret #01',
                   '  chrono        16-bit secret #02',
-                  '  lock          Re-lock CY-00 secret ROM',
+                  '  unlock all    Unlock all secret cartridges',
+                  '  lock [all]    Re-lock CY-00 (or all secrets)',
                   '  clear / exit  Clear or close terminal',
                 ].join('\n'),
         });
@@ -345,8 +349,30 @@ export function ShellModal({
         });
         break;
 
+      case 'unlock': {
+        if (arg === 'all') {
+          onUnlockAllSecrets();
+          out.push({
+            kind: 'accent',
+            text:
+              lang === 'pt'
+                ? '★ TODOS OS CARTUCHOS SECRETOS DESBLOQUEADOS (CY-00 · CY-1UP · CY-88)!'
+                : '★ ALL SECRET CARTRIDGES UNLOCKED (CY-00 · CY-1UP · CY-88)!',
+          });
+        } else {
+          out.push({
+            kind: 'error',
+            text:
+              lang === 'pt'
+                ? 'Uso: unlock all'
+                : 'Usage: unlock all',
+          });
+        }
+        break;
+      }
+
       case 'lock':
-        onLockShell();
+        onLockShell(arg === 'all');
         onClose();
         return;
 
