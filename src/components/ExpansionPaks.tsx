@@ -62,6 +62,11 @@ export function ExpansionPaks({ lang }: Props) {
                   </span>
                 ))}
               </div>
+              <div className="pcb-clue-row">
+                <span className="pcb-clue" aria-hidden="true">
+                  PCB-03 // ← → ← →
+                </span>
+              </div>
             </div>
           </div>
         </div>

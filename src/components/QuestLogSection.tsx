@@ -47,6 +47,12 @@ export function QuestLogSection({ lang }: Props) {
                 </div>
               ))}
             </div>
+
+            <div className="pcb-clue-row">
+              <span className="pcb-clue pcb-clue-screen" aria-hidden="true">
+                PCB-02 // ↓ ↓
+              </span>
+            </div>
           </div>
         </div>
       </div>
