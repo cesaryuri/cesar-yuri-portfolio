@@ -278,11 +278,17 @@ button {
 
 @media (max-width: 640px) {
   .section {
-    padding: 56px 0;
+    padding: 48px 0;
   }
 
   .page-nav-dock {
     justify-content: center;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .page-counter-label {
+    display: none;
   }
 }
 
