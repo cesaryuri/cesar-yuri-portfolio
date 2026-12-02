@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Lang, PageId, UI_COPY } from '../../data/portfolio';
 import { PAGE_ORDER } from '../../hooks/usePageNavigation';
@@ -22,6 +23,49 @@ export function PageNavigator({
   onNext,
 }: Props) {
   const copy = UI_COPY[lang];
+  const [isVisible, setIsVisible] = useState(true);
+  const [isNearBottom, setIsNearBottom] = useState(false);
+  const [isHoveringEdge, setIsHoveringEdge] = useState(false);
+
+  useEffect(() => {
+    const checkBottom = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 72;
+      setIsNearBottom(atBottom);
+      return atBottom;
+    };
+
+    const atBottom = checkBottom();
+    setIsVisible(atBottom || window.scrollY < 16);
+
+    const onScroll = () => {
+      const reachedBottom = checkBottom();
+      setIsVisible(reachedBottom);
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      const nearEdge = e.clientY >= window.innerHeight - 72;
+      setIsHoveringEdge(nearEdge);
+    };
+
+    const onMouseLeave = () => setIsHoveringEdge(false);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', checkBottom, { passive: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', checkBottom);
+      window.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseleave', onMouseLeave);
+    };
+  }, [activePage]);
+
+  const shouldShow = isVisible || isNearBottom || isHoveringEdge;
+
   const labels: Record<PageId, string> = {
     home: copy.nav.home,
     engineering: copy.nav.engineering,
@@ -33,7 +77,11 @@ export function PageNavigator({
   const nextPage = currentIndex < totalPages - 1 ? PAGE_ORDER[currentIndex + 1] : null;
 
   return (
-    <div className="page-navigator page-navigator-floating">
+    <div
+      className={`page-navigator page-navigator-floating ${
+        shouldShow ? '' : 'is-hidden'
+      }`}
+    >
       <div className="container">
         <div className="page-nav-dock">
           <button
