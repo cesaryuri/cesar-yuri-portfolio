@@ -32,6 +32,9 @@ export function useConsoleState({
   );
   const [isBooting, setIsBooting] = useState(false);
 
+  const isPoweredOnRef = useRef(isPoweredOn);
+  isPoweredOnRef.current = isPoweredOn;
+
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = () => {
@@ -41,12 +44,12 @@ export function useConsoleState({
 
   useEffect(() => clearTimers, []);
 
-  // Trigger physical insert (from empty) or eject -> boot -> insert (when swapping)
+  // Trigger physical insert/eject animations without overriding the ON/OFF power switch
   useEffect(() => {
     if (!activeProject) {
+      clearTimers();
       setDisplayedProject(null);
       setMotion('empty');
-      setIsPoweredOn(false);
       setIsBooting(false);
       return;
     }
@@ -54,30 +57,32 @@ export function useConsoleState({
     if (displayedProject && activeProject.id === displayedProject.id) return;
 
     clearTimers();
+    const powered = isPoweredOnRef.current;
 
-    // First cartridge insertion from empty standby
+    // First cartridge insertion from empty slot
     if (!displayedProject) {
       setDisplayedProject(activeProject);
-      setIsPoweredOn(true);
       setMotion('inserting');
-      setIsBooting(true);
+      if (powered) setIsBooting(true);
 
       const t1 = window.setTimeout(() => {
         setMotion('seated');
       }, 60);
 
-      const t2 = window.setTimeout(() => {
-        setIsBooting(false);
-      }, 480);
+      timersRef.current.push(t1);
 
-      timersRef.current.push(t1, t2);
+      if (powered) {
+        const t2 = window.setTimeout(() => {
+          setIsBooting(false);
+        }, 480);
+        timersRef.current.push(t2);
+      }
       return;
     }
 
     // Swapping from one cartridge to another
     setMotion('ejecting');
-    setIsPoweredOn(true);
-    setIsBooting(true);
+    if (powered) setIsBooting(true);
 
     const t1 = window.setTimeout(() => {
       setDisplayedProject(activeProject);
@@ -94,14 +99,9 @@ export function useConsoleState({
 
   const togglePower = useCallback(() => {
     clearTimers();
-    if (!activeProject && projects[0]) {
-      onSelectProject(projects[0].id);
-      return;
-    }
-
     setIsPoweredOn((prev) => {
       const next = !prev;
-      if (next) {
+      if (next && activeProject) {
         setIsBooting(true);
         const t = window.setTimeout(() => setIsBooting(false), 480);
         timersRef.current.push(t);
@@ -110,7 +110,7 @@ export function useConsoleState({
       }
       return next;
     });
-  }, [activeProject, projects, onSelectProject]);
+  }, [activeProject]);
 
   const toggleLcdPalette = useCallback(() => {
     setLcdPalette((prev) => (prev === '16bit' ? 'dmg' : '16bit'));
@@ -118,12 +118,7 @@ export function useConsoleState({
 
   const cycleProject = useCallback(
     (delta: -1 | 1) => {
-      if (projects.length === 0) return;
-      if (!activeProject) {
-        onSelectProject(projects[0].id);
-        return;
-      }
-      if (!isPoweredOn) return;
+      if (!isPoweredOn || !activeProject || projects.length === 0) return;
       const idx = projects.findIndex((p) => p.id === activeProject.id);
       const safeIdx = idx === -1 ? 0 : idx;
       const nextIdx = (safeIdx + delta + projects.length) % projects.length;
@@ -138,16 +133,9 @@ export function useConsoleState({
   }, [isPoweredOn, activeProject]);
 
   const pressA = useCallback(() => {
-    if (!activeProject) {
-      if (projects[0]) onSelectProject(projects[0].id);
-      return;
-    }
-    if (!isPoweredOn) {
-      togglePower();
-      return;
-    }
+    if (!isPoweredOn || !activeProject) return;
     onOpenCase(activeProject);
-  }, [activeProject, projects, onSelectProject, isPoweredOn, togglePower, onOpenCase]);
+  }, [activeProject, isPoweredOn, onOpenCase]);
 
   const pressB = useCallback(() => {
     if (!isPoweredOn) return;
