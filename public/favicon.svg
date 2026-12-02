@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Game Boy Cartridge Silhouette with Top-Right Notch -->
+  <path
+    d="M11 6 H45 L53 14 V56 A4 4 0 0 1 49 60 H15 A4 4 0 0 1 11 56 V10 A4 4 0 0 1 11 6 Z"
+    fill="#e8e6de"
+    stroke="#181816"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+  <!-- Top Grip Ribs -->
+  <rect x="16" y="11" width="12" height="2" rx="1" fill="#9c988c" />
+  <rect x="16" y="15" width="12" height="2" rx="1" fill="#9c988c" />
+  <!-- Recessed Sticker Label -->
+  <rect
+    x="16"
+    y="21"
+    width="32"
+    height="26"
+    rx="3"
+    fill="#ffffff"
+    stroke="#181816"
+    stroke-width="2.5"
+  />
+  <!-- Matte Orange Module Banner -->
+  <path
+    d="M17.2 22.2 H46.8 V31 H17.2 Z"
+    fill="#d9521e"
+  />
+  <!-- Crisp Geometric CY Monogram -->
+  <text
+    x="32"
+    y="42.5"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="11.5"
+    font-weight="800"
+    fill="#181816"
+    letter-spacing="0.5"
+  >CY</text>
+  <!-- Gold Edge Connector Pins -->
+  <rect x="18" y="52" width="28" height="5" rx="1.5" fill="#181816" />
+  <rect x="21" y="53.5" width="3" height="2.5" fill="#c89b2b" />
+  <rect x="26" y="53.5" width="3" height="2.5" fill="#c89b2b" />
+  <rect x="31" y="53.5" width="3" height="2.5" fill="#c89b2b" />
+  <rect x="36" y="53.5" width="3" height="2.5" fill="#c89b2b" />
+  <rect x="41" y="53.5" width="3" height="2.5" fill="#c89b2b" />
+</svg>
