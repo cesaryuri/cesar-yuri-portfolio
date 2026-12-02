@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProjectCartridge } from '../data/portfolio';
+import {
+  playCartridgeEject,
+  playCartridgeInsert,
+  playPaletteToggle,
+  playPowerOff,
+  playPowerOn,
+} from '../services/retroAudio';
 
 export type ScreenMode = 'overview' | 'specs';
 export type LcdPalette = '16bit' | 'dmg';
@@ -47,6 +54,9 @@ export function useConsoleState({
   // Trigger physical insert/eject animations without overriding the ON/OFF power switch
   useEffect(() => {
     if (!activeProject) {
+      if (displayedProject) {
+        playCartridgeEject();
+      }
       clearTimers();
       setDisplayedProject(null);
       setMotion('empty');
@@ -61,6 +71,7 @@ export function useConsoleState({
 
     // First cartridge insertion from empty slot
     if (!displayedProject) {
+      playCartridgeInsert();
       setDisplayedProject(activeProject);
       setMotion('inserting');
       if (powered) setIsBooting(true);
@@ -81,10 +92,12 @@ export function useConsoleState({
     }
 
     // Swapping from one cartridge to another
+    playCartridgeEject();
     setMotion('ejecting');
     if (powered) setIsBooting(true);
 
     const t1 = window.setTimeout(() => {
+      playCartridgeInsert();
       setDisplayedProject(activeProject);
       setMotion('inserting');
     }, 170);
@@ -101,6 +114,11 @@ export function useConsoleState({
     clearTimers();
     setIsPoweredOn((prev) => {
       const next = !prev;
+      if (next) {
+        playPowerOn();
+      } else {
+        playPowerOff();
+      }
       if (next && activeProject) {
         setIsBooting(true);
         const t = window.setTimeout(() => setIsBooting(false), 480);
@@ -113,6 +131,7 @@ export function useConsoleState({
   }, [activeProject]);
 
   const toggleLcdPalette = useCallback(() => {
+    playPaletteToggle();
     setLcdPalette((prev) => (prev === '16bit' ? 'dmg' : '16bit'));
   }, []);
 
