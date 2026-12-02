@@ -675,45 +675,6 @@
   border-bottom: 1px dashed rgba(147, 164, 200, 0.3);
 }
 
-.screen-menu {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.screen-menu-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 4px 6px;
-  border-radius: 3px;
-  color: var(--screen-muted);
-  text-align: left;
-  width: 100%;
-  transition: background 0.12s ease, color 0.12s ease;
-}
-
-.screen-menu-item.active {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-}
-
-.screen-cursor {
-  font-family: var(--font-pixel);
-  color: var(--screen-gold);
-  margin-right: 6px;
-  display: inline-block;
-  width: 11px;
-}
-
-.screen-status-tag {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--screen-green);
-}
-
 .gb-boot-splash {
   flex: 1;
   display: flex;
@@ -1113,41 +1074,6 @@
   box-shadow:
     inset 2px 2px 2.5px rgba(0, 0, 0, 0.44),
     0.5px 1px 0 rgba(255, 255, 255, 0.34);
-}
-
-/* Compact Pocket Cartridge Switcher */
-.gb-pocket-paks {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.gb-pocket-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  background: var(--bg-surface);
-  border: 1.5px solid var(--border-hard);
-  color: var(--text-secondary);
-  box-shadow: 2px 2px 0 var(--shadow-hard);
-  transition: transform 0.1s ease, background-color 0.15s ease;
-}
-
-.gb-pocket-btn:hover {
-  transform: translateY(-1px);
-  color: var(--text-primary);
-}
-
-.gb-pocket-btn.active {
-  background: var(--text-primary);
-  color: var(--bg-chassis);
 }
 
 @media (max-width: 980px) {
