@@ -33,12 +33,12 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] Consolidar navegação em 4 páginas enxutas (`01. Console & Cartuchos`, `02. Base & Trajetória`, `03. Bancada & Lab`, `04. Contato`)
 - [x] Unir Game Boy 3D + Bandeja Paginada de Cartuchos na Página 01 com design idêntico do cartucho conectado ao topo do console e detalhes completos/fluxograma no Case Modal
 
-## Frente 7 — Polimento de UX, Onboarding & Navegação *(Próxima)*
+## Frente 7 — Polimento de UX, Onboarding & Navegação *(Concluída)*
 - [x] UX base: compactar vão da Página 02 (`Base & Log`), `◀ Case Anterior / Próximo ▶` no Modal, botão copiar e-mail na Página 04 e barra inferior limpa no Desktop
 - [x] Esquemático horizontal automático de 4 estágios (`ArchDiagramView`) + componente opcional `ProjectMediaFrame`
 - [x] Tilt 3D sutil (`2°`) sincronizado no Game Boy + cartucho plugado no topo
-- [ ] **7.1 — Onboarding "Sem Cartucho / Standby":** console inicia desligado e sem cartucho no topo, exibindo convite claro para escolher um cartucho na bandeja (auto-liga com animação `insert → CY-BIOS boot` no 1º clique)
-- [ ] **7.2 — Navegação mais clara (Desktop & Mobile):** ajustar rótulos das abas para leitura imediata por recrutadores (`01. Projetos`, `02. Stack & Trajetória`, `03. Lab`, `04. Contato`) e adicionar faixa compacta de abas visível no topo no Mobile
+- [x] **7.1 — Onboarding "Sem Cartucho / Standby":** console inicia desligado e sem cartucho no topo, fluxo de ejeção + slot vazio na bandeja, cavidade `B/A` fiel ao Game Boy e paginação interna `1/2` no LCD
+- [x] **7.2 — Navegação mais clara (Desktop & Mobile):** TopBar enxuto com `Home` + `Contato` + `CV.PDF` e Dock flutuante inferior no estilo clássico `PageNavigator`
 
 ## Frente 8 — Cartucho Especial de Sistema & Easter Eggs *(Personalidade & Brilho)*
 - [ ] **8.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial estilo *Diagnostic / GameShark* que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `guide`, `open cy-01`, `zelda`, `chrono`, `clear`)
