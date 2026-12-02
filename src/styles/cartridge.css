@@ -370,22 +370,30 @@
   --glare-x: 50%;
   --glare-y: 25%;
   --glare-opacity: 0;
+  --cart-hi: var(--bg-shell-highlight);
+  --cart-mid: var(--bg-shell);
+  --cart-lo: var(--bg-shell-shadow);
+  --cart-recess: var(--bg-recessed);
+  --cart-seam: var(--border-subtle);
+  --cart-rib: var(--border-subtle);
+  --cart-ink: var(--text-muted);
+  --cart-border: var(--border-hard);
   width: 100%;
   position: relative;
   background: linear-gradient(
     165deg,
-    var(--bg-shell-highlight) 0%,
-    var(--bg-shell) 52%,
-    var(--bg-shell-shadow) 100%
+    var(--cart-hi) 0%,
+    var(--cart-mid) 52%,
+    var(--cart-lo) 100%
   );
-  border: 2px solid var(--border-hard);
+  border: 2px solid var(--cart-border);
   border-radius: 10px 22px 6px 6px;
   box-shadow:
-    3px 4px 0 var(--bg-shell-shadow),
+    3px 4px 0 var(--cart-lo),
     6px 8px 0 var(--shadow-hard),
-    inset 0 2px 0 rgba(255, 255, 255, 0.45),
-    inset 3px 0 0 rgba(255, 255, 255, 0.18),
-    inset -3px 0 0 rgba(0, 0, 0, 0.1);
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    inset 3px 0 0 rgba(255, 255, 255, 0.16),
+    inset -3px 0 0 rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -396,7 +404,7 @@
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
 }
 
-/* Subtle Game Boy top-right diagonal notch accent */
+/* Subtle Game Boy top-right diagonal lock-notch bevel (same plastic color) */
 .cartridge-gb-3d::after {
   content: '';
   position: absolute;
@@ -404,16 +412,22 @@
   right: 0;
   width: 22px;
   height: 22px;
-  background: linear-gradient(225deg, var(--bg-recessed) 48%, var(--border-hard) 49%, var(--border-hard) 54%, transparent 55%);
+  background: linear-gradient(
+    225deg,
+    var(--cart-recess) 48%,
+    var(--cart-border) 49%,
+    var(--cart-border) 54%,
+    transparent 55%
+  );
   pointer-events: none;
 }
 
 .cartridge-gb-3d:hover {
   transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   box-shadow:
-    4px 6px 0 var(--bg-shell-shadow),
+    4px 6px 0 var(--cart-lo),
     10px 14px 0 var(--shadow-hard),
-    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
 }
 
 .cartridge-gb-3d:active {
@@ -431,8 +445,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border-bottom: 1.5px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.025);
+  border-bottom: 1.5px solid var(--cart-seam);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .grip-ribs {
@@ -445,7 +459,7 @@
 
 .grip-ribs span {
   height: 2px;
-  background: var(--border-subtle);
+  background: var(--cart-rib);
   border-radius: 2px;
 }
 
@@ -460,19 +474,19 @@
   font-family: var(--font-pixel);
   font-size: 8px;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--cart-ink);
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-recessed);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  border: 1px solid var(--cart-seam);
+  background: var(--cart-recess);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .cartridge-code-tag {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--cart-ink);
   white-space: nowrap;
 }
 
@@ -491,7 +505,7 @@
   bottom: 10px;
   width: 3px;
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .cartridge-body-shell::before { left: 4px; }
@@ -503,8 +517,8 @@
   display: flex;
   padding: 3px;
   border-radius: 7px;
-  background: var(--bg-recessed);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  background: var(--cart-recess);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .cartridge-label {
@@ -543,7 +557,7 @@
   height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 6px solid var(--border-subtle);
+  border-top: 6px solid var(--cart-rib);
 }
 
 .cartridge-label-banner {

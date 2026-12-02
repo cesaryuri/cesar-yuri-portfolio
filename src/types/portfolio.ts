@@ -1,7 +1,17 @@
 export type Lang = 'pt' | 'en';
 export type Theme = 'light' | 'dark';
 export type ModuleId = 'mod-01' | 'mod-02' | 'mod-03';
+export type TrayFilter = 'all' | ModuleId | 'secret';
 export type PageId = 'home' | 'engineering' | 'lab' | 'contact';
+export type CartridgeShellColor =
+  | 'default'
+  | 'orange'
+  | 'red'
+  | 'blue'
+  | 'green'
+  | 'yellow'
+  | 'gold'
+  | 'translucent';
 
 export interface ArchNode {
   label: string;
@@ -39,6 +49,8 @@ export interface ProjectCartridge {
   module: ModuleId;
   featured?: boolean;
   wide?: boolean;
+  shellColor?: CartridgeShellColor;
+  isSecret?: boolean;
   title: Record<Lang, string>;
   badge: Record<Lang, string>;
   shortDesc: Record<Lang, string>;

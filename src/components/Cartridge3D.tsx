@@ -74,10 +74,15 @@ export function Cartridge3D({
     ...tiltStyle,
   };
 
+  const shellClass =
+    project.shellColor && project.shellColor !== 'default'
+      ? `cartridge-shell-${project.shellColor}`
+      : '';
+
   return (
     <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
       <article
-        className={`cartridge-card cartridge-gb-3d ${isSelected ? 'selected' : ''}`}
+        className={`cartridge-card cartridge-gb-3d ${shellClass} ${isSelected ? 'selected' : ''}`}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
         style={cardStyle}
