@@ -55,7 +55,7 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [ ] **10.1 — Links reais dos projetos:** URLs específicas de cada repositório, artigo ou demo em `src/data/projects/{ai,backend,embedded}.ts`
 - [ ] **10.2 — Mídia real nos Cases (`ProjectMediaFrame`):** adicionar fotos/prints reais em `public/projects/` (PCB do Li-Fi, robô na RCX 2024, telas dos agentes de IA)
 - [ ] **10.3 — `CV.PDF` real:** colocar currículo em `public/` e ligar no botão `CV.PDF` do TopBar e Contato
-- [ ] **10.4 — Favicon & Open Graph:** favicon retrô + meta tags `og:title` / `og:description` para preview bonito no LinkedIn e WhatsApp
+- [x] **10.4 — Favicon & Open Graph:** favicon retrô + meta tags `og:title` / `og:description` para preview bonito no LinkedIn e WhatsApp
 - [ ] **10.5 — Release:** Pull Request `develop → main` e deploy em produção (Vercel / Netlify / GitHub Pages)
 
 ## Pós-Release / v1.1 *(Ideias Salvas)*
