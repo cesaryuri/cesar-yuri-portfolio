@@ -1087,7 +1087,43 @@
 }
 
 @media (max-width: 520px) {
+  .gb-shell-3d {
+    padding: 14px 14px 22px;
+    border-radius: 14px 14px 54px 14px;
+  }
+
+  .gb-shell-3d::after {
+    width: 118px;
+    height: 82px;
+    border-bottom-right-radius: 52px;
+  }
+
+  .gb-top-cartridge-bay {
+    width: 100%;
+    max-width: 288px;
+  }
+
+  .gb-top-cartridge {
+    width: min(252px, 82%);
+  }
+
+  .gb-lower-strip {
+    justify-content: flex-start;
+    padding: 12px 0 4px 18px;
+  }
+
+  .gb-select-start {
+    gap: 14px;
+  }
+
   .gb-speaker-slots {
-    display: none;
+    right: 10px;
+    bottom: -6px;
+    gap: 5.5px;
+  }
+
+  .gb-speaker-slots span {
+    width: 4.5px;
+    height: 36px;
   }
 }

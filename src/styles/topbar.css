@@ -132,4 +132,28 @@
   .status-pill {
     display: none;
   }
+
+  .topbar-inner {
+    gap: 8px;
+  }
+
+  .topbar-controls {
+    gap: 6px;
+  }
+
+  .topbar-controls .hw-btn-sm {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .rocker-btn {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-name {
+    display: none;
+  }
 }
