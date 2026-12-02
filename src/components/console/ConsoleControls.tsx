@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { playSynthNote } from '../../services/retroAudio';
+import {
+  playButtonA,
+  playButtonB,
+  playDpadClick,
+  playMetaButton,
+  playSynthNote,
+} from '../../services/retroAudio';
 
 interface Props {
   onUp: () => void;
@@ -47,7 +53,10 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-up"
             aria-label="Previous module"
-            onClick={onUp}
+            onClick={() => {
+              playDpadClick();
+              onUp();
+            }}
           >
             ▲
           </button>
@@ -55,7 +64,10 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-down"
             aria-label="Next module"
-            onClick={onDown}
+            onClick={() => {
+              playDpadClick();
+              onDown();
+            }}
           >
             ▼
           </button>
@@ -63,7 +75,10 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-left"
             aria-label="Toggle screen mode"
-            onClick={onLeft}
+            onClick={() => {
+              playDpadClick();
+              onLeft();
+            }}
           >
             ◀
           </button>
@@ -71,7 +86,10 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-right"
             aria-label="Toggle screen mode"
-            onClick={onRight}
+            onClick={() => {
+              playDpadClick();
+              onRight();
+            }}
           >
             ▶
           </button>
@@ -84,7 +102,10 @@ export function ConsoleControls({
             <button
               type="button"
               className="gb-round-btn"
-              onClick={onPressB}
+              onClick={() => {
+                playButtonB();
+                onPressB();
+              }}
               title="B — Menu"
             >
               B
@@ -92,7 +113,10 @@ export function ConsoleControls({
             <button
               type="button"
               className="gb-round-btn gb-round-btn-a"
-              onClick={onPressA}
+              onClick={() => {
+                playButtonA();
+                onPressA();
+              }}
               title="A — Open Project"
             >
               A
@@ -112,7 +136,10 @@ export function ConsoleControls({
             <button
               type="button"
               className="gb-pill-btn"
-              onClick={onPressSelect}
+              onClick={() => {
+                playMetaButton();
+                onPressSelect();
+              }}
               title="SELECT — Toggle Menu / Specs"
             />
             <span>SELECT</span>
@@ -121,7 +148,10 @@ export function ConsoleControls({
             <button
               type="button"
               className="gb-pill-btn"
-              onClick={onPressStart}
+              onClick={() => {
+                playMetaButton();
+                onPressStart();
+              }}
               title="START — Open Modules"
             />
             <span>START</span>
