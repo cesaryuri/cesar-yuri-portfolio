@@ -181,17 +181,17 @@ function playFilteredNoise(
 }
 
 export function playCartridgeInsert() {
-  // Realistic ABS plastic slide + crisp mechanical seat click (no musical beep)
-  playFilteredNoise(0, 0.042, 1450, 1.4, 0.032);
-  playFilteredNoise(0.046, 0.016, 2700, 2.2, 0.065);
-  playSweep(155, 68, 0.046, 0.032, 'sine', 0.07);
+  // Slower, weightier ABS plastic rail glide + firm mechanical lock-in clack
+  playFilteredNoise(0, 0.078, 1300, 1.3, 0.032);
+  playFilteredNoise(0.084, 0.022, 2450, 2.0, 0.068);
+  playSweep(140, 58, 0.084, 0.048, 'sine', 0.075);
 }
 
 export function playCartridgeEject() {
-  // Crisp mechanical latch release + soft plastic pull-out friction
-  playFilteredNoise(0, 0.014, 3000, 2.4, 0.052);
-  playSweep(195, 115, 0, 0.022, 'sine', 0.045);
-  playFilteredNoise(0.016, 0.038, 1750, 1.5, 0.026);
+  // Crisp mechanical latch release + slower plastic pull-out friction
+  playFilteredNoise(0, 0.018, 2800, 2.2, 0.052);
+  playSweep(180, 102, 0, 0.032, 'sine', 0.048);
+  playFilteredNoise(0.026, 0.066, 1600, 1.4, 0.028);
 }
 
 export function playPowerOn() {
