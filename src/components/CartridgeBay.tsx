@@ -14,9 +14,7 @@ import {
   UI_COPY,
 } from '../data/portfolio';
 import { Cartridge3D } from './Cartridge3D';
-import { GoldShellCartridge3D } from './GoldShellCartridge3D';
-import { MarioCartridge3D } from './MarioCartridge3D';
-import { SynthCartridge3D } from './SynthCartridge3D';
+import { SecretCartridge3D } from './SecretCartridge3D';
 import { CartridgePagination } from './ui/CartridgePagination';
 import { SectionHeader } from './ui/SectionHeader';
 
@@ -167,39 +165,20 @@ export function CartridgeBay({
             {paginatedProjects.map((project) => {
               const isSelected = project.id === activeProjectId;
 
-              if (project.id === SECRET_SHELL_ID && onOpenShell) {
+              if (
+                project.id === SECRET_SHELL_ID ||
+                project.id === SECRET_MARIO_ID ||
+                project.id === SECRET_SYNTH_ID
+              ) {
                 return (
-                  <GoldShellCartridge3D
+                  <SecretCartridge3D
                     key={project.id}
+                    project={project}
                     lang={lang}
                     isSelected={isSelected}
-                    onSelect={() => selectAndScroll(SECRET_SHELL_ID)}
+                    onSelect={() => selectAndScroll(project.id)}
                     onEject={onEjectProject}
                     onOpenShell={onOpenShell}
-                  />
-                );
-              }
-
-              if (project.id === SECRET_MARIO_ID) {
-                return (
-                  <MarioCartridge3D
-                    key={project.id}
-                    lang={lang}
-                    isSelected={isSelected}
-                    onSelect={() => selectAndScroll(SECRET_MARIO_ID)}
-                    onEject={onEjectProject}
-                  />
-                );
-              }
-
-              if (project.id === SECRET_SYNTH_ID) {
-                return (
-                  <SynthCartridge3D
-                    key={project.id}
-                    lang={lang}
-                    isSelected={isSelected}
-                    onSelect={() => selectAndScroll(SECRET_SYNTH_ID)}
-                    onEject={onEjectProject}
                   />
                 );
               }
