@@ -1,22 +1,43 @@
+import { useState } from 'react';
+import { playSynthNote } from '../../services/retroAudio';
+
 interface Props {
   onUp: () => void;
   onDown: () => void;
-  onLeftRight: () => void;
+  onLeft: () => void;
+  onRight: () => void;
   onPressA: () => void;
   onPressB: () => void;
   onPressSelect: () => void;
   onPressStart: () => void;
+  onUnlockSynth?: () => void;
 }
 
 export function ConsoleControls({
   onUp,
   onDown,
-  onLeftRight,
+  onLeft,
+  onRight,
   onPressA,
   onPressB,
   onPressSelect,
   onPressStart,
+  onUnlockSynth,
 }: Props) {
+  const [speakerTaps, setSpeakerTaps] = useState(0);
+  const [notePopKey, setNotePopKey] = useState(0);
+
+  const handleSpeakerTap = () => {
+    const next = speakerTaps + 1;
+    setNotePopKey((k) => k + 1);
+    if (next >= 3) {
+      setSpeakerTaps(0);
+      onUnlockSynth?.();
+    } else {
+      setSpeakerTaps(next);
+      playSynthNote(next === 1 ? 523.25 : 659.25, 'triangle');
+    }
+  };
   return (
     <div className="gb-controls-area">
       <div className="gb-main-controls">
@@ -42,7 +63,7 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-left"
             aria-label="Toggle screen mode"
-            onClick={onLeftRight}
+            onClick={onLeft}
           >
             ◀
           </button>
@@ -50,16 +71,16 @@ export function ConsoleControls({
             type="button"
             className="dpad-btn dpad-right"
             aria-label="Toggle screen mode"
-            onClick={onLeftRight}
+            onClick={onRight}
           >
             ▶
           </button>
           <span className="dpad-pivot" aria-hidden="true" />
         </div>
 
-        {/* Classic Game Boy Color 2 Angled Buttons (B & A) */}
-        <div className="gb-ab-cluster" role="group" aria-label="A and B buttons">
-          <div className="gb-btn-wrap gb-b-pos">
+        {/* Classic Game Boy Angled B & A inside Tight Recessed Well, Labels Outside */}
+        <div className="gb-ab-group" role="group" aria-label="A and B buttons">
+          <div className="gb-ab-well">
             <button
               type="button"
               className="gb-round-btn"
@@ -68,17 +89,17 @@ export function ConsoleControls({
             >
               B
             </button>
-            <span className="gb-btn-label">B</span>
-          </div>
-          <div className="gb-btn-wrap gb-a-pos">
             <button
               type="button"
               className="gb-round-btn gb-round-btn-a"
               onClick={onPressA}
-              title="A — Open Module"
+              title="A — Open Project"
             >
               A
             </button>
+          </div>
+          <div className="gb-ab-labels" aria-hidden="true">
+            <span className="gb-btn-label">B</span>
             <span className="gb-btn-label">A</span>
           </div>
         </div>
@@ -107,13 +128,24 @@ export function ConsoleControls({
           </div>
         </div>
 
-        <div className="gb-speaker-slots" aria-hidden="true">
+        <button
+          type="button"
+          className="gb-speaker-slots gb-speaker-secret-btn"
+          onClick={handleSpeakerTap}
+          aria-label="Game Boy Speaker"
+        >
           <span />
           <span />
           <span />
           <span />
           <span />
-        </div>
+          <span />
+          {notePopKey > 0 && (
+            <em key={notePopKey} className="gb-note-pop" aria-hidden="true">
+              ♪
+            </em>
+          )}
+        </button>
       </div>
     </div>
   );

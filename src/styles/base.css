@@ -34,6 +34,11 @@ button {
   color: inherit;
 }
 
+:where(a, button):focus-visible {
+  outline: 3px solid var(--mod-be);
+  outline-offset: 3px;
+}
+
 .container {
   width: 100%;
   max-width: 1180px;
@@ -177,11 +182,12 @@ button {
   color: var(--text-primary);
 }
 
-/* Paginated Multi-View Shell & Bottom Console Navigator */
+/* Paginated Multi-View Shell & Floating Bottom Console Navigator */
 .app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 96px;
 }
 
 .page-viewport {
@@ -200,20 +206,38 @@ button {
   }
 }
 
-.page-navigator {
-  padding: 20px 0 32px;
+.page-navigator-floating {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 45;
+  pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.page-navigator-floating.is-hidden {
+  transform: translateY(130%);
+  opacity: 0;
+}
+
+.page-navigator-floating.is-hidden .page-nav-dock {
+  pointer-events: none;
 }
 
 .page-nav-dock {
+  pointer-events: auto;
+  max-width: 760px;
+  margin: 0 auto;
   background: var(--bg-shell);
   border: 2px solid var(--border-hard);
-  border-radius: 10px;
-  padding: 12px 16px;
-  box-shadow: 4px 4px 0 var(--shadow-hard);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 5px 5px 0 var(--shadow-hard), inset 0 1px 0 var(--bg-shell-highlight);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -233,16 +257,6 @@ button {
 .page-dots {
   display: inline-flex;
   gap: 6px;
-}
-
-.mobile-only-tabs {
-  display: none;
-}
-
-@media (max-width: 980px) {
-  .mobile-only-tabs {
-    display: inline-flex;
-  }
 }
 
 .page-dot-btn {
@@ -269,5 +283,16 @@ button {
 
   .page-nav-dock {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
