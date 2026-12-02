@@ -1,4 +1,5 @@
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../../data/portfolio';
+import { useCardTilt3D } from '../../hooks/useCardTilt3D';
 import { useConsoleState } from '../../hooks/useConsoleState';
 import { ConsoleControls } from './ConsoleControls';
 import { ConsoleScreen } from './ConsoleScreen';
@@ -46,6 +47,8 @@ export function GameBoyConsole({
     onJumpToTray,
   });
 
+  const { tiltStyle, onMouseMove, onMouseLeave } = useCardTilt3D(2);
+
   const meta = MODULES_META[displayedProject.module];
   const copy = UI_COPY[lang];
   const currentIdx = Math.max(
@@ -55,7 +58,12 @@ export function GameBoyConsole({
 
   return (
     <div className="gb-stage">
-      <div className="gb-unit-3d">
+      <div
+        className="gb-unit-3d"
+        style={tiltStyle}
+        onMouseMove={onMouseMove}
+        onMouseLeave={onMouseLeave}
+      >
         {/* Same Game Boy Cartridge Design Plugged Into Top Slot */}
         <div className="gb-top-cartridge-bay" aria-hidden="true">
           <div className={`gb-top-cartridge motion-${motion}`}>
