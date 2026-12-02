@@ -1,4 +1,4 @@
-import { Lang, MODULES_META, ProjectCartridge } from '../../data/portfolio';
+import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../../data/portfolio';
 import { useConsoleState } from '../../hooks/useConsoleState';
 import { ConsoleControls } from './ConsoleControls';
 import { ConsoleScreen } from './ConsoleScreen';
@@ -47,6 +47,7 @@ export function GameBoyConsole({
   });
 
   const meta = MODULES_META[displayedProject.module];
+  const copy = UI_COPY[lang];
   const currentIdx = Math.max(
     0,
     projects.findIndex((p) => p.id === displayedProject.id)
@@ -128,11 +129,7 @@ export function GameBoyConsole({
         </div>
       </div>
 
-      <div className="gb-key-legend" aria-hidden="true">
-        {lang === 'pt'
-          ? '▲▼ Cartucho · ◀▶ Decisão · SELECT Módulo · A Case'
-          : '▲▼ Cartridge · ◀▶ Decision · SELECT Module · A Case'}
-      </div>
+      <div className="gb-key-legend">{copy.consoleHint}</div>
     </div>
   );
 }

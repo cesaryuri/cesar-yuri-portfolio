@@ -57,10 +57,15 @@ export function CartridgeBay({
         />
 
         {/* Module Filter Bar */}
-        <div className="filter-bar">
+        <div
+          className="filter-bar"
+          role="group"
+          aria-label={lang === 'pt' ? 'Filtrar projetos por módulo' : 'Filter projects by module'}
+        >
           <button
             type="button"
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
+            aria-pressed={filter === 'all'}
             onClick={() => onChangeFilter('all')}
           >
             {copy.filterAll} ({PROJECTS.length})
@@ -72,6 +77,7 @@ export function CartridgeBay({
                 key={modId}
                 type="button"
                 className={`filter-btn ${filter === modId ? 'active' : ''}`}
+                aria-pressed={filter === modId}
                 onClick={() => {
                   onChangeFilter(modId);
                   const firstInMod = PROJECTS.find((p) => p.module === modId);

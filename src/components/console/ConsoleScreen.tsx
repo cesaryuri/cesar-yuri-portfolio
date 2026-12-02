@@ -86,7 +86,7 @@ export function ConsoleScreen({
                   <p className="gb-specs-desc">{project.shortDesc[lang]}</p>
                   <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
                     <span>▶</span>
-                    <span>{lang === 'pt' ? 'ABRIR CASE [A]' : 'OPEN CASE [A]'}</span>
+                    <span>{lang === 'pt' ? 'ABRIR PROJETO [A]' : 'OPEN PROJECT [A]'}</span>
                   </button>
                 </div>
               ) : (
