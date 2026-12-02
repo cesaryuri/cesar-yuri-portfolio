@@ -33,7 +33,7 @@ export function PageNavigator({
   const nextPage = currentIndex < totalPages - 1 ? PAGE_ORDER[currentIndex + 1] : null;
 
   return (
-    <div className="page-navigator">
+    <div className="page-navigator page-navigator-floating">
       <div className="container">
         <div className="page-nav-dock">
           <button
@@ -46,12 +46,11 @@ export function PageNavigator({
             <span>{prevPage ? labels[prevPage] : copy.paginationPrev}</span>
           </button>
 
-          <div className="page-dots-group">
+          <div className="page-dots-group" role="tablist" aria-label="Page switcher">
             <span className="page-counter-label">
               PAGE 0{currentIndex + 1} / 0{totalPages}
             </span>
-            {/* Mobile-only quick tabs (Desktop uses TopBar) */}
-            <div className="page-dots mobile-only-tabs" role="tablist" aria-label="Mobile page switcher">
+            <div className="page-dots">
               {PAGE_ORDER.map((pageId, idx) => (
                 <button
                   key={pageId}
