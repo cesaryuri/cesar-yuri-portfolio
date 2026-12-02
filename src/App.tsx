@@ -26,6 +26,7 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { ExpansionPaks } from './components/ExpansionPaks';
 import { IoPortsFooter } from './components/IoPortsFooter';
 import { CaseModal } from './components/CaseModal';
+import { CvModal } from './components/CvModal';
 import { ShellModal } from './components/ShellModal';
 import { PageNavigator } from './components/ui/PageNavigator';
 
@@ -64,6 +65,7 @@ export function App() {
     loadShellOverrides
   );
   const [isShellOpen, setIsShellOpen] = useState(false);
+  const [isCvOpen, setIsCvOpen] = useState(false);
   const [toastState, setToastState] = useState<{ id: number; msg: string } | null>(null);
 
   const projectsWithColors = useMemo(
@@ -76,11 +78,11 @@ export function App() {
 
   // Single source of truth for modal body scroll lock (prevents modal-to-modal lock bugs)
   useEffect(() => {
-    document.body.style.overflow = modalProject || isShellOpen ? 'hidden' : '';
+    document.body.style.overflow = modalProject || isShellOpen || isCvOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [modalProject, isShellOpen]);
+  }, [modalProject, isShellOpen, isCvOpen]);
 
   const showToast = useCallback((msg: string) => {
     const id = Date.now();
@@ -254,6 +256,7 @@ export function App() {
         onChangeTheme={setTheme}
         activePage={activePage}
         onSelectPage={goToPage}
+        onOpenCvModal={() => setIsCvOpen(true)}
       />
 
       <main className="page-viewport" key={activePage}>
@@ -296,7 +299,9 @@ export function App() {
         )}
 
         {activePage === 'lab' && <ExpansionPaks lang={lang} />}
-        {activePage === 'contact' && <IoPortsFooter lang={lang} />}
+        {activePage === 'contact' && (
+          <IoPortsFooter lang={lang} onOpenCvModal={() => setIsCvOpen(true)} />
+        )}
       </main>
 
       <PageNavigator
@@ -318,6 +323,12 @@ export function App() {
         positionLabel={
           modalIndex >= 0 ? `${modalIndex + 1} / ${PROJECTS.length}` : undefined
         }
+      />
+
+      <CvModal
+        isOpen={isCvOpen}
+        lang={lang}
+        onClose={() => setIsCvOpen(false)}
       />
 
       <ShellModal

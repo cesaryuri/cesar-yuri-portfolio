@@ -5,13 +5,13 @@ import { SectionHeader } from './ui/SectionHeader';
 
 const EMAIL_ADDRESS = 'cesaryurisam@gmail.com';
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}`;
-const CV_PDF_PATH = '/cv-cesar-yuri.pdf';
 
 interface Props {
   lang: Lang;
+  onOpenCvModal: () => void;
 }
 
-export function IoPortsFooter({ lang }: Props) {
+export function IoPortsFooter({ lang, onOpenCvModal }: Props) {
   const copy = UI_COPY[lang];
   const [copied, setCopied] = useState(false);
 
@@ -115,15 +115,20 @@ export function IoPortsFooter({ lang }: Props) {
                 </div>
               </a>
 
-              <a href={CV_PDF_PATH} download className="io-port-btn">
+              <button
+                type="button"
+                onClick={onOpenCvModal}
+                className="io-port-btn"
+                style={{ textAlign: 'left' }}
+              >
                 <FileDown size={18} />
                 <div className="io-port-meta">
                   <span className="io-port-code">[PORT 04 · DOC]</span>
                   <span className="io-port-name">
-                    {lang === 'pt' ? 'Baixar CV.PDF ↓' : 'Download CV.PDF ↓'}
+                    {lang === 'pt' ? 'Currículos (4 Perfis) ↓' : 'Resumes (4 Profiles) ↓'}
                   </span>
                 </div>
-              </a>
+              </button>
             </div>
 
             <div className="io-direct-bar">
