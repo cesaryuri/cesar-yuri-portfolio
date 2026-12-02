@@ -12,13 +12,13 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'API TESTADA', en: 'TESTED API' },
     shortDesc: {
-      pt: 'Ferramenta full-stack para auditar requisitos LGPD e GDPR em projetos IoT, com API REST, autenticação e testes automatizados.',
-      en: 'Full-stack tool for auditing LGPD and GDPR requirements in IoT projects, with a REST API, authentication, and automated tests.',
+      pt: 'Aplicação full-stack para auditorias de privacidade em projetos IoT, com API Node.js/TypeScript, banco PostgreSQL e interfaces em React e Flutter.',
+      en: 'Full-stack application for privacy audits in IoT projects, with a Node.js/TypeScript API, PostgreSQL database, and React and Flutter interfaces.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'Fastify, Prisma e PostgreSQL estruturam a API; Docker padroniza a execução e Vitest cobre as regras de domínio.',
-      en: 'Fastify, Prisma, and PostgreSQL structure the API; Docker standardizes execution, and Vitest covers domain rules.',
+      pt: 'A API REST usa Fastify, Prisma e PostgreSQL para organizar autenticação e regras de auditoria; React e Flutter oferecem interfaces para acessar o fluxo.',
+      en: 'The REST API uses Fastify, Prisma, and PostgreSQL for authentication and audit rules; React and Flutter provide interfaces to the workflow.',
     },
     context: {
       pt: 'A ferramenta de auditoria IoT foi desenvolvida em pesquisa CNPq/UFRPE sobre governança de dados e privacidade em dispositivos conectados.',
@@ -28,7 +28,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
       pt: 'A pesquisa comparativa mapeou mais de 40 requisitos entre LGPD, GDPR, CCPA e ADPPA e resultou em artigo publicado; esse trabalho fundamentou a checklist.',
       en: 'A comparative study mapped over 40 requirements across LGPD, GDPR, CCPA, and ADPPA and led to a published paper that informed the checklist.',
     },
-    stack: ['Node.js', 'TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'Docker', 'Vitest'],
+    stack: ['Node.js', 'TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'Flutter', 'Docker', 'Vitest'],
     githubUrl: 'https://github.com/cesaryuri/LGPD-checklist-api',
     externalLinks: [
       {
@@ -67,23 +67,23 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'PONTA A PONTA', en: 'END-TO-END' },
     shortDesc: {
-      pt: 'Plataforma para monitorar, em tempo real, a corrente elétrica de equipamentos industriais.',
-      en: 'Platform for real-time monitoring of electrical current in industrial equipment.',
+      pt: 'Plataforma IoT ponta a ponta para acompanhar máquinas e sensores: firmware ESP32, mensageria MQTT, API Node.js com TypeScript, PostgreSQL e app Flutter.',
+      en: 'End-to-end IoT platform for monitoring machines and sensors, from ESP32 firmware and MQTT to a Node.js/TypeScript API, PostgreSQL, and Flutter app.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'Leituras do sensor ACS712 no ESP32 seguem por MQTT até uma API em TypeScript, o PostgreSQL e o aplicativo Flutter.',
-      en: 'ACS712 readings from an ESP32 travel over MQTT to a TypeScript API, PostgreSQL, and a Flutter app.',
+      pt: 'Leituras do sensor ACS712 no ESP32 seguem por MQTT até o backend Node.js com TypeScript e o app Flutter; o serviço foi publicado no Heroku e o banco PostgreSQL ficou na AWS.',
+      en: 'ACS712 readings from an ESP32 travel over MQTT to a Node.js/TypeScript backend and Flutter app; the service was deployed on Heroku with PostgreSQL on AWS.',
     },
     context: {
-      pt: 'A plataforma acompanha sensores e equipamentos, registra corrente elétrica via MQTT e organiza alertas e manutenções para equipes técnicas.',
-      en: 'The platform tracks sensors and equipment, records current readings over MQTT, and organizes alerts and maintenance for technical teams.',
+      pt: 'O sistema reúne telemetria de corrente, cadastro de equipamentos, documentos técnicos e manutenção. O banco relacional modela usuários, máquinas, sensores, leituras, documentos, alertas e responsáveis.',
+      en: 'The system brings together current telemetry, equipment records, technical documents, and maintenance. Its relational schema models users, machines, sensors, readings, documents, alerts, and assigned technicians.',
     },
     results: {
-      pt: 'O app Flutter reúne cadastro de sensores e máquinas, documentos técnicos e agendamento de manutenções, conectado ao fluxo de telemetria.',
-      en: 'The Flutter app brings together sensor and equipment records, technical documents, and maintenance scheduling alongside the telemetry pipeline.',
+      pt: 'API REST e modelo relacional implementados com Prisma, incluindo migrations para evoluir o esquema. O app Flutter reúne operações de cadastro, consulta de documentos e agendamento de manutenções.',
+      en: 'A REST API and relational model built with Prisma, with migrations to evolve the schema. The Flutter app supports records management, document lookup, and maintenance scheduling.',
     },
-    stack: ['Node.js', 'TypeScript', 'MQTT', 'Prisma', 'PostgreSQL', 'ESP32', 'Flutter'],
+    stack: ['Node.js', 'TypeScript', 'MQTT', 'Prisma', 'PostgreSQL', 'AWS', 'Heroku', 'ESP32', 'Flutter'],
     githubUrl: undefined,
     diagram: {
       pt: {
@@ -91,7 +91,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
         core: { label: 'Broker MQTT', sub: 'Mosquitto Pub/Sub', accent: true },
         branches: [
           { label: 'API Node.js / TS', sub: 'Ingestão & Regras' },
-          { label: 'PostgreSQL', sub: 'Séries & Manutenção' },
+          { label: 'PostgreSQL · AWS', sub: 'Séries & Manutenção' },
         ],
         output: { label: 'App Flutter', sub: 'Painel em Tempo Real' },
       },
@@ -100,7 +100,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
         core: { label: 'MQTT Broker', sub: 'Mosquitto Pub/Sub', accent: true },
         branches: [
           { label: 'Node.js / TS API', sub: 'Ingestion & Logic' },
-          { label: 'PostgreSQL', sub: 'Telemetry Storage' },
+          { label: 'PostgreSQL · AWS', sub: 'Telemetry Storage' },
         ],
         output: { label: 'Flutter App', sub: 'Real-Time Dashboard' },
       },
@@ -109,49 +109,49 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
   {
     id: 'agrotech-soil-monitor',
     code: 'CY-09',
-    module: 'mod-03',
+    module: 'mod-02',
     title: {
       pt: 'Monitor Agrícola IoT · AgroTech',
       en: 'AgroTech IoT Soil Monitor',
     },
-    badge: { pt: 'SENSOR · APP · NUVEM', en: 'SENSOR · APP · CLOUD' },
+    badge: { pt: 'APP · API · APOIO À DECISÃO', en: 'APP · API · DECISION SUPPORT' },
     shortDesc: {
-      pt: 'Sistema de monitoramento de solo com Raspberry Pi Pico W, comunicação RS-485, app Flutter e backend em nuvem.',
-      en: 'Soil-monitoring system with a Raspberry Pi Pico W, RS-485 communication, a Flutter app, and a cloud backend.',
+      pt: 'Sistema agrícola conectado que reúne leituras do solo, app Flutter e recomendações personalizadas para orientar o agricultor.',
+      en: 'Connected agricultural system combining soil readings, a Flutter app, and personalized recommendations to guide farmers.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O Pico W lê os parâmetros do sensor via RS-485; o app Flutter configura e calibra o dispositivo por Socket, e o backend Node.js grava o histórico no PostgreSQL.',
-      en: 'The Pico W reads sensor values over RS-485; the Flutter app configures and calibrates the device through a socket, while a Node.js backend stores history in PostgreSQL.',
+      pt: 'O app combina as leituras dos sensores e aplica regras de decisão para apresentar recomendações adequadas às condições observadas no solo. Na configuração inicial, o Pico W abre um ponto de acesso e um servidor socket HTTP para o Flutter enviar as credenciais de Wi-Fi.',
+      en: 'The app combines sensor readings and applies decision rules to suggest actions suited to the observed soil conditions. During first-time setup, the Pico W opens an access point and HTTP socket server so the Flutter app can send Wi-Fi credentials.',
     },
     context: {
-      pt: 'Projeto de monitoramento voltado à agricultura familiar, integrando firmware MicroPython, aplicativo móvel e serviços de backend para acompanhar parâmetros do solo.',
-      en: 'Soil monitoring project for family farming, integrating MicroPython firmware, a mobile app, and backend services to track soil parameters.',
+      pt: 'O Pico W lê umidade, temperatura, pH e condutividade por RS-485. O sistema conecta firmware MicroPython, configuração e análise no app Flutter, API Node.js/JavaScript no Heroku e histórico em PostgreSQL na AWS.',
+      en: 'The Pico W reads moisture, temperature, pH, and conductivity over RS-485. The system connects MicroPython firmware, setup and analysis in the Flutter app, a JavaScript/Node.js API on Heroku, and historical data in PostgreSQL on AWS.',
     },
     results: {
-      pt: 'O fluxo reúne leituras de umidade, temperatura, pH e condutividade, calibração pelo app Flutter e armazenamento no PostgreSQL em nuvem.',
-      en: 'The system brings together moisture, temperature, pH, and conductivity readings, Flutter-based calibration, and cloud PostgreSQL storage.',
+      pt: 'Além do monitoramento e do histórico agrícola, o app interpreta combinações dos parâmetros do solo e apresenta recomendações personalizadas ao agricultor. O projeto integra configuração por socket, firmware, Flutter, API REST e banco PostgreSQL.',
+      en: 'Alongside monitoring and agricultural history, the app interprets combinations of soil parameters and presents personalized recommendations to farmers. The project integrates socket-based setup, firmware, Flutter, a REST API, and PostgreSQL.',
     },
-    stack: ['Raspberry Pi Pico W', 'MicroPython', 'RS-485', 'Flutter', 'Socket', 'Node.js', 'PostgreSQL', 'AWS'],
+    stack: ['Raspberry Pi Pico W', 'MicroPython', 'RS-485', 'Socket HTTP', 'Flutter', 'API REST', 'JavaScript', 'Node.js · Heroku', 'PostgreSQL · AWS'],
     githubUrl: undefined,
     diagram: {
       pt: {
         input: { label: 'Sensor de Solo', sub: 'RS-485 · Leitura Agronômica' },
         core: { label: 'Raspberry Pi Pico W', sub: 'MicroPython · Wi-Fi', accent: true },
         branches: [
-          { label: 'App Flutter', sub: 'Configuração via Socket' },
-          { label: 'Node.js + PostgreSQL', sub: 'API · Histórico na AWS' },
+          { label: 'App Flutter', sub: 'Configuração · Recomendações' },
+          { label: 'Node.js + PostgreSQL', sub: 'API Heroku · Banco AWS' },
         ],
-        output: { label: 'Monitoramento do Solo', sub: 'Umidade · Temperatura · pH · Condutividade' },
+        output: { label: 'Análise para o Agricultor', sub: 'Leituras · Recomendações de manejo' },
       },
       en: {
         input: { label: 'Soil Sensor', sub: 'RS-485 · Agronomic Readings' },
         core: { label: 'Raspberry Pi Pico W', sub: 'MicroPython · Wi-Fi', accent: true },
         branches: [
-          { label: 'Flutter App', sub: 'Socket Configuration' },
-          { label: 'Node.js + PostgreSQL', sub: 'API · AWS History' },
+          { label: 'Flutter App', sub: 'Setup · Recommendations' },
+          { label: 'Node.js + PostgreSQL', sub: 'Heroku API · AWS Database' },
         ],
-        output: { label: 'Soil Monitoring', sub: 'Moisture · Temperature · pH · Conductivity' },
+        output: { label: 'Farmer Guidance', sub: 'Readings · Soil-care recommendations' },
       },
     },
   },
