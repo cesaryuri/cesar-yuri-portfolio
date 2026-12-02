@@ -71,3 +71,48 @@
   font-size: 9.5px;
   color: var(--text-secondary);
 }
+
+/* Optional Project Media Preview Frame */
+.media-frame {
+  border: 2px solid var(--border-hard);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-shell);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+.media-frame-header {
+  background: var(--bg-slot);
+  color: #e6e3da;
+  padding: 7px 14px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.media-frame-viewport {
+  background: var(--screen-bg);
+  max-height: 360px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-frame-img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.media-frame-caption {
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+}

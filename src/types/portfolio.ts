@@ -27,6 +27,12 @@ export interface ModuleMetadata {
   stack: string[];
 }
 
+export interface ProjectMedia {
+  src: string;
+  alt?: Record<Lang, string>;
+  caption?: Record<Lang, string>;
+}
+
 export interface ProjectCartridge {
   id: string;
   code: string;
@@ -42,6 +48,7 @@ export interface ProjectCartridge {
   results: Record<Lang, string>;
   stack: string[];
   githubUrl: string;
+  media?: ProjectMedia;
   diagram: Record<Lang, ArchDiagram>;
 }
 
