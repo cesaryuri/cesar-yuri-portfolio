@@ -1,4 +1,11 @@
-import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../../data/portfolio';
+import { useState } from 'react';
+import {
+  Lang,
+  MODULES_META,
+  ProjectCartridge,
+  SECRET_MARIO_ID,
+  UI_COPY,
+} from '../../data/portfolio';
 import { useCardTilt3D } from '../../hooks/useCardTilt3D';
 import { useConsoleState } from '../../hooks/useConsoleState';
 import { KonamiToken } from '../../hooks/useKonamiCode';
@@ -15,6 +22,7 @@ interface Props {
   onOpenCase: (project: ProjectCartridge) => void;
   onJumpToTray: () => void;
   onKonamiInput?: (token: KonamiToken) => void;
+  onUnlockMario?: () => void;
 }
 
 export function GameBoyConsole({
@@ -27,7 +35,9 @@ export function GameBoyConsole({
   onOpenCase,
   onJumpToTray,
   onKonamiInput,
+  onUnlockMario,
 }: Props) {
+  const [jumpSignal, setJumpSignal] = useState(0);
   const {
     displayedProject,
     screenMode,
@@ -95,20 +105,30 @@ export function GameBoyConsole({
                   <span />
                 </div>
                 <span className="gb-top-oval">
-                  {displayedProject.isSecret ? 'GOLD PAK' : 'CY-16 PAK'}
+                  {displayedProject.id === SECRET_MARIO_ID
+                    ? '1-UP PAK'
+                    : displayedProject.isSecret
+                      ? 'GOLD PAK'
+                      : 'CY-16 PAK'}
                 </span>
                 <span className="gb-top-code">{displayedProject.code}</span>
               </div>
               <div
                 className="gb-top-cart-sticker"
                 style={
-                  displayedProject.isSecret
-                    ? { background: 'var(--mod-lab)', color: '#181816' }
-                    : { background: meta.colorVar }
+                  displayedProject.id === SECRET_MARIO_ID
+                    ? { background: '#b82c2c', color: '#ffffff' }
+                    : displayedProject.isSecret
+                      ? { background: 'var(--mod-lab)', color: '#181816' }
+                      : { background: meta.colorVar }
                 }
               >
-                {displayedProject.isSecret ? 'SYS' : meta.code} ·{' '}
-                {displayedProject.title[lang]}
+                {displayedProject.id === SECRET_MARIO_ID
+                  ? '1-UP'
+                  : displayedProject.isSecret
+                    ? 'SYS'
+                    : meta.code}{' '}
+                · {displayedProject.title[lang]}
               </div>
             </button>
           ) : (
@@ -157,14 +177,20 @@ export function GameBoyConsole({
             lcdPalette={lcdPalette}
             isPoweredOn={isPoweredOn}
             isBooting={isBooting}
+            jumpSignal={jumpSignal}
             onConfirm={pressA}
             onPowerOn={togglePower}
             onJumpToTray={onJumpToTray}
+            onUnlockMario={onUnlockMario}
           />
 
           <ConsoleControls
             onUp={() => {
               onKonamiInput?.('up');
+              if (displayedProject?.id === SECRET_MARIO_ID && isPoweredOn) {
+                setJumpSignal((n) => n + 1);
+                return;
+              }
               cycleProject(-1);
             }}
             onDown={() => {
@@ -181,6 +207,10 @@ export function GameBoyConsole({
             }}
             onPressA={() => {
               onKonamiInput?.('a');
+              if (displayedProject?.id === SECRET_MARIO_ID && isPoweredOn) {
+                setJumpSignal((n) => n + 1);
+                return;
+              }
               pressA();
             }}
             onPressB={() => {

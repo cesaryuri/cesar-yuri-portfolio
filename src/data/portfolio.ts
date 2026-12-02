@@ -14,5 +14,10 @@ export type {
 
 export { MODULE_ORDER, MODULES_META } from './modules';
 export { PROJECTS } from './projects';
-export { SECRET_SHELL_ID, SECRET_SHELL_PROJECT } from './projects/secret';
+export {
+  SECRET_MARIO_ID,
+  SECRET_MARIO_PROJECT,
+  SECRET_SHELL_ID,
+  SECRET_SHELL_PROJECT,
+} from './projects/secret';
 export { UI_COPY } from './i18n';
