@@ -61,10 +61,28 @@ export const EN_COPY: UiCopy = {
   questTitle: 'Timeline & Milestones',
   quests: [
     {
-      tag: 'RESEARCH',
-      title: 'AI student researcher, affiliated with NEES',
-      desc: 'Building a WhatsApp RAG assistant and a Text-to-SQL agent for management reports.',
-      tags: ['CNPq', 'LangGraph', 'FAISS', 'Meta API'],
+      tag: 'RESEARCH · 2025–PRESENT',
+      title: 'Student Researcher — AI at NEES',
+      desc: 'Developing a WhatsApp RAG assistant and Text-to-SQL agents for data queries and management reports.',
+      tags: ['CNPq', 'RAG', 'Text-to-SQL', 'LangGraph'],
+    },
+    {
+      tag: 'CNPq/UFRPE RESEARCH · 2024–PRESENT',
+      title: 'IoT data governance and privacy',
+      desc: 'Applied research auditing privacy requirements in IoT projects, accounting for multiple regulations and device-level data traceability.',
+      tags: ['LGPD', 'GDPR', 'IoT', 'Auditing'],
+    },
+    {
+      tag: 'RESEARCH · PUBLISHED PAPER',
+      title: 'Comparative study of privacy regulations',
+      desc: 'A systematic review comparing LGPD, GDPR, CCPA, and ADPPA; its mapping of over 40 requirements informed the audit checklist.',
+      tags: ['Systematic review', '40+ requirements', 'SBC paper'],
+    },
+    {
+      tag: 'CNPq/UFRPE RESEARCH · 2022–2024',
+      title: 'Smart public lighting',
+      desc: 'Smart-city prototype using ambient-light and presence sensors, MQTT telemetry, and a web dashboard for real-time monitoring.',
+      tags: ['ESP32', 'MQTT', 'IoT', 'Smart Cities'],
     },
     {
       tag: 'LEADERSHIP · UNTIL 05/2026',

@@ -2,6 +2,96 @@ import { ProjectCartridge } from '../../types/portfolio';
 
 export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
   {
+    id: 'smart-public-lighting',
+    code: 'CY-10',
+    module: 'mod-03',
+    title: { pt: 'Iluminação pública inteligente', en: 'Smart Public Lighting' },
+    badge: { pt: 'PESQUISA CNPq · IoT', en: 'CNPq RESEARCH · IoT' },
+    shortDesc: {
+      pt: 'Sistema conectado para monitorar iluminação pública com sensores de luminosidade e presença, MQTT e painel em tempo real.',
+      en: 'Connected public-lighting system using ambient-light and presence sensors, MQTT, and a real-time dashboard.',
+    },
+    decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
+    decision: {
+      pt: 'A telemetria via MQTT separa a leitura dos sensores da visualização; uma API REST alimenta o painel web com o estado dos pontos de iluminação.',
+      en: 'MQTT telemetry separates sensor acquisition from visualization; a REST API supplies the web dashboard with each lighting point’s state.',
+    },
+    context: {
+      pt: 'Projeto de pesquisa CNPq/UFRPE aplicado a cidades inteligentes, com foco em observar luminosidade e presença para acompanhar o funcionamento da iluminação.',
+      en: 'CNPq/UFRPE smart-city research focused on sensing ambient light and presence to monitor public-lighting operation.',
+    },
+    results: {
+      pt: 'Integração de sensores, ESP32, mensageria MQTT, backend REST e painel web de acompanhamento em tempo real.',
+      en: 'Integration of sensors, ESP32, MQTT messaging, a REST backend, and a real-time monitoring dashboard.',
+    },
+    stack: ['ESP32', 'Sensores de luminosidade', 'Sensores de presença', 'MQTT', 'API REST', 'Painel web'],
+    diagram: {
+      pt: {
+        input: { label: 'Luminosidade + Presença', sub: 'Sensores do ambiente' },
+        core: { label: 'ESP32', sub: 'Leitura e telemetria MQTT', accent: true },
+        branches: [
+          { label: 'Broker MQTT', sub: 'Mensagens IoT' },
+          { label: 'Backend REST', sub: 'Estado dos pontos' },
+        ],
+        output: { label: 'Painel Web', sub: 'Acompanhamento em tempo real' },
+      },
+      en: {
+        input: { label: 'Ambient Light + Presence', sub: 'Environmental sensors' },
+        core: { label: 'ESP32', sub: 'Sensing and MQTT telemetry', accent: true },
+        branches: [
+          { label: 'MQTT Broker', sub: 'IoT messages' },
+          { label: 'REST Backend', sub: 'Lighting-point status' },
+        ],
+        output: { label: 'Web Dashboard', sub: 'Real-time monitoring' },
+      },
+    },
+  },
+  {
+    id: 'modbus-supervisory-system',
+    code: 'CY-11',
+    module: 'mod-03',
+    title: { pt: 'Supervisório industrial Modbus', en: 'Modbus Industrial Supervisory System' },
+    badge: { pt: 'AUTOMAÇÃO · RS-485', en: 'AUTOMATION · RS-485' },
+    shortDesc: {
+      pt: 'Leitura de sensores por Modbus RTU, tradução dos dados para CLP e supervisão local em uma IHM.',
+      en: 'Sensor acquisition over Modbus RTU, data mapping for a PLC, and local supervision through an HMI.',
+    },
+    decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
+    decision: {
+      pt: 'O Arduino consulta sensores pela camada física RS-485/Modbus RTU e converte os valores para sinais PWM compatíveis com a interface do CLP.',
+      en: 'An Arduino polls sensors over the RS-485 physical layer using Modbus RTU, then maps values to PWM signals compatible with the PLC interface.',
+    },
+    context: {
+      pt: 'Sistema de automação para supervisão de variáveis de processo em uma instalação isolada, sem depender de internet ou serviços externos.',
+      en: 'Automation system for supervising process variables in an isolated installation, without relying on internet access or external services.',
+    },
+    results: {
+      pt: 'Fluxo embarcado entre sensores, comunicação industrial, sinais para CLP e visualização local em tempo real pela IHM.',
+      en: 'Embedded data flow from sensors through industrial communication and PLC signals to real-time local HMI visualization.',
+    },
+    stack: ['Arduino', 'Modbus RTU', 'RS-485', 'PWM', 'CLP', 'IHM'],
+    diagram: {
+      pt: {
+        input: { label: 'Sensores', sub: 'Variáveis de processo' },
+        core: { label: 'Arduino', sub: 'Mestre Modbus RTU', accent: true },
+        branches: [
+          { label: 'RS-485', sub: 'Barramento industrial' },
+          { label: 'PWM → CLP', sub: 'Mapeamento dos dados' },
+        ],
+        output: { label: 'IHM Local', sub: 'Supervisão em tempo real' },
+      },
+      en: {
+        input: { label: 'Sensors', sub: 'Process variables' },
+        core: { label: 'Arduino', sub: 'Modbus RTU master', accent: true },
+        branches: [
+          { label: 'RS-485', sub: 'Industrial bus' },
+          { label: 'PWM → PLC', sub: 'Data mapping' },
+        ],
+        output: { label: 'Local HMI', sub: 'Real-time supervision' },
+      },
+    },
+  },
+  {
     id: 'lifi-optical',
     code: 'CY-03',
     module: 'mod-03',
@@ -30,7 +120,6 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       en: "Five-page paper completed. Optical alignment improved the read rate, and a demonstration was prepared for REC'n'Play 2026.",
     },
     stack: ['ESP32-C3', 'Laser 650 nm', 'BPW34', 'MCP6002 TIA', 'EasyEDA', 'CRC-8'],
-    githubUrl: 'https://github.com/cesaryuri',
     diagram: {
       pt: {
         input: { label: 'ESP32-C3 TX', sub: 'OOK + Manchester + CRC-8' },
@@ -79,7 +168,6 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       en: '9th place nationally in 3 kg Autonomous Sumo at RoboCore Experience (RCX 2024) in São Paulo.',
     },
     stack: ['C++', 'ESP32', 'ATmega328P', 'EasyEDA', 'Impressão 3D', 'Silicone Shore 15A'],
-    githubUrl: 'https://github.com/cesaryuri',
     diagram: {
       pt: {
         input: { label: 'Sensores IR + QRE', sub: '5 Obstáculo + Borda' },
@@ -128,7 +216,6 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       en: 'Telemetry integrated from the sensor to the client app for remote monitoring.',
     },
     stack: ['ESP32', 'VL53L0X ToF', 'RTC DS3231', 'Node.js', 'MySQL', 'Flutter'],
-    githubUrl: 'https://github.com/cesaryuri',
     diagram: {
       pt: {
         input: { label: 'VL53L0X Laser ToF', sub: 'Medição Sem Contato' },

@@ -33,7 +33,7 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       en: 'Hybrid architecture with data migrated from CSV to SQLite, tools separated by responsibility, and documented engineering decisions.',
     },
     stack: ['Python', 'Tool Calling', 'RAG', 'Text-to-SQL', 'SQLite', 'APIs'],
-    githubUrl: 'https://github.com/cesaryuri',
+    githubUrl: 'https://github.com/cesaryuri/desafio-ai-engineer-artefact',
     diagram: {
       pt: {
         input: { label: 'Pergunta do Usuário', sub: 'Linguagem Natural' },
@@ -79,11 +79,10 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       en: 'Developed as part of research affiliated with NEES to support end users and users through WhatsApp.',
     },
     results: {
-      pt: 'Pipeline multiusuário com memória por janela usando LangChain, FAISS e Gemini; avaliação sem métricas não verificadas.',
-      en: 'Multi-user pipeline with windowed memory using LangChain, FAISS, and Gemini; evaluation without unverified metrics.',
+      pt: 'Pipeline multiusuário com LangChain, FAISS e Gemini, com suporte a modelos locais via Ollama e avaliação de respostas com DeepEval.',
+      en: 'Multi-user pipeline with LangChain, FAISS, and Gemini, plus local-model support through Ollama and response evaluation with DeepEval.',
     },
-    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Gemini', 'Meta API'],
-    githubUrl: 'https://github.com/cesaryuri',
+    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Gemini', 'Ollama', 'DeepEval', 'Meta API'],
     diagram: {
       pt: {
         input: { label: 'WhatsApp Meta API', sub: 'Webhooks Multi-usuário' },
@@ -128,11 +127,10 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       en: 'Developed as part of research affiliated with NEES to query relational school-queue data without writing SQL manually.',
     },
     results: {
-      pt: 'Pipeline de tradução de linguagem natural para SQL e geração de relatórios estruturados em uma interface Streamlit.',
-      en: 'Natural-language-to-SQL pipeline that generates structured reports through a Streamlit interface.',
+      pt: 'Agente Text-to-SQL com interface Streamlit que entrega relatórios estruturados e planilhas Excel geradas com openpyxl.',
+      en: 'Text-to-SQL agent with a Streamlit interface that produces structured reports and Excel workbooks using openpyxl.',
     },
-    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit'],
-    githubUrl: 'https://github.com/cesaryuri',
+    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'openpyxl'],
     diagram: {
       pt: {
         input: { label: 'Gestor / Streamlit', sub: 'Pergunta Analítica' },

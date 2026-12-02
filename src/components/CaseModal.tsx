@@ -127,17 +127,33 @@ export function CaseModal({
 
         {/* Fixed Hardware Footer Bar */}
         <div className="modal-footer-bar">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hw-btn hw-btn-primary hw-btn-sm"
-            style={{ background: meta.colorVar }}
-          >
-            <Github size={14} />
-            <span>GitHub</span>
-            <ExternalLink size={12} />
-          </a>
+          <div className="modal-project-links">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hw-btn hw-btn-primary hw-btn-sm"
+                style={{ background: meta.colorVar }}
+              >
+                <Github size={14} />
+                <span>GitHub</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
+            {project.externalLinks?.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="hw-btn hw-btn-secondary hw-btn-sm"
+              >
+                <span>{link.label[lang]}</span>
+                <ExternalLink size={12} />
+              </a>
+            ))}
+          </div>
 
           <div className="modal-pager">
             {onPrevProject && (

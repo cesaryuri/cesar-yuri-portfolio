@@ -33,7 +33,6 @@ export const SECRET_SHELL_PROJECT: ProjectCartridge = {
   context: { pt: '', en: '' },
   results: { pt: '', en: '' },
   stack: ['CLI', 'DIAGNOSTICS', 'PAINT', '16-BIT'],
-  githubUrl: 'https://github.com/cesaryuri',
   diagram: {
     pt: {
       input: { label: 'KONAMI CODE' },
@@ -79,7 +78,6 @@ export const SECRET_MARIO_PROJECT: ProjectCartridge = {
   context: { pt: '', en: '' },
   results: { pt: '', en: '' },
   stack: ['CANVAS', '60FPS', 'WEB AUDIO', 'DMG'],
-  githubUrl: 'https://github.com/cesaryuri',
   diagram: {
     pt: {
       input: { label: '5× GAME BOY' },
@@ -125,7 +123,6 @@ export const SECRET_SYNTH_PROJECT: ProjectCartridge = {
   context: { pt: '', en: '' },
   results: { pt: '', en: '' },
   stack: ['WEB AUDIO', 'SQR/TRI/SAW', 'CHIPTUNE', '8-BIT'],
-  githubUrl: 'https://github.com/cesaryuri',
   diagram: {
     pt: {
       input: { label: '3× SPEAKER' },

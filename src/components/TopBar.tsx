@@ -9,6 +9,7 @@ interface Props {
   onChangeTheme: (t: Theme) => void;
   activePage: PageId;
   onSelectPage: (page: PageId) => void;
+  onOpenCvModal: () => void;
 }
 
 export function TopBar({
@@ -18,6 +19,7 @@ export function TopBar({
   onChangeTheme,
   activePage,
   onSelectPage,
+  onOpenCvModal,
 }: Props) {
   const copy = UI_COPY[lang];
 
@@ -77,7 +79,7 @@ export function TopBar({
             <button
               type="button"
               className="hw-btn hw-btn-secondary hw-btn-sm"
-              onClick={() => onSelectPage('contact')}
+              onClick={onOpenCvModal}
             >
               <FileDown size={13} />
               <span>CV.PDF</span>

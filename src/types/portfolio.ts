@@ -59,7 +59,8 @@ export interface ProjectCartridge {
   context: Record<Lang, string>;
   results: Record<Lang, string>;
   stack: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  externalLinks?: { label: Record<Lang, string>; url: string }[];
   media?: ProjectMedia;
   diagram: Record<Lang, ArchDiagram>;
 }

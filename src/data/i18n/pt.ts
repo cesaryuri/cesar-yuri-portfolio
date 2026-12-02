@@ -61,10 +61,28 @@ export const PT_COPY: UiCopy = {
   questTitle: 'Trajetória & Marcos',
   quests: [
     {
-      tag: 'PESQUISA',
-      title: 'Aluno pesquisador de IA, vinculado ao NEES',
-      desc: 'Desenvolvimento de um assistente RAG para WhatsApp e de um agente Text-to-SQL para relatórios gerenciais.',
-      tags: ['CNPq', 'LangGraph', 'FAISS', 'Meta API'],
+      tag: 'PESQUISA · 2025–ATUAL',
+      title: 'Aluno pesquisador — IA no NEES',
+      desc: 'Desenvolvimento de um assistente RAG para WhatsApp e de agentes Text-to-SQL para consultar dados e gerar relatórios gerenciais.',
+      tags: ['CNPq', 'RAG', 'Text-to-SQL', 'LangGraph'],
+    },
+    {
+      tag: 'PESQUISA CNPq/UFRPE · 2024–ATUAL',
+      title: 'Governança de dados e privacidade em IoT',
+      desc: 'Pesquisa aplicada à auditoria de requisitos de privacidade em projetos IoT; a ferramenta considera legislações e a rastreabilidade dos dados por dispositivo.',
+      tags: ['LGPD', 'GDPR', 'IoT', 'Auditoria'],
+    },
+    {
+      tag: 'PESQUISA · ARTIGO PUBLICADO',
+      title: 'Estudo comparativo de legislações de privacidade',
+      desc: 'Revisão sistemática comparando LGPD, GDPR, CCPA e ADPPA; o mapeamento de mais de 40 requisitos fundamentou o desenvolvimento da checklist de auditoria.',
+      tags: ['Revisão sistemática', '40+ requisitos', 'Artigo SBC'],
+    },
+    {
+      tag: 'PESQUISA CNPq/UFRPE · 2022–2024',
+      title: 'Iluminação pública inteligente',
+      desc: 'Protótipo de cidade inteligente com sensores de luminosidade e presença, telemetria MQTT e painel web para acompanhar o sistema em tempo real.',
+      tags: ['ESP32', 'MQTT', 'IoT', 'Smart Cities'],
     },
     {
       tag: 'LIDERANÇA · ATÉ 05/2026',
