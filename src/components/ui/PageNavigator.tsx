@@ -87,6 +87,7 @@ export function PageNavigator({
           <button
             type="button"
             className="hw-btn hw-btn-secondary hw-btn-sm pagination-nav-btn"
+            aria-label={prevPage ? labels[prevPage] : copy.paginationPrev}
             disabled={!prevPage}
             onClick={onPrev}
           >
@@ -118,6 +119,7 @@ export function PageNavigator({
           <button
             type="button"
             className="hw-btn hw-btn-primary hw-btn-sm pagination-nav-btn"
+            aria-label={nextPage ? labels[nextPage] : copy.paginationNext}
             disabled={!nextPage}
             onClick={onNext}
           >

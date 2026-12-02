@@ -139,6 +139,7 @@
 
   .topbar-controls {
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .topbar-controls .hw-btn-sm {

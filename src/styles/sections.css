@@ -599,4 +599,8 @@
   .io-ports-grid {
     grid-template-columns: 1fr;
   }
+
+  .io-direct-email {
+    overflow-wrap: anywhere;
+  }
 }
