@@ -39,6 +39,7 @@
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1.35;
+  max-width: 540px;
   margin-bottom: 14px;
 }
 
@@ -75,7 +76,8 @@
   padding: 14px 16px;
   box-shadow: 3px 3px 0 var(--shadow-hard);
   margin-bottom: 18px;
-  max-width: 520px;
+  width: 100%;
+  max-width: 540px;
 }
 
 .hero-active-pak-top {
