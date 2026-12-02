@@ -34,6 +34,11 @@ button {
   color: inherit;
 }
 
+:where(a, button):focus-visible {
+  outline: 3px solid var(--mod-be);
+  outline-offset: 3px;
+}
+
 .container {
   width: 100%;
   max-width: 1180px;
@@ -269,5 +274,16 @@ button {
 
   .page-nav-dock {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

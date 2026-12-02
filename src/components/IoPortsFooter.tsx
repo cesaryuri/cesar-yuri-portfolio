@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/portfolio';
 
 const EMAIL_ADDRESS = 'cesaryurisam@gmail.com';
@@ -102,9 +102,11 @@ export function IoPortsFooter({ lang }: Props) {
             </a>
           </div>
 
-          <div className="cv-hint-row">
-            <FileDown size={14} />
-            <span>{EMAIL_ADDRESS}</span>
+          <div className="direct-contact-row">
+            <Mail size={14} />
+            <span>
+              {lang === 'pt' ? 'CONTATO DIRETO' : 'DIRECT CONTACT'} · {EMAIL_ADDRESS}
+            </span>
           </div>
         </div>
 

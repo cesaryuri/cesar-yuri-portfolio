@@ -1,4 +1,4 @@
-import { FileDown, Moon, Sun } from 'lucide-react';
+import { Mail, Moon, Sun } from 'lucide-react';
 import { Lang, PageId, Theme, UI_COPY } from '../data/portfolio';
 import { RockerSwitch } from './ui/RockerSwitch';
 
@@ -53,6 +53,7 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 className={`nav-tab-btn ${activePage === item.id ? 'active' : ''}`}
+                aria-current={activePage === item.id ? 'page' : undefined}
                 onClick={() => onSelectPage(item.id)}
               >
                 {item.label}
@@ -85,9 +86,10 @@ export function TopBar({
               type="button"
               className="hw-btn hw-btn-secondary hw-btn-sm"
               onClick={() => onSelectPage('contact')}
+              aria-label={lang === 'pt' ? 'Ir para contato' : 'Go to contact'}
             >
-              <FileDown size={13} />
-              <span>CV.PDF</span>
+              <Mail size={13} />
+              <span>{lang === 'pt' ? 'CONTATO' : 'CONTACT'}</span>
             </button>
           </div>
         </div>
