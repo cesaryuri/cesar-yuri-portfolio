@@ -1,0 +1,120 @@
+interface Props {
+  onUp: () => void;
+  onDown: () => void;
+  onLeftRight: () => void;
+  onPressA: () => void;
+  onPressB: () => void;
+  onPressSelect: () => void;
+  onPressStart: () => void;
+}
+
+export function ConsoleControls({
+  onUp,
+  onDown,
+  onLeftRight,
+  onPressA,
+  onPressB,
+  onPressSelect,
+  onPressStart,
+}: Props) {
+  return (
+    <div className="gb-controls-area">
+      <div className="gb-main-controls">
+        {/* Interactive D-Pad */}
+        <div className="gb-dpad" role="group" aria-label="Console D-Pad">
+          <button
+            type="button"
+            className="dpad-btn dpad-up"
+            aria-label="Previous module"
+            onClick={onUp}
+          >
+            ▲
+          </button>
+          <button
+            type="button"
+            className="dpad-btn dpad-down"
+            aria-label="Next module"
+            onClick={onDown}
+          >
+            ▼
+          </button>
+          <button
+            type="button"
+            className="dpad-btn dpad-left"
+            aria-label="Toggle screen mode"
+            onClick={onLeftRight}
+          >
+            ◀
+          </button>
+          <button
+            type="button"
+            className="dpad-btn dpad-right"
+            aria-label="Toggle screen mode"
+            onClick={onLeftRight}
+          >
+            ▶
+          </button>
+          <span className="dpad-pivot" aria-hidden="true" />
+        </div>
+
+        {/* Classic Game Boy Color 2 Angled Buttons (B & A) */}
+        <div className="gb-ab-cluster" role="group" aria-label="A and B buttons">
+          <div className="gb-btn-wrap gb-b-pos">
+            <button
+              type="button"
+              className="gb-round-btn"
+              onClick={onPressB}
+              title="B — Menu"
+            >
+              B
+            </button>
+            <span className="gb-btn-label">B</span>
+          </div>
+          <div className="gb-btn-wrap gb-a-pos">
+            <button
+              type="button"
+              className="gb-round-btn gb-round-btn-a"
+              onClick={onPressA}
+              title="A — Open Module"
+            >
+              A
+            </button>
+            <span className="gb-btn-label">A</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Row: SELECT / START + Diagonal Speaker Grille */}
+      <div className="gb-lower-strip">
+        <div className="gb-select-start">
+          <div className="gb-pill-wrap">
+            <button
+              type="button"
+              className="gb-pill-btn"
+              onClick={onPressSelect}
+              title="SELECT — Toggle Menu / Specs"
+            />
+            <span>SELECT</span>
+          </div>
+          <div className="gb-pill-wrap">
+            <button
+              type="button"
+              className="gb-pill-btn"
+              onClick={onPressStart}
+              title="START — Open Modules"
+            />
+            <span>START</span>
+          </div>
+        </div>
+
+        <div className="gb-speaker-slots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    </div>
+  );
+}

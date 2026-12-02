@@ -1,14 +1,18 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import {
   Lang,
+  MODULE_ORDER,
   MODULES_META,
   ModuleId,
   PROJECTS,
   ProjectCartridge,
   UI_COPY,
 } from '../data/portfolio';
-import { ArchDiagramView } from './ArchDiagramView';
 import { Cartridge3D } from './Cartridge3D';
+import { CartridgePagination } from './ui/CartridgePagination';
+import { SectionHeader } from './ui/SectionHeader';
+
+const PAGE_SIZE = 3;
 
 interface Props {
   lang: Lang;
@@ -28,26 +32,29 @@ export function CartridgeBay({
   onOpenModal,
 }: Props) {
   const copy = UI_COPY[lang];
-
-  const activeProject =
-    PROJECTS.find((p) => p.id === activeProjectId) ?? PROJECTS[0];
-  const activeMeta = MODULES_META[activeProject.module];
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.module === filter);
 
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedProjects = filteredProjects.slice(startIndex, startIndex + PAGE_SIZE);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filter]);
+
   return (
-    <section id="modulos" className="section">
+    <section id="cartridge-tray" className="section tray-section">
       <div className="container">
-        <div className="section-header">
-          <div className="section-kicker-row">
-            <span className="section-kicker">{copy.projectsKicker}</span>
-            <span className="section-line" />
-            <span className="serigraphy">MODEL: CY-SNES26 // BUS: 16-BIT</span>
-          </div>
-          <h2 className="section-title">{copy.projectsTitle}</h2>
-          <p className="section-sub">{copy.projectsSub}</p>
-        </div>
+        <SectionHeader
+          kicker={copy.projectsKicker}
+          serigraphy="MODEL: CY-GB26 // PLUG INTO CONSOLE"
+          title={copy.projectsTitle}
+          subtitle={copy.projectsSub}
+        />
 
         {/* Module Filter Bar */}
         <div className="filter-bar">
@@ -58,7 +65,7 @@ export function CartridgeBay({
           >
             {copy.filterAll} ({PROJECTS.length})
           </button>
-          {(['mod-01', 'mod-02', 'mod-03'] as ModuleId[]).map((modId) => {
+          {MODULE_ORDER.map((modId) => {
             const meta = MODULES_META[modId];
             return (
               <button
@@ -78,98 +85,19 @@ export function CartridgeBay({
           })}
         </div>
 
-        {/* LEVEL 1: ACTIVE CARTRIDGE READER */}
-        <div className="active-reader">
-          <div className="reader-slot-header">
-            <div className="reader-slot-title">
-              <span className="led led-online" />
-              <span>{copy.activeSlotLabel}</span>
-            </div>
-            <div
-              className="reader-plugged-cart"
-              style={{ background: activeMeta.colorVar }}
-            >
-              <span>{activeProject.code}</span>
-              <span>//</span>
-              <span>{copy.pluggedLabel}</span>
-            </div>
-          </div>
-
-          <div className="reader-body">
-            <div>
-              <div className="reader-meta-row">
-                <span
-                  className="mod-code-pill"
-                  style={{ background: activeMeta.colorVar }}
-                >
-                  {activeMeta.code}
-                </span>
-                <span className="maturity-badge">{activeProject.badge[lang]}</span>
-              </div>
-
-              <h3 className="reader-title">{activeProject.title[lang]}</h3>
-              <p className="reader-desc">{activeProject.shortDesc[lang]}</p>
-
-              <div
-                className="decision-box"
-                style={{ borderLeftColor: activeMeta.colorVar }}
-              >
-                <div className="decision-label">
-                  {activeProject.decisionTitle[lang]}
-                </div>
-                <div className="decision-text">{activeProject.decision[lang]}</div>
-              </div>
-
-              <div className="stack-list">
-                {activeProject.stack.map((tech) => (
-                  <span className="stack-pill" key={tech}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="reader-actions">
-                <button
-                  type="button"
-                  className="hw-btn hw-btn-primary"
-                  style={{ background: activeMeta.colorVar }}
-                  onClick={() => onOpenModal(activeProject)}
-                >
-                  <span>▶</span>
-                  <span>{copy.inspectCase}</span>
-                </button>
-                <a
-                  href={activeProject.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hw-btn hw-btn-secondary"
-                >
-                  <Github size={15} />
-                  <span>GitHub</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
-
-            <ArchDiagramView
-              diagram={activeProject.diagram[lang]}
-              code={activeProject.code}
-              accentColor={activeMeta.colorVar}
-            />
-          </div>
-        </div>
-
-        {/* LEVEL 2: RECESSED CARTRIDGE TRAY (PHYSICAL SNES CARTRIDGES) */}
+        {/* Recessed Cartridge Tray (Paginated 3 Game Boy Cartridges per Bank) */}
         <div className="cartridge-tray">
           <div className="tray-header">
             <span>{copy.trayLabel}</span>
-            <span>[{filteredProjects.length} ROMS]</span>
+            <span>
+              [{startIndex + 1}–{Math.min(startIndex + PAGE_SIZE, filteredProjects.length)} /{' '}
+              {filteredProjects.length} ROMS]
+            </span>
           </div>
 
           <div className="cartridge-grid">
-            {filteredProjects.map((project) => {
-              const isSelected = project.id === activeProject.id;
-              const isWide = filter === 'all' && Boolean(project.wide);
+            {paginatedProjects.map((project) => {
+              const isSelected = project.id === activeProjectId;
 
               return (
                 <Cartridge3D
@@ -177,13 +105,22 @@ export function CartridgeBay({
                   project={project}
                   lang={lang}
                   isSelected={isSelected}
-                  isWide={isWide}
+                  isWide={false}
                   onSelect={() => onSelectProject(project.id)}
                   onOpenCase={() => onOpenModal(project)}
                 />
               );
             })}
           </div>
+
+          <CartridgePagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            prevLabel={copy.paginationPrev}
+            nextLabel={copy.paginationNext}
+            bankLabel={copy.paginationBank}
+            onPageChange={setCurrentPage}
+          />
         </div>
       </div>
     </section>

@@ -1,28 +1,30 @@
 import { useEffect, useState } from 'react';
-import { Lang } from '../data/portfolio';
+import { Lang, Theme } from '../types/portfolio';
+import { defaultStorage, StorageAdapter } from '../services/storage';
 
-export type Theme = 'light' | 'dark';
+const LANG_KEY = 'cy_lang';
+const THEME_KEY = 'cy_theme';
 
-export function usePreferences() {
+export function usePreferences(storage: StorageAdapter = defaultStorage) {
   const [lang, setLang] = useState<Lang>(() => {
-    const saved = localStorage.getItem('cy_lang');
+    const saved = storage.getItem(LANG_KEY);
     return saved === 'en' ? 'en' : 'pt';
   });
 
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('cy_theme');
+    const saved = storage.getItem(THEME_KEY);
     return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
-    localStorage.setItem('cy_lang', lang);
+    storage.setItem(LANG_KEY, lang);
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-  }, [lang]);
+  }, [lang, storage]);
 
   useEffect(() => {
-    localStorage.setItem('cy_theme', theme);
+    storage.setItem(THEME_KEY, theme);
     document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
+  }, [theme, storage]);
 
   return { lang, setLang, theme, setTheme };
 }

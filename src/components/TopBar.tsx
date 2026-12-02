@@ -1,26 +1,46 @@
 import { FileDown, Moon, Sun } from 'lucide-react';
-import { Lang, UI_COPY } from '../data/portfolio';
-import { Theme } from '../hooks/usePreferences';
+import { Lang, PageId, Theme, UI_COPY } from '../data/portfolio';
+import { RockerSwitch } from './ui/RockerSwitch';
 
 interface Props {
   lang: Lang;
   onChangeLang: (l: Lang) => void;
   theme: Theme;
   onChangeTheme: (t: Theme) => void;
+  activePage: PageId;
+  onSelectPage: (page: PageId) => void;
 }
 
-export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
+export function TopBar({
+  lang,
+  onChangeLang,
+  theme,
+  onChangeTheme,
+  activePage,
+  onSelectPage,
+}: Props) {
   const copy = UI_COPY[lang];
+
+  const navItems: { id: PageId; label: string }[] = [
+    { id: 'home', label: copy.nav.home },
+    { id: 'engineering', label: copy.nav.engineering },
+    { id: 'lab', label: copy.nav.lab },
+    { id: 'contact', label: copy.nav.contact },
+  ];
 
   return (
     <header className="topbar">
       <div className="container">
         <div className="topbar-inner">
           <div className="brand-group">
-            <a href="#" className="brand-logo">
+            <button
+              type="button"
+              className="brand-logo"
+              onClick={() => onSelectPage('home')}
+            >
               <span>CESAR_YURI // SYS.v1</span>
               <span className="pixel-tag">16-BIT</span>
-            </a>
+            </button>
             <span className="status-pill">
               <span className="led led-online" />
               {copy.status}
@@ -28,56 +48,47 @@ export function TopBar({ lang, onChangeLang, theme, onChangeTheme }: Props) {
           </div>
 
           <nav className="nav-links" aria-label="Main navigation">
-            <a href="#modulos">{copy.nav.modules}</a>
-            <a href="#patchbay">{copy.nav.patchbay}</a>
-            <a href="#questlog">{copy.nav.questlog}</a>
-            <a href="#lab">{copy.nav.lab}</a>
-            <a href="#contato">{copy.nav.contact}</a>
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-tab-btn ${activePage === item.id ? 'active' : ''}`}
+                onClick={() => onSelectPage(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           <div className="topbar-controls">
-            {/* PT / EN Hardware Rocker Switch */}
-            <div className="rocker-switch" role="group" aria-label="Language switch">
-              <button
-                type="button"
-                className={`rocker-btn ${lang === 'pt' ? 'active' : ''}`}
-                onClick={() => onChangeLang('pt')}
-              >
-                PT
-              </button>
-              <button
-                type="button"
-                className={`rocker-btn ${lang === 'en' ? 'active' : ''}`}
-                onClick={() => onChangeLang('en')}
-              >
-                EN
-              </button>
-            </div>
+            <RockerSwitch<Lang>
+              ariaLabel="Language switch"
+              value={lang}
+              onChange={onChangeLang}
+              options={[
+                { value: 'pt', label: 'PT' },
+                { value: 'en', label: 'EN' },
+              ]}
+            />
 
-            {/* Light / Dark Hardware Rocker Switch */}
-            <div className="rocker-switch" role="group" aria-label="Theme switch">
-              <button
-                type="button"
-                className={`rocker-btn ${theme === 'light' ? 'active' : ''}`}
-                onClick={() => onChangeTheme('light')}
-                title="Light Mode — Warm Hardware"
-              >
-                <Sun size={12} />
-              </button>
-              <button
-                type="button"
-                className={`rocker-btn ${theme === 'dark' ? 'active' : ''}`}
-                onClick={() => onChangeTheme('dark')}
-                title="Dark Mode — CRT Bancada"
-              >
-                <Moon size={12} />
-              </button>
-            </div>
+            <RockerSwitch<Theme>
+              ariaLabel="Theme switch"
+              value={theme}
+              onChange={onChangeTheme}
+              options={[
+                { value: 'light', label: <Sun size={12} />, title: 'Light Mode — Warm Hardware' },
+                { value: 'dark', label: <Moon size={12} />, title: 'Dark Mode — Matte Retro-Hardware' },
+              ]}
+            />
 
-            <a href="#contato" className="hw-btn hw-btn-secondary hw-btn-sm">
+            <button
+              type="button"
+              className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={() => onSelectPage('contact')}
+            >
               <FileDown size={13} />
               <span>CV.PDF</span>
-            </a>
+            </button>
           </div>
         </div>
       </div>

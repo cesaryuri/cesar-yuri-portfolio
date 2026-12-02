@@ -1,0 +1,641 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  color: var(--text-primary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transition: all 0.12s ease;
+}
+
+.filter-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-chassis);
+}
+
+.filter-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+/* Active Cartridge Reader */
+.active-reader {
+  background: var(--bg-shell);
+  border: 2px solid var(--border-hard);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
+  overflow: hidden;
+  margin-bottom: 34px;
+}
+
+.reader-slot-header {
+  background: var(--bg-slot);
+  color: #f4f3ee;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--border-hard);
+}
+
+.reader-slot-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.reader-plugged-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.reader-body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  padding: 26px;
+  background: var(--bg-surface);
+  align-items: center;
+}
+
+.cartridge-insert-anim {
+  animation: cartridge-plug 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cartridge-plug {
+  from {
+    opacity: 0.55;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reader-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.mod-code-pill {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #ffffff;
+  border: 1px solid var(--border-hard);
+}
+
+.maturity-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hard);
+  color: var(--text-primary);
+}
+
+.reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.reader-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.decision-box {
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--mod-ai);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.decision-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.decision-text {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* PCB Architecture Diagram */
+.pcb-screen {
+  background: var(--screen-bg);
+  border: 2px solid var(--border-hard);
+  border-radius: 10px;
+  padding: 18px;
+  color: var(--screen-text);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.pcb-screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--screen-green);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(147, 164, 200, 0.3);
+}
+
+.pcb-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pcb-node {
+  width: 100%;
+  max-width: 260px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--screen-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.pcb-node-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pcb-node-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--screen-muted);
+}
+
+.pcb-trace-v {
+  width: 2px;
+  height: 14px;
+  background: var(--pin-gold);
+  position: relative;
+}
+
+.pcb-trace-v::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pin-gold-bright);
+}
+
+.pcb-branches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+/* Recessed Cartridge Tray & 3D SNES Cartridges */
+.cartridge-tray {
+  background: var(--bg-recessed);
+  border: 2px solid var(--border-hard);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tray-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.cartridge-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.cartridge-scene {
+  grid-column: span 2;
+  perspective: 950px;
+  display: flex;
+}
+
+.cartridge-scene.wide {
+  grid-column: span 3;
+}
+
+/* Game Boy Cartridge 3D Shell (Clean, Tactile, Subtle) */
+.cartridge-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 25%;
+  --glare-opacity: 0;
+  width: 100%;
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    var(--bg-shell-highlight) 0%,
+    var(--bg-shell) 52%,
+    var(--bg-shell-shadow) 100%
+  );
+  border: 2px solid var(--border-hard);
+  border-radius: 10px 22px 6px 6px;
+  box-shadow:
+    3px 4px 0 var(--bg-shell-shadow),
+    6px 8px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 3px 0 0 rgba(255, 255, 255, 0.18),
+    inset -3px 0 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+/* Subtle Game Boy top-right diagonal notch accent */
+.cartridge-gb-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(225deg, var(--bg-recessed) 48%, var(--border-hard) 49%, var(--border-hard) 54%, transparent 55%);
+  pointer-events: none;
+}
+
+.cartridge-gb-3d:hover {
+  transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  box-shadow:
+    4px 6px 0 var(--bg-shell-shadow),
+    10px 14px 0 var(--shadow-hard),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.cartridge-gb-3d:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.cartridge-card.selected {
+  outline: 2.5px solid var(--mod-ai);
+  outline-offset: 3px;
+}
+
+.cartridge-top {
+  padding: 10px 26px 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.025);
+}
+
+.grip-ribs {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.grip-ribs span {
+  height: 2px;
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+
+/* Classic Game Boy Engraved Oval */
+.gb-oval-badge {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.gb-oval-badge span {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-recessed);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.cartridge-code-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cartridge-body-shell {
+  padding: 10px 12px 6px;
+  display: flex;
+  flex: 1;
+  position: relative;
+}
+
+.cartridge-body-shell::before,
+.cartridge-body-shell::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.cartridge-body-shell::before { left: 4px; }
+.cartridge-body-shell::after { right: 4px; }
+
+/* Recessed Plastic Pocket for the Printed Sticker Label */
+.cartridge-label-recess {
+  flex: 1;
+  display: flex;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--bg-recessed);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.cartridge-label {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.label-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 58%
+  );
+  opacity: var(--glare-opacity);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gb-bottom-guide {
+  display: flex;
+  justify-content: center;
+  padding: 3px 0 5px;
+}
+
+.gb-insert-triangle {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--border-subtle);
+}
+
+.cartridge-label-banner {
+  padding: 6px 10px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.label-mod-chip {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.cartridge-label-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cartridge-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.cartridge-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.cartridge-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-primary);
+}
+
+.cartridge-case-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.edge-connector {
+  background: #14161a;
+  height: 14px;
+  margin: 0 14px;
+  border-radius: 3px 3px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px 2px;
+}
+
+.edge-pin {
+  width: 4px;
+  height: 9px;
+  border-radius: 1px 1px 0 0;
+  background: linear-gradient(180deg, var(--pin-gold-bright), var(--pin-gold));
+}
+
+/* Physical Bank Pagination Bar */
+.tray-pagination {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1.5px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pagination-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 1px 1px 0 var(--shadow-hard);
+}
+
+.pagination-bank-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pagination-bank-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.pagination-slots {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.pagination-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hard);
+  color: var(--text-secondary);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pagination-slot-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+}
+
+.pagination-slot-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-chassis);
+}
+
+.slot-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-subtle);
+}
+
+.slot-led.lit {
+  background: var(--mod-ai);
+}
+
+@media (max-width: 980px) {
+  .reader-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cartridge-scene,
+  .cartridge-scene.wide {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .cartridge-scene,
+  .cartridge-scene.wide {
+    grid-column: span 6;
+  }
+
+  .pcb-branches {
+    grid-template-columns: 1fr;
+  }
+}
