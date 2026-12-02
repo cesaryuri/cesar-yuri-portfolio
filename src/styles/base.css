@@ -259,16 +259,6 @@ button {
   gap: 6px;
 }
 
-.mobile-only-tabs {
-  display: none;
-}
-
-@media (max-width: 980px) {
-  .mobile-only-tabs {
-    display: inline-flex;
-  }
-}
-
 .page-dot-btn {
   font-family: var(--font-mono);
   font-size: 11px;
