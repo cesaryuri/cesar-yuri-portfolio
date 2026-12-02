@@ -66,7 +66,7 @@ export function IoPortsFooter({ lang }: Props) {
             </button>
 
             <a
-              href="https://www.linkedin.com/in/cesaryuri"
+              href="https://www.linkedin.com/in/cesar-yuri/"
               target="_blank"
               rel="noreferrer"
               className="io-port-btn"

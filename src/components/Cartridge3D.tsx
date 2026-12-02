@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react';
-import { Lang, MODULES_META, ProjectCartridge } from '../data/portfolio';
+import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { useCardTilt3D } from '../hooks/useCardTilt3D';
 import { StackPills } from './ui/StackPills';
 
@@ -21,6 +21,7 @@ export function Cartridge3D({
   onOpenCase,
 }: Props) {
   const meta = MODULES_META[project.module];
+  const copy = UI_COPY[lang];
   const { tiltStyle, onMouseMove, onMouseLeave } = useCardTilt3D();
 
   const cardStyle: CSSProperties = {
@@ -30,10 +31,8 @@ export function Cartridge3D({
 
   return (
     <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
-      <button
-        type="button"
+      <article
         className={`cartridge-card cartridge-gb-3d ${isSelected ? 'selected' : ''}`}
-        onClick={onSelect}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
         style={cardStyle}
@@ -73,18 +72,19 @@ export function Cartridge3D({
 
                 <div className="cartridge-footer-row">
                   <span style={{ color: meta.colorVar }}>
-                    {isSelected ? '● ACTIVE' : '▶ INSERT'}
+                    {isSelected ? `● ${copy.pluggedLabel}` : `▶ ${copy.insertLabel}`}
                   </span>
-                  <span
+                  <button
+                    type="button"
                     className="cartridge-case-link"
-                    onClick={(e) => {
-                      e.stopPropagation();
+                    aria-label={`${copy.inspectCase}: ${project.title[lang]}`}
+                    onClick={() => {
                       onSelect();
                       onOpenCase();
                     }}
                   >
-                    CASE ↗
-                  </span>
+                    {copy.inspectCase} ↗
+                  </button>
                 </div>
               </div>
             </div>
@@ -100,7 +100,16 @@ export function Cartridge3D({
             <span className="edge-pin" key={idx} />
           ))}
         </div>
-      </button>
+        <button
+          type="button"
+          className="cartridge-select-overlay"
+          aria-label={`${project.title[lang]} — ${
+            isSelected ? copy.pluggedLabel : copy.insertLabel
+          }`}
+          aria-pressed={isSelected}
+          onClick={onSelect}
+        />
+      </article>
     </div>
   );
 }

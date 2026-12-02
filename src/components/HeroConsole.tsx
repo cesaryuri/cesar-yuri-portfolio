@@ -93,7 +93,7 @@ export function HeroConsole({
                 <span>{copy.ctaGithub}</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/cesaryuri"
+                href="https://www.linkedin.com/in/cesar-yuri/"
                 target="_blank"
                 rel="noreferrer"
                 className="hero-text-link"
