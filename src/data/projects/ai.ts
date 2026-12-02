@@ -6,6 +6,7 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     code: 'CY-01',
     module: 'mod-01',
     featured: true,
+    shellColor: 'orange',
     title: {
       pt: 'Agente Híbrido RAG + Text-to-SQL',
       en: 'Hybrid RAG + Text-to-SQL Agent',

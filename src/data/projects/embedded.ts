@@ -6,6 +6,7 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     code: 'CY-03',
     module: 'mod-03',
     wide: true,
+    shellColor: 'green',
     title: {
       pt: 'Comunicação Óptica Li-Fi ("LiFi Experience")',
       en: 'Li-Fi Optical Communication ("LiFi Experience")',

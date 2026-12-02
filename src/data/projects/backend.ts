@@ -5,6 +5,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     id: 'lgpd-checklist-api',
     code: 'CY-05',
     module: 'mod-02',
+    shellColor: 'blue',
     title: {
       pt: 'LGPD Checklist API',
       en: 'LGPD Compliance Checklist API',
