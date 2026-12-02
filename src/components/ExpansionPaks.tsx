@@ -9,7 +9,7 @@ export function ExpansionPaks({ lang }: Props) {
   const copy = UI_COPY[lang];
 
   return (
-    <section id="lab" className="section lab-band">
+    <section id="lab" className="section">
       <div className="container">
         <SectionHeader
           kicker={copy.labKicker}
@@ -18,27 +18,50 @@ export function ExpansionPaks({ lang }: Props) {
         />
 
         <div className="lab-grid">
-          <div className="expansion-list">
-            {copy.labs.map((lab) => (
-              <div className="expansion-pak" key={lab.code}>
-                <span className="exp-badge">{lab.code}</span>
-                <div>
-                  <div className="exp-title">{lab.title}</div>
-                  <p className="exp-desc">{lab.desc}</p>
-                </div>
-              </div>
-            ))}
+          <div className="rack-panel">
+            <div className="rack-header">
+              <span>EXPANSION_BAY // 3 SLOTS</span>
+              <span>[AUX]</span>
+            </div>
+            <div className="rack-body">
+              {copy.labs.map((lab) => (
+                <article className="expansion-pak" key={lab.code}>
+                  <div className="exp-content">
+                    <div className="exp-top">
+                      <span className="exp-badge">{lab.code}</span>
+                      {lab.status && <span className="exp-status">{lab.status}</span>}
+                    </div>
+                    <div className="exp-title">{lab.title}</div>
+                    <p className="exp-desc">{lab.desc}</p>
+                  </div>
+                  <div className="exp-pins" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
-          <div className="offduty-card">
-            <div className="offduty-label">{copy.offDutyTitle}</div>
-            <p className="offduty-quote">“{copy.offDutyText}”</p>
-            <div className="offduty-badges">
-              {copy.offDutyBadges.map((badge) => (
-                <span className="pixel-badge" key={badge}>
-                  {badge}
-                </span>
-              ))}
+          <div className="rack-panel">
+            <div className="rack-header">
+              <span>{copy.offDutyTitle}</span>
+              <span>[IDLE]</span>
+            </div>
+            <div className="offduty-body">
+              <div className="offduty-sheet">
+                <p className="offduty-quote">“{copy.offDutyText}”</p>
+              </div>
+              <div className="offduty-badges">
+                {copy.offDutyBadges.map((badge) => (
+                  <span className="pixel-badge" key={badge}>
+                    {badge}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

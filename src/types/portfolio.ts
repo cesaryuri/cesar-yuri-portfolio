@@ -67,6 +67,7 @@ export interface QuestItem {
 
 export interface LabItem {
   code: string;
+  status?: string;
   title: string;
   desc: string;
 }
