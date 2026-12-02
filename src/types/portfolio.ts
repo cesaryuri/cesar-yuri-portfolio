@@ -62,6 +62,7 @@ export interface QuestItem {
   tag: string;
   title: string;
   desc: string;
+  tags?: string[];
 }
 
 export interface LabItem {
@@ -101,6 +102,7 @@ export interface UiCopy {
   paginationBank: string;
   patchbayKicker: string;
   patchbayTitle: string;
+  viewModuleProjects: string;
   principles: PrincipleItem[];
   questKicker: string;
   questTitle: string;

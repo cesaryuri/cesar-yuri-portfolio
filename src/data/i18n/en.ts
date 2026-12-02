@@ -39,6 +39,7 @@ export const EN_COPY: UiCopy = {
   paginationBank: 'BANK',
   patchbayKicker: '// 02. HARDWARE PATCHBAY',
   patchbayTitle: 'Principles & Stack',
+  viewModuleProjects: 'View projects',
   principles: [
     {
       ch: 'CH-01',
@@ -63,21 +64,25 @@ export const EN_COPY: UiCopy = {
       tag: 'CURRENT · RESEARCH',
       title: 'Undergraduate AI Researcher (CNPq) affiliated with NEES',
       desc: 'Building a multi-user WhatsApp RAG assistant (Meta Cloud API) and a corporate Text-to-SQL analytics agent for management reports.',
+      tags: ['CNPq', 'LangGraph', 'FAISS', 'Meta API'],
     },
     {
       tag: 'UNTIL 05/2026 · LEADERSHIP',
       title: 'Development Lead — Autobots UFRPE',
       desc: 'Technical leadership across mechanics, electronics, and firmware in competitive robotics; 9th place nationally in 3kg Autonomous Sumo at RCX 2024 (São Paulo).',
+      tags: ['9th Nationally · RCX 2024', '3kg Sumo', 'C++ / Firmware'],
     },
     {
       tag: '2025–2026 · PUBLICATION & EVENTS',
       title: "Li-Fi Technical Paper (5p) & REC'n'Play 2026",
       desc: 'Technical writing and hardware design of a 650nm optical link; participant in Embedded/IoT Forum and Arena Robótica Recife.',
+      tags: ['5p Paper', '650nm Laser', 'EasyEDA', "REC'n'Play"],
     },
     {
       tag: '2027/2028 · EDUCATION',
       title: 'B.Sc. in Computer Engineering — UFRPE (UABJ)',
       desc: 'Focused on Operating Systems, Computer Architecture, and Embedded Systems · Systems Development Technician · Oracle Next Education (Java/Spring).',
+      tags: ['UFRPE · UABJ', 'Embedded Systems', 'ONE · Java/Spring'],
     },
   ],
   labKicker: '// 04. EXPANSION PAKS & OFF-DUTY',
