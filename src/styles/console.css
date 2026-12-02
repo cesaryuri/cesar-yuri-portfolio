@@ -121,20 +121,26 @@
   perspective: 1100px;
 }
 
-/* Unified 3D Rigid Body: Plugged Cartridge + Game Boy Move Together */
+/* Unified 3D Rigid Body: Plugged Cartridge + Game Boy Tilt Together */
 .gb-unit-3d {
+  --tilt-x: 1.5deg;
+  --tilt-y: -3deg;
+  --glare-x: 50%;
+  --glare-y: 30%;
+  --glare-opacity: 0;
   width: 100%;
   max-width: 424px;
   display: flex;
   flex-direction: column;
   align-items: center;
   transform-style: preserve-3d;
-  transform: rotateY(-3.5deg) rotateX(1.8deg);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .gb-unit-3d:hover {
-  transform: rotateY(-1deg) rotateX(0.6deg) translateY(-2px);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-3px);
 }
 
 /* Top Physical Game Boy Cartridge (Matches Cartridge3D Depth & Bevel) */
@@ -491,6 +497,20 @@
 
 .gb-lcd.booting {
   filter: brightness(1.12);
+}
+
+.gb-lcd-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 52%
+  );
+  opacity: var(--glare-opacity);
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .screen-header {

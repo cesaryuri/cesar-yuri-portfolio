@@ -51,6 +51,7 @@ export function ConsoleScreen({
             !isPoweredOn ? 'powered-off' : isBooting ? 'booting' : ''
           }`}
         >
+          <div className="gb-lcd-glare" aria-hidden="true" />
           {!isPoweredOn ? (
             <button
               type="button"
