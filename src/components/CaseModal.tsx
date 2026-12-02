@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react';
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
+import { ProjectMediaFrame } from './ProjectMediaFrame';
 import { StackPills } from './ui/StackPills';
 
 interface Props {
@@ -76,6 +77,13 @@ export function CaseModal({
               {project.shortDesc[lang]}
             </p>
           </div>
+
+          <ProjectMediaFrame
+            media={project.media}
+            code={project.code}
+            title={project.title[lang]}
+            lang={lang}
+          />
 
           <div>
             <div className="modal-section-label">{copy.modalArch}</div>
