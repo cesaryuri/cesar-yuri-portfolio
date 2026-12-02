@@ -39,6 +39,14 @@ export function App() {
     if (nextList[0]) setActiveProjectId(nextList[0].id);
   };
 
+  const handleSelectModuleFromStack = (modId: ModuleId) => {
+    setFilter(modId);
+    goToPage('home');
+    window.setTimeout(() => {
+      document.getElementById('cartridge-tray')?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  };
+
   const modalIndex = modalProject
     ? PROJECTS.findIndex((p) => p.id === modalProject.id)
     : -1;
@@ -88,7 +96,7 @@ export function App() {
 
         {activePage === 'engineering' && (
           <div className="stacked-page">
-            <PatchbaySection lang={lang} />
+            <PatchbaySection lang={lang} onSelectModule={handleSelectModuleFromStack} />
             <QuestLogSection lang={lang} />
           </div>
         )}

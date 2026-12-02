@@ -43,7 +43,7 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 ## Frente 8 — Padronização Visual (3 Camadas) & UX das Telas *(Em andamento)*
 > Regra de superfícies: Bancada (`--bg-chassis`) → Carcaça de Hardware (`--bg-shell`) → Folha/Etiqueta de Leitura (`--bg-surface`).
 - [x] **8.1 — `CaseModal`:** corrigir scrollbar (scroll só no miolo, header/footer fixos, travar scroll do `body`), moldura em carcaça `--bg-shell` e `Contexto + Resultados` em 2 colunas
-- [ ] **8.2 — Página 02 (`Stack & Log`):** padronizar `Patchbay` nas 3 camadas, atalho direto de cada módulo da stack para os projetos filtrados e tags de impacto no `Quest Log`
+- [x] **8.2 — Página 02 (`Stack & Log`):** padronizar `Patchbay` nas 3 camadas, atalho direto de cada módulo da stack para os projetos filtrados e tags de impacto no `Quest Log`
 - [ ] **8.3 — Página 03 (`Bancada / Lab`):** remover faixa recortada `.lab-band`, dar acabamento de Expansion Paks físicos e harmonizar `Off-Duty`
 - [ ] **8.4 — Página 04 (`Contato / I/O Ports`):** moldura estilo painel traseiro de console (`I/O_BACKPANEL`) + resumo prático para recrutadores
 

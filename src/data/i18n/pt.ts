@@ -39,6 +39,7 @@ export const PT_COPY: UiCopy = {
   paginationBank: 'BANCO',
   patchbayKicker: '// 02. HARDWARE PATCHBAY',
   patchbayTitle: 'Princípios & Stack',
+  viewModuleProjects: 'Ver projetos',
   principles: [
     {
       ch: 'CH-01',
@@ -63,21 +64,25 @@ export const PT_COPY: UiCopy = {
       tag: 'ATUAL · PESQUISA',
       title: 'Pesquisador de Graduação (CNPq) adjunto ao NEES',
       desc: 'Desenvolvimento de assistente virtual RAG integrado à API Oficial do WhatsApp e agente corporativo Text-to-SQL para relatórios gerenciais.',
+      tags: ['CNPq', 'LangGraph', 'FAISS', 'Meta API'],
     },
     {
       tag: 'ATÉ 05/2026 · LIDERANÇA',
       title: 'Líder de Desenvolvimento — Autobots UFRPE',
       desc: 'Gestão técnica de mecânica, eletrônica e firmware em robótica competitiva; 9º lugar nacional na categoria Sumô Autônomo 3kg na RCX 2024 em São Paulo.',
+      tags: ['9º Nacional · RCX 2024', 'Sumô 3kg', 'C++ / Firmware'],
     },
     {
       tag: '2025–2026 · PUBLICAÇÃO & EVENTOS',
       title: "Artigo Científico Li-Fi (5p) & REC'n'Play 2026",
       desc: 'Redação e revisão técnica de link óptico com laser 650nm; participação no Fórum Sistemas Embarcados/IoT e Arena Robótica Recife.',
+      tags: ['Artigo 5p', 'Laser 650nm', 'EasyEDA', "REC'n'Play"],
     },
     {
       tag: '2027/2028 · FORMAÇÃO',
       title: 'Engenharia da Computação — UFRPE (UABJ)',
       desc: 'Formação com foco em Sistemas Operacionais, Arquitetura de Computadores e Sistemas Embarcados · Técnico em Desenvolvimento de Sistemas · Oracle Next Education (Java/Spring).',
+      tags: ['UFRPE · UABJ', 'Sistemas Embarcados', 'ONE · Java/Spring'],
     },
   ],
   labKicker: '// 04. EXPANSION PAKS & OFF-DUTY',
