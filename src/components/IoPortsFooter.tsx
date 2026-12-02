@@ -150,6 +150,9 @@ export function IoPortsFooter({ lang }: Props) {
 
         <div className="footer-bottom">
           <span>{copy.footerNote}</span>
+          <span className="pcb-clue" aria-hidden="true">
+            PCB-04 // B A
+          </span>
           <span>CY-GB26 // LIGHT &amp; MATTE DARK BUILD</span>
         </div>
       </div>

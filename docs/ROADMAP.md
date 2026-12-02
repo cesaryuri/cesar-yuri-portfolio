@@ -47,9 +47,9 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] **8.3 — Página 03 (`Bancada / Lab`):** remover faixa recortada `.lab-band`, dar acabamento de Expansion Paks físicos e harmonizar `Off-Duty`
 - [x] **8.4 — Página 04 (`Contato / I/O Ports`):** moldura estilo painel traseiro de console (`I/O_BACKPANEL`) + resumo prático para recrutadores
 
-## Frente 9 — Cartucho Especial de Sistema & Easter Eggs *(Penúltima)*
-- [ ] **9.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial estilo *Diagnostic / GameShark* que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `guide`, `open cy-01`, `zelda`, `chrono`, `clear`)
-- [ ] **9.2 — Segredos de dev apaixonado:** Konami Code no D-Pad/teclado e referências sutis a *Zelda* / *Chrono Trigger* / *SNES* sem poluir a interface profissional
+## Frente 9 — Cartucho Especial de Sistema & Easter Eggs *(Concluída)*
+- [x] **9.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial dourado encaixável no Game Boy que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `open cy-01`, `paint`, `guide`, `zelda`, `chrono`, `clear`, `lock`)
+- [x] **9.2 — Segredos de dev apaixonado:** desbloqueio via Konami Code no D-Pad/teclado, 4 pistas gravadas `PCB-01..04` nas páginas, carcaças coloridas estilo N64/GBC e referências sutis a *Zelda* / *Chrono Trigger* / *SNES*
 
 ## Frente 10 — Conteúdo Real, SEO & Publicação *(Última — Faxina & Produção)*
 - [ ] **10.1 — Links reais dos projetos:** URLs específicas de cada repositório, artigo ou demo em `src/data/projects/{ai,backend,embedded}.ts`
@@ -57,3 +57,8 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [ ] **10.3 — `CV.PDF` real:** colocar currículo em `public/` e ligar no botão `CV.PDF` do TopBar e Contato
 - [ ] **10.4 — Favicon & Open Graph:** favicon retrô + meta tags `og:title` / `og:description` para preview bonito no LinkedIn e WhatsApp
 - [ ] **10.5 — Release:** Pull Request `develop → main` e deploy em produção (Vercel / Netlify / GitHub Pages)
+
+## Pós-Release / v1.1 *(Ideias Salvas)*
+- [ ] **`synth` no `CY-00`:** síntese chiptune 8-bit em tempo real via Web Audio API (onda quadrada/triângulo, sem MP3)
+- [ ] **`run` / `vm` no `CY-00`:** mini-interpretador 8-bit de registradores/expressões no terminal retrô
+- [ ] **2º Cartucho Secreto (`SYS`):** cartucho extra interativo na aba secreta (ex.: mini-VM visual ou playground retrô)
