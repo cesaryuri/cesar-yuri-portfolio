@@ -40,12 +40,12 @@ Este documento registra as frentes incrementais de evolução do portfólio na b
 - [x] **7.1 — Onboarding "Sem Cartucho / Standby":** console inicia desligado e sem cartucho no topo, fluxo de ejeção + slot vazio na bandeja, cavidade `B/A` fiel ao Game Boy e paginação interna `1/2` no LCD
 - [x] **7.2 — Navegação mais clara (Desktop & Mobile):** TopBar enxuto com `Home` + `Contato` + `CV.PDF` e Dock flutuante inferior no estilo clássico `PageNavigator`
 
-## Frente 8 — Padronização Visual (3 Camadas) & UX das Telas *(Em andamento)*
+## Frente 8 — Padronização Visual (3 Camadas) & UX das Telas *(Concluída)*
 > Regra de superfícies: Bancada (`--bg-chassis`) → Carcaça de Hardware (`--bg-shell`) → Folha/Etiqueta de Leitura (`--bg-surface`).
 - [x] **8.1 — `CaseModal`:** corrigir scrollbar (scroll só no miolo, header/footer fixos, travar scroll do `body`), moldura em carcaça `--bg-shell` e `Contexto + Resultados` em 2 colunas
 - [x] **8.2 — Página 02 (`Stack & Log`):** padronizar `Patchbay` nas 3 camadas, atalho direto de cada módulo da stack para os projetos filtrados e tags de impacto no `Quest Log`
 - [x] **8.3 — Página 03 (`Bancada / Lab`):** remover faixa recortada `.lab-band`, dar acabamento de Expansion Paks físicos e harmonizar `Off-Duty`
-- [ ] **8.4 — Página 04 (`Contato / I/O Ports`):** moldura estilo painel traseiro de console (`I/O_BACKPANEL`) + resumo prático para recrutadores
+- [x] **8.4 — Página 04 (`Contato / I/O Ports`):** moldura estilo painel traseiro de console (`I/O_BACKPANEL`) + resumo prático para recrutadores
 
 ## Frente 9 — Cartucho Especial de Sistema & Easter Eggs *(Penúltima)*
 - [ ] **9.1 — Cartucho Utilitário / Guia (`CY-00 // SHELL.ROM`):** cartucho especial estilo *Diagnostic / GameShark* que abre um **Prompt de Comando Retrô** interativo (`help`, `whoami`, `ls`, `guide`, `open cy-01`, `zelda`, `chrono`, `clear`)
