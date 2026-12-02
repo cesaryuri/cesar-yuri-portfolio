@@ -296,14 +296,34 @@
     var(--bg-shell-shadow) 100%
   );
   border: 2px solid var(--border-hard);
-  border-radius: 14px 14px 54px 14px;
-  padding: 16px 18px 22px;
+  border-radius: 14px 14px 66px 14px;
+  padding: 16px 18px 24px;
   box-shadow:
     5px 6px 0 var(--bg-shell-shadow),
     9px 11px 0 var(--shadow-hard),
     inset 0 2px 0 rgba(255, 255, 255, 0.4),
     inset 3px 0 0 rgba(255, 255, 255, 0.16),
     inset -4px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+/* Classic DMG-01 Bottom-Right Diagonal Chamfer (Exact -28deg Parallel to Speaker) */
+.gb-shell-3d::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 146px;
+  height: 98px;
+  border-bottom-right-radius: 64px;
+  background: linear-gradient(
+    332deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.14) 37%,
+    rgba(0, 0, 0, 0.08) 38.5%,
+    transparent 40.5%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gb-hw-switches {
@@ -358,14 +378,21 @@
   background: #8bac0f;
 }
 
-/* Screen Bezel & Embedded LCD */
+/* Screen Bezel & Embedded LCD (Classic DMG-01 Slate Gray + Curved Bottom-Right) */
 .gb-bezel {
-  background: #232426;
+  background: #6d7076;
   border: 2px solid var(--border-hard);
-  border-radius: 10px 10px 28px 10px;
+  border-radius: 10px 10px 42px 10px;
   padding: 10px 12px 10px;
   margin-bottom: 18px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='dark'] .gb-bezel {
+  background: #33353a;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
 }
 
 .gb-bezel-top {
@@ -588,7 +615,7 @@
 .gb-battery-text {
   font-family: var(--font-mono);
   font-size: 7px;
-  color: #8c8982;
+  color: #e6e4dc;
 }
 
 .console-screen {
@@ -819,7 +846,7 @@
   font-weight: 700;
   font-style: italic;
   letter-spacing: 0.08em;
-  color: #b7b4ab;
+  color: #f1f0eb;
 }
 
 .gb-color-mark {
@@ -1009,8 +1036,13 @@
 .gb-btn-label {
   font-family: var(--font-pixel);
   font-size: 9px;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
+  color: #2a367a;
+  letter-spacing: 0.05em;
+}
+
+[data-theme='dark'] .gb-btn-label,
+[data-theme='dark'] .gb-pill-wrap {
+  color: #8498e0;
 }
 
 /* Lower Strip: Centered SELECT / START + Corner Speaker Slots */
@@ -1019,58 +1051,68 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 10px 0 2px;
-  min-height: 44px;
+  padding: 12px 0 6px;
+  min-height: 54px;
 }
 
 .gb-select-start {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .gb-pill-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-family: var(--font-pixel);
   font-size: 7.5px;
-  color: var(--text-muted);
+  color: #2a367a;
+  letter-spacing: 0.04em;
+  transform: rotate(-22deg);
 }
 
 .gb-pill-btn {
-  width: 34px;
+  width: 36px;
   height: 10px;
   border-radius: 999px;
-  background: #46443f;
+  background: #6d7076;
   border: 1.5px solid var(--border-hard);
-  box-shadow: 0 2px 0 var(--shadow-hard);
-  transform: rotate(-20deg);
+  box-shadow:
+    0 2px 0 var(--shadow-hard),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-theme='dark'] .gb-pill-btn {
+  background: #484b52;
 }
 
 .gb-pill-btn:active {
-  transform: rotate(-20deg) translateY(1px);
+  transform: translateY(1px);
   box-shadow: none;
 }
 
 .gb-speaker-slots {
   position: absolute;
-  right: 6px;
-  bottom: 2px;
+  right: 10px;
+  bottom: -12px;
   display: flex;
-  gap: 5px;
+  gap: 8px;
   transform: rotate(-28deg);
+  z-index: 2;
 }
 
 .gb-speaker-slots span {
-  width: 4px;
-  height: 28px;
+  width: 6px;
+  height: 50px;
   border-radius: 999px;
   background: var(--bg-recessed);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  box-shadow:
+    inset 2px 2px 2.5px rgba(0, 0, 0, 0.44),
+    0.5px 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 /* Compact Pocket Cartridge Switcher */

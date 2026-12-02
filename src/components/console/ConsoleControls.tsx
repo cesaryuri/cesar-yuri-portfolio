@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { playSynthNote } from '../../services/retroAudio';
+
 interface Props {
   onUp: () => void;
   onDown: () => void;
@@ -7,6 +10,7 @@ interface Props {
   onPressB: () => void;
   onPressSelect: () => void;
   onPressStart: () => void;
+  onUnlockSynth?: () => void;
 }
 
 export function ConsoleControls({
@@ -18,7 +22,22 @@ export function ConsoleControls({
   onPressB,
   onPressSelect,
   onPressStart,
+  onUnlockSynth,
 }: Props) {
+  const [speakerTaps, setSpeakerTaps] = useState(0);
+  const [notePopKey, setNotePopKey] = useState(0);
+
+  const handleSpeakerTap = () => {
+    const next = speakerTaps + 1;
+    setNotePopKey((k) => k + 1);
+    if (next >= 3) {
+      setSpeakerTaps(0);
+      onUnlockSynth?.();
+    } else {
+      setSpeakerTaps(next);
+      playSynthNote(next === 1 ? 523.25 : 659.25, 'triangle');
+    }
+  };
   return (
     <div className="gb-controls-area">
       <div className="gb-main-controls">
@@ -109,13 +128,24 @@ export function ConsoleControls({
           </div>
         </div>
 
-        <div className="gb-speaker-slots" aria-hidden="true">
+        <button
+          type="button"
+          className="gb-speaker-slots gb-speaker-secret-btn"
+          onClick={handleSpeakerTap}
+          aria-label="Game Boy Speaker"
+        >
           <span />
           <span />
           <span />
           <span />
           <span />
-        </div>
+          <span />
+          {notePopKey > 0 && (
+            <em key={notePopKey} className="gb-note-pop" aria-hidden="true">
+              ♪
+            </em>
+          )}
+        </button>
       </div>
     </div>
   );
