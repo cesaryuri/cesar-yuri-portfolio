@@ -76,6 +76,14 @@ export interface QuestItem {
   title: string;
   desc: string;
   tags?: string[];
+  credentialUrl?: string;
+}
+
+export interface QuestGroup {
+  title: string;
+  entries: QuestItem[];
+  linkLabel?: string;
+  linkUrl?: string;
 }
 
 export interface LabItem {
@@ -120,7 +128,8 @@ export interface UiCopy {
   principles: PrincipleItem[];
   questKicker: string;
   questTitle: string;
-  quests: QuestItem[];
+  quests: QuestGroup[];
+  credentialLinkLabel: string;
   labKicker: string;
   labTitle: string;
   labs: LabItem[];
