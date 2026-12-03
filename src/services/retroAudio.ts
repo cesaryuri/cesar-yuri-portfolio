@@ -214,12 +214,19 @@ function playFilteredNoise(
 }
 
 export function playCartridgeInsert() {
-  // Deeper, warmer ABS plastic rail glide + solid double-click lock-in (~260ms)
-  playFilteredNoise(0, 0.145, 880, 1.15, 0.08);
-  playFilteredNoise(0.148, 0.014, 1950, 2.2, 0.11);
-  playSweep(160, 78, 0.148, 0.026, 'sine', 0.095);
-  playFilteredNoise(0.188, 0.02, 1650, 1.8, 0.135);
-  playSweep(115, 38, 0.188, 0.072, 'sine', 0.17);
+  // Signature physical "shhhk... CLACK-CLACK!" (~290ms):
+  // 1) Warm ABS rail glide -> 2) First pin-guide CLACK (140ms) -> 3) Deeper latch CLACK! (215ms)
+  playFilteredNoise(0, 0.135, 880, 1.15, 0.075);
+
+  // CLACK #1 (pin guide contact)
+  playFilteredNoise(0.14, 0.014, 2100, 2.1, 0.125);
+  playSweep(480, 185, 0.14, 0.028, 'triangle', 0.085);
+  playSweep(145, 62, 0.14, 0.038, 'sine', 0.12);
+
+  // CLACK #2 (firm bottom latch lock-in, 75ms later)
+  playFilteredNoise(0.215, 0.018, 1850, 1.85, 0.15);
+  playSweep(420, 150, 0.215, 0.034, 'triangle', 0.095);
+  playSweep(115, 38, 0.215, 0.072, 'sine', 0.175);
 }
 
 export function playCartridgeEject() {
