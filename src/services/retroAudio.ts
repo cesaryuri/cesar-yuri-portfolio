@@ -214,21 +214,19 @@ function playFilteredNoise(
 }
 
 export function playCartridgeInsert() {
-  // Realistic Game Boy slot insertion (~255ms):
-  // 1) Plastic rail slide -> 2) Pin contact "tik" -> 3) Final lock-in "CLACK!"
-  playFilteredNoise(0, 0.14, 1350, 1.2, 0.068);
-  playFilteredNoise(0.145, 0.012, 3200, 2.5, 0.11);
-  playSweep(210, 110, 0.145, 0.022, 'sine', 0.082);
-  playFilteredNoise(0.185, 0.018, 2650, 2.0, 0.14);
-  playSweep(140, 48, 0.185, 0.065, 'sine', 0.15);
+  // Deeper, warmer ABS plastic rail glide + solid double-click lock-in (~260ms)
+  playFilteredNoise(0, 0.145, 880, 1.15, 0.08);
+  playFilteredNoise(0.148, 0.014, 1950, 2.2, 0.11);
+  playSweep(160, 78, 0.148, 0.026, 'sine', 0.095);
+  playFilteredNoise(0.188, 0.02, 1650, 1.8, 0.135);
+  playSweep(115, 38, 0.188, 0.072, 'sine', 0.17);
 }
 
 export function playCartridgeEject() {
-  // 2-stage realistic Game Boy cartridge pull-out (~205ms):
-  // 1) Pin connector release pop -> 2) Smooth plastic rail slide out
-  playFilteredNoise(0, 0.02, 2700, 2.2, 0.11);
-  playSweep(165, 88, 0, 0.042, 'sine', 0.1);
-  playFilteredNoise(0.045, 0.16, 1550, 1.25, 0.065);
+  // Deeper pin connector release + warm plastic rail pull-out (~210ms)
+  playFilteredNoise(0, 0.02, 1850, 2.0, 0.105);
+  playSweep(135, 68, 0, 0.048, 'sine', 0.115);
+  playFilteredNoise(0.046, 0.16, 980, 1.2, 0.072);
 }
 
 export function playPowerOn() {
