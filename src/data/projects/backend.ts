@@ -62,8 +62,8 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     code: 'CY-06',
     module: 'mod-02',
     title: {
-      pt: 'PGMI — Monitoramento industrial IoT',
-      en: 'PGMI — Industrial IoT Monitoring',
+      pt: 'PGMI: Monitoramento industrial IoT',
+      en: 'PGMI: Industrial IoT Monitoring',
     },
     badge: { pt: 'PONTA A PONTA', en: 'END-TO-END' },
     shortDesc: {
@@ -132,7 +132,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
       pt: 'Além do monitoramento e do histórico agrícola, o app interpreta combinações dos parâmetros do solo e apresenta recomendações personalizadas ao agricultor. O projeto integra configuração por socket, firmware, Flutter, API REST e banco PostgreSQL.',
       en: 'Alongside monitoring and agricultural history, the app interprets combinations of soil parameters and presents personalized recommendations to farmers. The project integrates socket-based setup, firmware, Flutter, a REST API, and PostgreSQL.',
     },
-    stack: ['Raspberry Pi Pico W', 'MicroPython', 'RS-485', 'Socket HTTP', 'Flutter', 'API REST', 'JavaScript', 'Node.js · Heroku', 'PostgreSQL · AWS'],
+    stack: ['Raspberry Pi Pico W', 'MicroPython', 'RS-485', 'Socket HTTP', 'Flutter', 'API REST', 'JavaScript', 'Node.js', 'Heroku', 'PostgreSQL', 'AWS'],
     githubUrl: undefined,
     diagram: {
       pt: {

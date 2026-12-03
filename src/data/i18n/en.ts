@@ -64,13 +64,13 @@ export const EN_COPY: UiCopy = {
       title: 'Education',
       entries: [
         {
-          tag: 'MAR 2020 — PRESENT',
+          tag: 'SINCE MAR 2020',
           title: 'B.S. in Computer Engineering',
           desc: 'Undergraduate degree at the Federal Rural University of Pernambuco (UFRPE), UABJ campus.',
           tags: ['UFRPE · UABJ'],
         },
         {
-          tag: 'JAN 2017 — DEC 2019',
+          tag: 'JAN 2017 TO DEC 2019',
           title: 'Technical Diploma in Systems Development',
           desc: 'Technical program at ETE Antônio Arruda de Farias.',
           tags: ['Systems Development'],
@@ -81,13 +81,13 @@ export const EN_COPY: UiCopy = {
       title: 'Research & experience',
       entries: [
         {
-          tag: 'NEES · SEP 2025 — PRESENT',
+          tag: 'NEES · SINCE SEP 2025',
           title: 'Student Researcher in Applied AI',
           desc: 'At the Center of Excellence in Social Technologies (NEES), I am developing a Python and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and LangChain that queries PostgreSQL databases and generates analytical reports in text.',
           tags: ['Python', 'PostgreSQL', 'LangChain', 'LangGraph'],
         },
         {
-          tag: 'CNPq / UFRPE · OCT 2024 — PRESENT',
+          tag: 'CNPq / UFRPE · SINCE OCT 2024',
           title: 'IoT Data Governance and Privacy',
           desc: 'This research includes a comparative review of LGPD, GDPR, CCPA, and ADPPA conducted from February 2024 to February 2025. It mapped over 40 requirements and resulted in a published paper. Since October 2024, I have also been developing a tool to audit IoT projects and trace privacy requirements by device.',
           tags: ['TypeScript', 'React', 'Node.js', 'Prisma', 'PostgreSQL', 'Docker'],
@@ -97,10 +97,10 @@ export const EN_COPY: UiCopy = {
           tag: 'AUTOBOTS · NOV 2023 / RCX 2024',
           title: 'Development Lead at Autobots UFRPE',
           desc: 'I led the development of autonomous sumo robots. At RCX 2024, the team placed 9th nationally in the 3 kg category.',
-          tags: ['Atmel AVR', 'C'],
+          tags: ['C', 'Atmel AVR', 'C++', 'Arduino', 'ESP32'],
         },
         {
-          tag: 'CNPq / UFRPE · OCT 2022 — MAR 2024',
+          tag: 'CNPq / UFRPE · OCT 2022 TO MAR 2024',
           title: 'Toward a Support Infrastructure for the Empirical Evaluation of Smart City Solutions Using Software Engineering',
           desc: 'Research focused on intelligent public lighting systems, including real-time monitoring and control.',
           tags: ['ESP32', 'MQTT', 'Node.js', 'Flutter'],
@@ -143,14 +143,14 @@ export const EN_COPY: UiCopy = {
         },
         {
           tag: 'ORACLE / ALURA · MAR 2024',
-          title: 'Introduction to Programming — ONE T6',
+          title: 'Introduction to Programming, ONE T6',
           desc: 'Training program in the Oracle Next Education track, delivered in partnership with Alura.',
           tags: ['Oracle Next Education', 'Alura'],
           credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa?lang',
         },
         {
           tag: 'ROCKETSEAT · FEB 2024',
-          title: 'NLW Expert — Node.js Track',
+          title: 'NLW Expert, Node.js Track',
           desc: 'Hands-on Node.js development program.',
           tags: ['Node.js'],
           credentialUrl: 'https://app.rocketseat.com.br/certificates/8d4094e6-f1b0-4df3-a3c2-63ef1efd4d2c',

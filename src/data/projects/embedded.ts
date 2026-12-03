@@ -146,8 +146,8 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     code: 'CY-07',
     module: 'mod-03',
     title: {
-      pt: 'Robôs autônomos de sumô — Autobots',
-      en: 'Autonomous Sumo Robots — Autobots',
+      pt: 'Robôs autônomos de sumô da Autobots',
+      en: 'Autonomous Sumo Robots at Autobots',
     },
     badge: { pt: '9º LUGAR · RCX 2024', en: '9TH PLACE · RCX 2024' },
     shortDesc: {
@@ -156,8 +156,8 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O firmware C++ combina memória direcional e busca contínua; o robô usa chassi Isogrid impresso em 3D e pneus de silicone Shore 15A.',
-      en: 'C++ firmware combines directional memory with continuous search; the robot uses a 3D-printed Isogrid chassis and Shore 15A silicone tires.',
+      pt: 'Nas diferentes versões, usei C com Atmel AVR e C++ com o framework Arduino no ESP32. O firmware C++ combina memória direcional e busca contínua; o robô usa chassi Isogrid impresso em 3D e pneus de silicone Shore 15A.',
+      en: 'Across different versions, I used C with Atmel AVR and C++ with the Arduino framework on ESP32. The C++ firmware combines directional memory with continuous search; the robot uses a 3D-printed Isogrid chassis and Shore 15A silicone tires.',
     },
     context: {
       pt: 'Coordenação técnica de mecânica, eletrônica, PCBs no EasyEDA e estratégia de controle autônomo na equipe Autobots UFRPE.',
@@ -167,7 +167,7 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       pt: '9º lugar nacional no Sumô Autônomo de 3 kg na RoboCore Experience (RCX 2024), em São Paulo.',
       en: '9th place nationally in 3 kg Autonomous Sumo at RoboCore Experience (RCX 2024) in São Paulo.',
     },
-    stack: ['C++', 'ESP32', 'ATmega328P', 'EasyEDA', 'Impressão 3D', 'Silicone Shore 15A'],
+    stack: ['C', 'Atmel AVR', 'C++', 'Arduino', 'ESP32', 'ATmega328P', 'EasyEDA', 'Impressão 3D', 'Silicone Shore 15A'],
     diagram: {
       pt: {
         input: { label: 'Sensores IR + QRE', sub: '5 Obstáculo + Borda' },

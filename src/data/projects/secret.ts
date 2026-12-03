@@ -109,16 +109,16 @@ export const SECRET_SYNTH_PROJECT: ProjectCartridge = {
     en: 'AUDIO · WEB SYNTH',
   },
   shortDesc: {
-    pt: 'Mini-sintetizador 8-bit em Web Audio API rodando direto no LCD do Game Boy. Toque com o mouse ou teclas A–K e alterne ondas SQR / TRI / SAW.',
-    en: 'Real 8-bit Web Audio synthesizer running inside the Game Boy LCD. Play with mouse or keys A–K and switch SQR / TRI / SAW waveforms.',
+    pt: 'Mini-sintetizador 8-bit em Web Audio API rodando direto no LCD do Game Boy. Toque com o mouse ou teclas de A até K e alterne ondas SQR / TRI / SAW.',
+    en: 'Real 8-bit Web Audio synthesizer running inside the Game Boy LCD. Play with the mouse or keys A through K and switch SQR / TRI / SAW waveforms.',
   },
   decisionTitle: {
     pt: 'CONTROLES DO SYNTH',
     en: 'SYNTH CONTROLS',
   },
   decision: {
-    pt: 'Teclas A–K tocam a oitava C5–C6; botão [A] alterna a forma de onda (SQR/TRI/SAW) e presets disparam arpejos chiptune.',
-    en: 'Keys A–K play C5–C6; button [A] cycles waveforms (SQR/TRI/SAW) and presets trigger chiptune arpeggios.',
+    pt: 'Teclas de A até K tocam a oitava de C5 até C6; botão [A] alterna a forma de onda (SQR/TRI/SAW) e presets disparam arpejos chiptune.',
+    en: 'Keys A through K play the octave from C5 through C6; button [A] cycles waveforms (SQR/TRI/SAW) and presets trigger chiptune arpeggios.',
   },
   context: { pt: '', en: '' },
   results: { pt: '', en: '' },

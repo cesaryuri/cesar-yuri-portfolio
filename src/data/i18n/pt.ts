@@ -64,13 +64,13 @@ export const PT_COPY: UiCopy = {
       title: 'Formação',
       entries: [
         {
-          tag: 'MAR 2020 — ATUAL',
+          tag: 'DESDE MAR 2020',
           title: 'Bacharelado em Engenharia da Computação',
           desc: 'Graduação na Universidade Federal Rural de Pernambuco (UFRPE), campus UABJ.',
           tags: ['UFRPE · UABJ'],
         },
         {
-          tag: 'JAN 2017 — DEZ 2019',
+          tag: 'JAN 2017 A DEZ 2019',
           title: 'Técnico em Desenvolvimento de Sistemas',
           desc: 'Formação técnica na ETE Antônio Arruda de Farias.',
           tags: ['Desenvolvimento de Sistemas'],
@@ -81,13 +81,13 @@ export const PT_COPY: UiCopy = {
       title: 'Atuação & pesquisa',
       entries: [
         {
-          tag: 'NEES · SET 2025 — ATUAL',
+          tag: 'NEES · DESDE SET 2025',
           title: 'Aluno pesquisador em IA aplicada',
           desc: 'No Núcleo de Excelência em Tecnologias Sociais (NEES), desenvolvo um assistente RAG em Python e LangChain integrado à API Oficial do WhatsApp. Desde fevereiro de 2026, também desenvolvo um agente Text-to-SQL com LangGraph e LangChain, que consulta bases PostgreSQL e gera relatórios analíticos em texto.',
           tags: ['Python', 'PostgreSQL', 'LangChain', 'LangGraph'],
         },
         {
-          tag: 'CNPq / UFRPE · OUT 2024 — ATUAL',
+          tag: 'CNPq / UFRPE · DESDE OUT 2024',
           title: 'Governança de dados e privacidade em IoT',
           desc: 'A linha de pesquisa inclui uma revisão comparativa de LGPD, GDPR, CCPA e ADPPA, realizada entre fevereiro de 2024 e fevereiro de 2025, que mapeou mais de 40 requisitos e resultou em artigo publicado. A partir de outubro de 2024, também desenvolvo uma ferramenta para auditar projetos IoT e rastrear requisitos de privacidade por dispositivo.',
           tags: ['TypeScript', 'React', 'Node.js', 'Prisma', 'PostgreSQL', 'Docker'],
@@ -97,10 +97,10 @@ export const PT_COPY: UiCopy = {
           tag: 'AUTOBOTS · NOV 2023 / RCX 2024',
           title: 'Líder de Desenvolvimento na Autobots UFRPE',
           desc: 'Liderei o desenvolvimento de robôs de sumô autônomos. Na RCX 2024, a equipe conquistou o 9º lugar nacional na categoria de 3 kg.',
-          tags: ['Atmel AVR', 'C'],
+          tags: ['C', 'Atmel AVR', 'C++', 'Arduino', 'ESP32'],
         },
         {
-          tag: 'CNPq / UFRPE · OUT 2022 — MAR 2024',
+          tag: 'CNPq / UFRPE · OUT 2022 A MAR 2024',
           title: 'Em direção a uma infraestrutura de suporte para avaliação empírica de soluções para cidades inteligentes usando Engenharia de Software',
           desc: 'Pesquisa com foco em sistemas de iluminação pública inteligentes, incluindo monitoramento e controle em tempo real.',
           tags: ['ESP32', 'MQTT', 'Node.js', 'Flutter'],
@@ -143,14 +143,14 @@ export const PT_COPY: UiCopy = {
         },
         {
           tag: 'ORACLE / ALURA · MAR 2024',
-          title: 'Formação Iniciante em Programação — ONE T6',
+          title: 'Formação Iniciante em Programação, ONE T6',
           desc: 'Formação da trilha Oracle Next Education, realizada em parceria com a Alura.',
           tags: ['Oracle Next Education', 'Alura'],
           credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa?lang',
         },
         {
           tag: 'ROCKETSEAT · FEV 2024',
-          title: 'NLW Expert — Trilha Node.js',
+          title: 'NLW Expert, Trilha Node.js',
           desc: 'Formação prática de desenvolvimento com Node.js.',
           tags: ['Node.js'],
           credentialUrl: 'https://app.rocketseat.com.br/certificates/8d4094e6-f1b0-4df3-a3c2-63ef1efd4d2c',
