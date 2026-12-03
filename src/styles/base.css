@@ -114,6 +114,7 @@ button {
 .section {
   padding: 84px 0;
   position: relative;
+  scroll-margin-top: 72px;
 }
 
 .section-header {
@@ -189,7 +190,7 @@ button {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 96px;
+  padding-bottom: 72px;
 }
 
 .page-viewport {
