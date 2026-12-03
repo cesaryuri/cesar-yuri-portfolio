@@ -973,27 +973,34 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #272726;
-  border: 2px solid #111110;
-  box-shadow: 0 3px 0 #111110, inset 0 2px 0 rgba(255, 255, 255, 0.18);
-  color: #eae6dc;
+  background: radial-gradient(circle at 35% 30%, #c8336c 0%, #a31f53 58%, #7d143d 100%);
+  border: 2px solid #3c0a1e;
+  box-shadow:
+    0 3px 0 #3c0a1e,
+    inset 0 2px 2px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 3px rgba(45, 6, 22, 0.35);
+  color: #fff2f6;
   font-family: var(--font-pixel);
   font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
   transform: rotate(22deg);
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+}
+
+.gb-round-btn:hover {
+  filter: brightness(1.08);
 }
 
 .gb-round-btn-a {
-  background: var(--mod-ai);
-  color: #ffffff;
+  background: radial-gradient(circle at 35% 30%, #c8336c 0%, #a31f53 58%, #7d143d 100%);
+  color: #fff2f6;
 }
 
 .gb-round-btn:active {
   transform: rotate(22deg) translateY(2px);
-  box-shadow: 0 1px 0 #111110;
+  box-shadow: 0 1px 0 #3c0a1e;
 }
 
 .gb-btn-label {
