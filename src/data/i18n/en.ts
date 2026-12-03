@@ -18,10 +18,10 @@ export const EN_COPY: UiCopy = {
   consoleHeader: 'CY-16 // MODULAR CONSOLE',
   consoleHint: '▲▼ PROJECT · ◀▶ SUMMARY/DECISION · SELECT MODULE · A OPEN PROJECT · START TRAY',
   consoleSpecs: [
-    { k: 'NEES (CNPq)', v: 'AI research' },
+    { k: 'NEES', v: 'AI research' },
     { k: '9th RCX 2024', v: '3 kg autonomous sumo' },
     { k: 'ENGINEERING FOUNDATION', v: 'OS · Architecture · Embedded' },
-    { k: "REC'N'PLAY 2026", v: 'LiFi Experience' },
+    { k: 'LI-FI', v: 'Optical chat · ~20 kb/s' },
   ],
   projectsKicker: '// 01. CARTRIDGE BAY',
   projectsTitle: 'Projects and systems built',
@@ -81,15 +81,15 @@ export const EN_COPY: UiCopy = {
       title: 'Research & experience',
       entries: [
         {
-          tag: 'NEES · OCT 2025 — PRESENT',
+          tag: 'NEES · SEP 2025 — PRESENT',
           title: 'Student Researcher in Applied AI',
-          desc: 'At the Center of Excellence in Social Technologies (NEES), I am developing a Python and LangChain RAG assistant integrated with the official WhatsApp API, and a Text-to-SQL agent built with LangGraph and NestJS that queries PostgreSQL databases and generates analytical reports in text.',
-          tags: ['Python', 'NestJS', 'PostgreSQL', 'LangChain', 'LangGraph'],
+          desc: 'At the Center of Excellence in Social Technologies (NEES), I am developing a Python and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and LangChain that queries PostgreSQL databases and generates analytical reports in text.',
+          tags: ['Python', 'PostgreSQL', 'LangChain', 'LangGraph'],
         },
         {
-          tag: 'CNPq / UFRPE · FEB 2024 — PRESENT',
+          tag: 'CNPq / UFRPE · OCT 2024 — PRESENT',
           title: 'IoT Data Governance and Privacy',
-          desc: 'The research combined a comparative review of LGPD, GDPR, CCPA, and ADPPA, which mapped over 40 requirements and resulted in a published paper, with the development of a tool to audit IoT projects and trace requirements by device.',
+          desc: 'This research includes a comparative review of LGPD, GDPR, CCPA, and ADPPA conducted from February 2024 to February 2025. It mapped over 40 requirements and resulted in a published paper. Since October 2024, I have also been developing a tool to audit IoT projects and trace privacy requirements by device.',
           tags: ['TypeScript', 'React', 'Node.js', 'Prisma', 'PostgreSQL', 'Docker'],
           credentialUrl: 'https://drive.google.com/file/d/1ToEqhMVHOG2fBFQyuSHHoW0URwrd-fPJ/view?usp=sharing',
         },
@@ -101,8 +101,8 @@ export const EN_COPY: UiCopy = {
         },
         {
           tag: 'CNPq / UFRPE · OCT 2022 — MAR 2024',
-          title: 'Infrastructure for the Empirical Evaluation of Smart City Solutions',
-          desc: 'Software engineering research applied to smart cities, focused on developing an intelligent public lighting system for real-time monitoring and control.',
+          title: 'Toward a Support Infrastructure for the Empirical Evaluation of Smart City Solutions Using Software Engineering',
+          desc: 'Research focused on intelligent public lighting systems, including real-time monitoring and control.',
           tags: ['ESP32', 'MQTT', 'Node.js', 'Flutter'],
           credentialUrl: 'https://drive.google.com/file/d/1Oi5L_g5rUIwUumzFQ95CwcQBokR05M5t/view?usp=sharing',
         },
@@ -110,7 +110,7 @@ export const EN_COPY: UiCopy = {
     },
     {
       title: 'Certifications, courses & events',
-      linkLabel: 'VIEW ALL COURSES',
+      linkLabel: 'VIEW ALL CERTIFICATES',
       linkUrl: 'https://drive.google.com/drive/folders/1Nh9Bf5BWlQ0re3wU2IIN0d9mviNXpn43?usp=sharing',
       entries: [
         {

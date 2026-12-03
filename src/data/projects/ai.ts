@@ -130,7 +130,7 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       pt: 'As consultas foram avaliadas com Exact Match (EM) e Execution Accuracy (EX). Também medimos a qualidade textual dos relatórios e obtivemos resultados positivos nessa avaliação.',
       en: 'Queries were evaluated with Exact Match (EM) and Execution Accuracy (EX). We also assessed report writing quality and obtained positive results in that evaluation.',
     },
-    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'Text-to-SQL', 'EM · EX'],
+    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'Text-to-SQL'],
     diagram: {
       pt: {
         input: { label: 'Usuário / Streamlit', sub: 'Pergunta em Linguagem Natural' },
