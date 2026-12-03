@@ -1,6 +1,31 @@
 // Tiny zero-dependency Web Audio API chiptune helper for 8-bit retro SFX
+import { defaultStorage } from './storage';
+
+const VOLUME_STORAGE_KEY = 'cy-audio-vol';
 
 let sharedCtx: AudioContext | null = null;
+let masterVolume = loadInitialVolume();
+
+function loadInitialVolume(): number {
+  const raw = defaultStorage.getItem(VOLUME_STORAGE_KEY);
+  if (raw === null) return 1;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) ? Math.min(2, Math.max(0, parsed)) : 1;
+}
+
+export function getMasterVolume(): number {
+  return masterVolume;
+}
+
+export function setMasterVolume(level: number): number {
+  masterVolume = Math.min(2, Math.max(0, Number(level.toFixed(2))));
+  defaultStorage.setItem(VOLUME_STORAGE_KEY, String(masterVolume));
+  return masterVolume;
+}
+
+function scaledGain(peak: number): number {
+  return peak * masterVolume;
+}
 
 function getAudioContext(): AudioContext | null {
   try {
@@ -26,6 +51,8 @@ function playTone(
   type: OscillatorType = 'square',
   gainPeak = 0.045
 ) {
+  const effectivePeak = scaledGain(gainPeak);
+  if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime + startOffset;
@@ -34,7 +61,7 @@ function playTone(
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.008);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.008);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -55,6 +82,8 @@ export function playOneUpChime() {
 }
 
 export function playJumpBeep() {
+  const effectivePeak = scaledGain(0.04);
+  if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
@@ -63,7 +92,7 @@ export function playJumpBeep() {
   osc.type = 'square';
   osc.frequency.setValueAtTime(320, now);
   osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
-  gain.gain.setValueAtTime(0.032, now);
+  gain.gain.setValueAtTime(effectivePeak, now);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -126,6 +155,8 @@ function playSweep(
   type: OscillatorType = 'triangle',
   gainPeak = 0.035
 ) {
+  const effectivePeak = scaledGain(gainPeak);
+  if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime + startOffset;
@@ -135,7 +166,7 @@ function playSweep(
   osc.frequency.setValueAtTime(fromFreq, now);
   osc.frequency.exponentialRampToValueAtTime(Math.max(20, toFreq), now + duration);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.006);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.006);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -150,6 +181,8 @@ function playFilteredNoise(
   q: number,
   gainPeak: number
 ) {
+  const effectivePeak = scaledGain(gainPeak);
+  if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime + startOffset;
@@ -170,7 +203,7 @@ function playFilteredNoise(
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(gainPeak, now + Math.min(0.004, duration * 0.25));
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + Math.min(0.004, duration * 0.25));
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
   source.connect(filter);
@@ -181,40 +214,45 @@ function playFilteredNoise(
 }
 
 export function playCartridgeInsert() {
-  // Slower, weightier ABS plastic rail glide + firm mechanical lock-in clack
-  playFilteredNoise(0, 0.078, 1300, 1.3, 0.032);
-  playFilteredNoise(0.084, 0.022, 2450, 2.0, 0.068);
-  playSweep(140, 58, 0.084, 0.048, 'sine', 0.075);
+  // Realistic Game Boy slot insertion (~255ms):
+  // 1) Plastic rail slide -> 2) Pin contact "tik" -> 3) Final lock-in "CLACK!"
+  playFilteredNoise(0, 0.14, 1350, 1.2, 0.068);
+  playFilteredNoise(0.145, 0.012, 3200, 2.5, 0.11);
+  playSweep(210, 110, 0.145, 0.022, 'sine', 0.082);
+  playFilteredNoise(0.185, 0.018, 2650, 2.0, 0.14);
+  playSweep(140, 48, 0.185, 0.065, 'sine', 0.15);
 }
 
 export function playCartridgeEject() {
-  // Crisp mechanical latch release + slower plastic pull-out friction
-  playFilteredNoise(0, 0.018, 2800, 2.2, 0.052);
-  playSweep(180, 102, 0, 0.032, 'sine', 0.048);
-  playFilteredNoise(0.026, 0.066, 1600, 1.4, 0.028);
+  // 2-stage realistic Game Boy cartridge pull-out (~205ms):
+  // 1) Pin connector release pop -> 2) Smooth plastic rail slide out
+  playFilteredNoise(0, 0.02, 2700, 2.2, 0.11);
+  playSweep(165, 88, 0, 0.042, 'sine', 0.1);
+  playFilteredNoise(0.045, 0.16, 1550, 1.25, 0.065);
 }
 
 export function playPowerOn() {
   // Mechanical switch click + classic DMG-01 "ba-DING!" boot chime
-  playSweep(1100, 620, 0, 0.018, 'triangle', 0.025);
+  playSweep(1100, 620, 0, 0.018, 'triangle', 0.028);
   playTone(987.77, 0.065, 0.075, 'square', 0.028); // B5
   playTone(1975.53, 0.135, 0.26, 'square', 0.026); // B6
 }
 
 export function playPowerOff() {
   // Mechanical switch click + soft power-down thump
-  playSweep(900, 480, 0, 0.018, 'triangle', 0.022);
-  playSweep(190, 62, 0.02, 0.085, 'triangle', 0.04);
+  playSweep(900, 480, 0, 0.018, 'triangle', 0.025);
+  playSweep(190, 62, 0.02, 0.085, 'triangle', 0.042);
 }
 
 export function playPaletteToggle() {
   // Tiny tactile mini-switch click
-  playSweep(1350, 760, 0, 0.02, 'triangle', 0.022);
+  playSweep(1350, 760, 0, 0.02, 'triangle', 0.025);
 }
 
 export function playDpadClick() {
-  // Soft rubber-dome directional tick
-  playSweep(340, 175, 0, 0.024, 'triangle', 0.028);
+  // Clear, neutral mechanical rubber-dome D-Pad click
+  playFilteredNoise(0, 0.012, 1900, 1.8, 0.055);
+  playSweep(290, 145, 0, 0.028, 'triangle', 0.068);
 }
 
 export function playButtonA() {
@@ -230,6 +268,7 @@ export function playButtonB() {
 }
 
 export function playMetaButton() {
-  // Rubber SELECT / START pill press
-  playSweep(420, 590, 0, 0.035, 'triangle', 0.025);
+  // Neutral matte silicone rubber pill click (same whether console is ON or OFF)
+  playFilteredNoise(0, 0.012, 1600, 1.9, 0.045);
+  playSweep(220, 130, 0, 0.026, 'triangle', 0.052);
 }
