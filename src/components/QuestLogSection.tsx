@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Lang, UI_COPY } from '../data/portfolio';
+import { playDpadClick } from '../services/retroAudio';
 import { SectionHeader } from './ui/SectionHeader';
 
 interface Props {
@@ -7,6 +9,16 @@ interface Props {
 
 export function QuestLogSection({ lang }: Props) {
   const copy = UI_COPY[lang];
+  const [activeIndex, setActiveIndex] = useState(1);
+
+  const safeIndex = activeIndex < copy.quests.length ? activeIndex : 0;
+  const activeGroup = copy.quests[safeIndex];
+
+  const handleSelectTab = (idx: number) => {
+    if (idx === safeIndex) return;
+    playDpadClick();
+    setActiveIndex(idx);
+  };
 
   return (
     <section id="questlog" className="section">
@@ -24,15 +36,37 @@ export function QuestLogSection({ lang }: Props) {
               <span>PE · BRAZIL</span>
             </div>
 
-            {copy.quests.map((group) => (
-              <div className="quest-group" key={group.title}>
+            <div className="quest-tabs" role="tablist" aria-label={copy.questTitle}>
+              {copy.quests.map((group, idx) => {
+                const isActive = idx === safeIndex;
+                return (
+                  <button
+                    key={group.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`quest-tab-btn ${isActive ? 'active' : ''}`}
+                    onClick={() => handleSelectTab(idx)}
+                  >
+                    <span className="quest-tab-cursor" aria-hidden="true">
+                      {isActive ? '▶' : '◆'}
+                    </span>
+                    <span>{group.title}</span>
+                    <span className="quest-tab-count">({group.entries.length})</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeGroup && (
+              <div className="quest-group" role="tabpanel" key={activeGroup.title}>
                 <h3 className="quest-group-title">
                   <span aria-hidden="true">◆</span>
-                  {group.title}
+                  {activeGroup.title}
                   <span className="quest-group-rule" aria-hidden="true" />
                 </h3>
                 <div className="quest-list">
-                  {group.entries.map((q) => (
+                  {activeGroup.entries.map((q) => (
                     <div className="quest-item" key={q.title}>
                       <div className="quest-tag">
                         <span>★</span>
@@ -64,18 +98,18 @@ export function QuestLogSection({ lang }: Props) {
                     </div>
                   ))}
                 </div>
-                {group.linkLabel && group.linkUrl && (
+                {activeGroup.linkLabel && activeGroup.linkUrl && (
                   <a
                     className="quest-all-courses-link"
-                    href={group.linkUrl}
+                    href={activeGroup.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {group.linkLabel} <span aria-hidden="true">↗</span>
+                    {activeGroup.linkLabel} <span aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
-            ))}
+            )}
 
             <div className="pcb-clue-row">
               <span className="pcb-clue pcb-clue-screen" aria-hidden="true">
