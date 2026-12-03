@@ -247,6 +247,35 @@
   gap: 18px;
 }
 
+.quest-group + .quest-group {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 2px solid rgba(220, 230, 255, 0.2);
+}
+
+.quest-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--screen-gold);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.quest-group-title > span:first-child {
+  color: var(--mod-ai);
+  font-size: 10px;
+}
+
+.quest-group-rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(220, 230, 255, 0.2);
+}
+
 .quest-item {
   display: grid;
   grid-template-columns: 210px 1fr;
@@ -301,6 +330,54 @@
   border: 1px solid rgba(220, 230, 255, 0.22);
   border-radius: 4px;
   padding: 2px 8px;
+}
+
+.quest-credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 9px;
+  border: 1px solid rgba(220, 230, 255, 0.34);
+  border-radius: 4px;
+  color: var(--screen-gold);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.quest-credential-link:hover,
+.quest-credential-link:focus-visible {
+  background: var(--screen-gold);
+  color: var(--screen-bg);
+  transform: translateY(-1px);
+}
+
+.quest-all-courses-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 9px 12px;
+  border: 2px solid var(--screen-gold);
+  border-radius: 4px;
+  color: var(--screen-gold);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.6;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.quest-all-courses-link:hover,
+.quest-all-courses-link:focus-visible {
+  background: var(--screen-gold);
+  color: var(--screen-bg);
+  transform: translate(-1px, -1px);
 }
 
 /* Expansion Paks & Off-Duty */
