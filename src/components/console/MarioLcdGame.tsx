@@ -104,7 +104,8 @@ export function MarioLcdGame({ lang, lcdPalette, jumpSignal }: Props) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        document.querySelector('.modal-backdrop')
       ) {
         return;
       }

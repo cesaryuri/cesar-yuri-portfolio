@@ -8,6 +8,7 @@ import {
 } from '../../services/retroAudio';
 
 interface Props {
+  isPoweredOn: boolean;
   onUp: () => void;
   onDown: () => void;
   onLeft: () => void;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function ConsoleControls({
+  isPoweredOn,
   onUp,
   onDown,
   onLeft,
@@ -103,7 +105,7 @@ export function ConsoleControls({
               type="button"
               className="gb-round-btn"
               onClick={() => {
-                playButtonB();
+                if (isPoweredOn) playButtonB();
                 onPressB();
               }}
               title="B — Menu"
@@ -114,7 +116,7 @@ export function ConsoleControls({
               type="button"
               className="gb-round-btn gb-round-btn-a"
               onClick={() => {
-                playButtonA();
+                if (isPoweredOn) playButtonA();
                 onPressA();
               }}
               title="A — Open Project"

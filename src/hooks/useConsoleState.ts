@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ProjectCartridge } from '../data/portfolio';
+import { ProjectCartridge, SECRET_MARIO_ID } from '../data/portfolio';
 import {
   playCartridgeEject,
   playCartridgeInsert,
@@ -172,11 +172,13 @@ export function useConsoleState({
         !isPoweredOn ||
         !activeProject ||
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        document.querySelector('.modal-backdrop')
       ) {
         return;
       }
       if (e.key === 'ArrowUp') {
+        if (activeProject.id === SECRET_MARIO_ID) return;
         e.preventDefault();
         cycleProject(-1);
       } else if (e.key === 'ArrowDown') {

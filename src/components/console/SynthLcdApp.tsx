@@ -66,11 +66,21 @@ export function SynthLcdApp({ waveSignal }: Props) {
   }, [waveSignal, cycleWave]);
 
   useEffect(() => {
+    return () => {
+      if (decayRef.current) window.clearTimeout(decayRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
-        e.repeat
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.repeat ||
+        document.querySelector('.modal-backdrop')
       ) {
         return;
       }

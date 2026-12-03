@@ -112,7 +112,7 @@ export function executeShellCommand(
                 '  help          Command reference',
                 '  whoami        Technical profile of Cesar Yuri',
                 `  ls            List all ${PROJECTS.length} cartridges`,
-                '  open <code >  Open a project case (e.g. open cy-01)',
+                '  open <code>   Open a project case (e.g. open cy-01)',
                 '  paint <c> <k> Paint cartridge shell (e.g. paint cy-02 red | paint reset)',
                 '  guide         Game Boy hardware controls',
                 '  theme         Toggle Light / Matte Dark',
