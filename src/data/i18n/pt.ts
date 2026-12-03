@@ -18,10 +18,10 @@ export const PT_COPY: UiCopy = {
   consoleHeader: 'CY-16 // CONSOLE MODULAR',
   consoleHint: '▲▼ PROJETO · ◀▶ RESUMO/DECISÃO · SELECT MÓDULO · A ABRIR PROJETO · START BANDEJA',
   consoleSpecs: [
-    { k: 'NEES (CNPq)', v: 'Pesquisa em IA' },
+    { k: 'NEES', v: 'Pesquisa em IA' },
     { k: '9º RCX 2024', v: 'Sumô autônomo 3 kg' },
     { k: 'BASE DE ENGENHARIA', v: 'SO · Arquitetura · Embarcados' },
-    { k: "REC'N'PLAY 2026", v: 'LiFi Experience' },
+    { k: 'LI-FI', v: 'Chat óptico · ~20 kb/s' },
   ],
   projectsKicker: '// 01. BANDEJA DE CARTUCHOS',
   projectsTitle: 'Projetos e sistemas construídos',
@@ -81,15 +81,15 @@ export const PT_COPY: UiCopy = {
       title: 'Atuação & pesquisa',
       entries: [
         {
-          tag: 'NEES · OUT 2025 — ATUAL',
+          tag: 'NEES · SET 2025 — ATUAL',
           title: 'Aluno pesquisador em IA aplicada',
-          desc: 'No Núcleo de Excelência em Tecnologias Sociais (NEES), desenvolvo um assistente RAG em Python e LangChain integrado à API Oficial do WhatsApp; e um agente Text-to-SQL com LangGraph e NestJS, que consulta bases PostgreSQL e gera relatórios analíticos em texto.',
-          tags: ['Python', 'NestJS', 'PostgreSQL', 'LangChain', 'LangGraph'],
+          desc: 'No Núcleo de Excelência em Tecnologias Sociais (NEES), desenvolvo um assistente RAG em Python e LangChain integrado à API Oficial do WhatsApp. Desde fevereiro de 2026, também desenvolvo um agente Text-to-SQL com LangGraph e LangChain, que consulta bases PostgreSQL e gera relatórios analíticos em texto.',
+          tags: ['Python', 'PostgreSQL', 'LangChain', 'LangGraph'],
         },
         {
-          tag: 'CNPq / UFRPE · FEV 2024 — ATUAL',
+          tag: 'CNPq / UFRPE · OUT 2024 — ATUAL',
           title: 'Governança de dados e privacidade em IoT',
-          desc: 'A pesquisa reuniu uma revisão comparativa de LGPD, GDPR, CCPA e ADPPA, que mapeou mais de 40 requisitos e resultou em artigo publicado, e o desenvolvimento de uma ferramenta para auditar projetos IoT e rastrear requisitos por dispositivo.',
+          desc: 'A linha de pesquisa inclui uma revisão comparativa de LGPD, GDPR, CCPA e ADPPA, realizada entre fevereiro de 2024 e fevereiro de 2025, que mapeou mais de 40 requisitos e resultou em artigo publicado. A partir de outubro de 2024, também desenvolvo uma ferramenta para auditar projetos IoT e rastrear requisitos de privacidade por dispositivo.',
           tags: ['TypeScript', 'React', 'Node.js', 'Prisma', 'PostgreSQL', 'Docker'],
           credentialUrl: 'https://drive.google.com/file/d/1ToEqhMVHOG2fBFQyuSHHoW0URwrd-fPJ/view?usp=sharing',
         },
@@ -101,8 +101,8 @@ export const PT_COPY: UiCopy = {
         },
         {
           tag: 'CNPq / UFRPE · OUT 2022 — MAR 2024',
-          title: 'Infraestrutura de suporte à avaliação empírica de soluções para cidades inteligentes',
-          desc: 'Pesquisa em Engenharia de Software aplicada a cidades inteligentes, com foco no desenvolvimento de um sistema de iluminação pública inteligente para monitoramento e controle em tempo real.',
+          title: 'Em direção a uma infraestrutura de suporte para avaliação empírica de soluções para cidades inteligentes usando Engenharia de Software',
+          desc: 'Pesquisa com foco em sistemas de iluminação pública inteligentes, incluindo monitoramento e controle em tempo real.',
           tags: ['ESP32', 'MQTT', 'Node.js', 'Flutter'],
           credentialUrl: 'https://drive.google.com/file/d/1Oi5L_g5rUIwUumzFQ95CwcQBokR05M5t/view?usp=sharing',
         },
@@ -110,7 +110,7 @@ export const PT_COPY: UiCopy = {
     },
     {
       title: 'Certificações, cursos & eventos',
-      linkLabel: 'VER TODOS OS CURSOS',
+      linkLabel: 'VER TODOS OS CERTIFICADOS',
       linkUrl: 'https://drive.google.com/drive/folders/1Nh9Bf5BWlQ0re3wU2IIN0d9mviNXpn43?usp=sharing',
       entries: [
         {

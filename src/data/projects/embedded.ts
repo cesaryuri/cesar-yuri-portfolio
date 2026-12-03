@@ -98,46 +98,46 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     wide: true,
     shellColor: 'green',
     title: {
-      pt: 'Comunicação óptica Li-Fi',
-      en: 'Li-Fi Optical Communication',
+      pt: 'Li-Fi',
+      en: 'Li-Fi',
     },
-    badge: { pt: 'ARTIGO DE 5 PÁGINAS · HARDWARE', en: '5-PAGE PAPER · HARDWARE' },
+    badge: { pt: 'CHAT ÓPTICO · ARTIGO PUBLICADO', en: 'OPTICAL CHAT · PUBLISHED PAPER' },
     shortDesc: {
-      pt: "Enlace de dados com laser de 650 nm, documentado em artigo técnico de cinco páginas e submetido ao REC'n'Play 2026.",
-      en: "650 nm laser data link documented in a five-page technical paper and submitted to REC'n'Play 2026.",
+      pt: 'Chat em Flutter para enviar texto, emojis e imagens codificadas em Base64 por um enlace óptico entre dois ESP32.',
+      en: 'Flutter chat for sending text, emojis, and Base64-encoded images over an optical link between two ESP32 boards.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'Testes revelaram saturação no fotodiodo BPW34; o projeto usa OOK, Manchester e CRC-8 na transmissão.',
-      en: 'Testing revealed saturation in the BPW34 photodiode; the design uses OOK, Manchester encoding, and CRC-8.',
+      pt: 'O app Flutter conecta por Wi-Fi e socket ao ESP32 transmissor ou receptor. O ESP32 TX envia os dados por um laser de 650 nm; o ESP32 RX recebe o sinal pelo fotodiodo BPW34 e pelo amplificador MCP6002. Nos testes, foi observada saturação no BPW34.',
+      en: 'The Flutter app connects over Wi-Fi and a socket to the transmitter or receiver ESP32. The TX board sends data through a 650 nm laser; the RX board receives it through a BPW34 photodiode and MCP6002 amplifier. Testing revealed saturation in the BPW34.',
     },
     context: {
-      pt: 'Projeto de telecomunicações e eletrônica, do esquemático e da PCB no EasyEDA ao firmware no ESP32-C3.',
-      en: 'Telecommunications and electronics project spanning the schematic and EasyEDA PCB through to ESP32-C3 firmware.',
+      pt: 'Projeto desenvolvido na disciplina de Princípios da Comunicação, integrando um chat em Flutter, sockets Wi-Fi e transmissão óptica entre ESP32.',
+      en: 'Project developed for the Principles of Communication course, integrating a Flutter chat, Wi-Fi sockets, and optical transmission between ESP32 boards.',
     },
     results: {
-      pt: "Artigo de cinco páginas finalizado. O ajuste óptico aumentou a taxa de leitura, e a demonstração foi preparada para o REC'n'Play 2026.",
-      en: "Five-page paper completed. Optical alignment improved the read rate, and a demonstration was prepared for REC'n'Play 2026.",
+      pt: 'O enlace atingiu taxa bruta medida de aproximadamente 20 kb/s, cerca de 50 μs por bit. Os resultados foram publicados em artigo.',
+      en: 'The link reached a measured raw rate of about 20 kb/s, around 50 μs per bit. The results were published in a paper.',
     },
-    stack: ['ESP32-C3', 'Laser 650 nm', 'BPW34', 'MCP6002 TIA', 'EasyEDA', 'CRC-8'],
+    stack: ['Flutter', 'Wi-Fi', 'Sockets', 'Base64', 'ESP32', 'Laser 650 nm', 'BPW34', 'MCP6002 TIA', 'OOK', 'Manchester', 'CRC-8', 'EasyEDA'],
     diagram: {
       pt: {
-        input: { label: 'ESP32-C3 TX', sub: 'OOK + Manchester + CRC-8' },
-        core: { label: 'Laser 650nm + MOSFET', sub: 'Canal Óptico', accent: true },
+        input: { label: 'App Flutter', sub: 'Chat · Wi-Fi · Socket · Base64' },
+        core: { label: 'ESP32 TX', sub: 'OOK + Manchester + CRC-8', accent: true },
         branches: [
-          { label: 'Fotodiodo BPW34', sub: 'Filtro + Controle Saturação' },
-          { label: 'MCP6002 (TIA)', sub: 'Amplificação Analógica' },
+          { label: 'Laser 650 nm', sub: 'Transmissão óptica' },
+          { label: 'ESP32 RX · BPW34', sub: 'MCP6002 · Recepção óptica' },
         ],
-        output: { label: 'ESP32-C3 RX', sub: 'Decodificação & Integridade' },
+        output: { label: 'Chat Flutter', sub: 'Texto · Emojis · Imagens' },
       },
       en: {
-        input: { label: 'ESP32-C3 TX', sub: 'OOK + Manchester + CRC-8' },
-        core: { label: '650nm Laser + MOSFET', sub: 'Optical Channel', accent: true },
+        input: { label: 'Flutter App', sub: 'Chat · Wi-Fi · Socket · Base64' },
+        core: { label: 'ESP32 TX', sub: 'OOK + Manchester + CRC-8', accent: true },
         branches: [
-          { label: 'BPW34 Photodiode', sub: 'Optical Conditioning' },
-          { label: 'MCP6002 (TIA)', sub: 'Transimpedance Amp' },
+          { label: '650 nm Laser', sub: 'Optical transmission' },
+          { label: 'ESP32 RX · BPW34', sub: 'MCP6002 · Optical reception' },
         ],
-        output: { label: 'ESP32-C3 RX', sub: 'Decoding & CRC Check' },
+        output: { label: 'Flutter Chat', sub: 'Text · Emojis · Images' },
       },
     },
   },
@@ -199,13 +199,13 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'IoT · HARDWARE', en: 'IoT · HARDWARE' },
     shortDesc: {
-      pt: 'Sistema de medição de nível e vazão que conecta sensor, ESP32, API Node.js e interface Flutter Web para consultar o histórico remotamente.',
-      en: 'Level and flow monitoring system connecting a sensor, ESP32, Node.js API, and Flutter Web interface for remote access to readings.',
+      pt: 'Sistema de medição de nível e vazão com sensor, ESP32 e comunicação LoRa entre dois módulos, além de API Node.js e interface Flutter Web.',
+      en: 'Level and flow monitoring system with a sensor, ESP32, a LoRa link between two modules, a Node.js API, and a Flutter Web interface.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O ESP32 calcula as leituras do VL53L0X com referência temporal do RTC DS3231 e envia os dados à API REST em JavaScript/Node.js, hospedada no Heroku; o MySQL mantém o histórico.',
-      en: 'The ESP32 processes VL53L0X readings with timestamps from the DS3231 RTC and sends them to a JavaScript/Node.js REST API on Heroku; MySQL stores the history.',
+      pt: 'Dois módulos LoRa fazem a comunicação sem fio do sistema. O ESP32 calcula as leituras do VL53L0X com referência temporal do RTC DS3231 e envia os dados à API REST em JavaScript/Node.js, hospedada no Heroku; o MySQL mantém o histórico.',
+      en: 'Two LoRa modules provide the system’s wireless link. The ESP32 processes VL53L0X readings with timestamps from the DS3231 RTC and sends the data to a JavaScript/Node.js REST API on Heroku; MySQL stores the history.',
     },
     context: {
       pt: 'Medição contínua e sem contato do nível e da vazão, com registro temporal para acompanhar o comportamento hidráulico.',
@@ -215,11 +215,11 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       pt: 'O fluxo integra aquisição física, cálculo embarcado, envio à API e persistência em MySQL. A interface Flutter Web, publicada no Vercel, consulta o histórico servido pelo backend no Heroku.',
       en: 'The system connects physical sensing, embedded calculations, API ingestion, and MySQL persistence. A Flutter Web interface on Vercel queries historical data served by the Heroku backend.',
     },
-    stack: ['ESP32', 'VL53L0X ToF', 'RTC DS3231', 'API REST', 'JavaScript', 'Node.js · Heroku', 'MySQL', 'Flutter Web · Vercel'],
+    stack: ['ESP32', 'LoRa', 'VL53L0X ToF', 'RTC DS3231', 'API REST', 'JavaScript', 'Node.js', 'Heroku', 'MySQL', 'Flutter', 'Vercel'],
     diagram: {
       pt: {
         input: { label: 'VL53L0X Laser ToF', sub: 'Medição Sem Contato' },
-        core: { label: 'ESP32 + RTC DS3231', sub: 'Cálculo & Timestamp', accent: true },
+        core: { label: 'ESP32 + RTC DS3231', sub: 'LoRa · 2 módulos · Timestamp', accent: true },
         branches: [
           { label: 'Node.js · JavaScript', sub: 'API no Heroku' },
           { label: 'Banco MySQL', sub: 'Histórico de Vazão' },
@@ -228,7 +228,7 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
       },
       en: {
         input: { label: 'VL53L0X Laser ToF', sub: 'Non-Contact Level' },
-        core: { label: 'ESP32 + DS3231 RTC', sub: 'Flow & Timestamp', accent: true },
+        core: { label: 'ESP32 + DS3231 RTC', sub: 'LoRa · 2 modules · Timestamp', accent: true },
         branches: [
           { label: 'Node.js · JavaScript', sub: 'Heroku REST API' },
           { label: 'MySQL DB', sub: 'Flow History' },
