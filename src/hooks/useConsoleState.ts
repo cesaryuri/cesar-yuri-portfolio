@@ -100,12 +100,12 @@ export function useConsoleState({
       playCartridgeInsert();
       setDisplayedProject(activeProject);
       setMotion('inserting');
-    }, 170);
+    }, 230);
 
     const t2 = window.setTimeout(() => {
       setMotion('seated');
       setIsBooting(false);
-    }, 420);
+    }, 520);
 
     timersRef.current.push(t1, t2);
   }, [activeProject, displayedProject]);

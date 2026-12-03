@@ -6,6 +6,7 @@ import {
   ProjectCartridge,
   Theme,
 } from '../data/portfolio';
+import { getMasterVolume, playButtonA, setMasterVolume } from './retroAudio';
 
 export interface ShellLogEntry {
   id: number;
@@ -101,6 +102,7 @@ export function executeShellCommand(
                 '  guide         Controles físicos do Game Boy',
                 '  theme         Alterna Light / Matte Dark',
                 '  lang          Alterna PT / EN',
+                '  vol <0-200>   Ajusta volume dos efeitos (ex: vol 150 | vol mute)',
                 '  zelda         Segredo 16-bit #01',
                 '  chrono        Segredo 16-bit #02',
                 '  unlock all    Desbloqueia todos os cartuchos secretos',
@@ -117,6 +119,7 @@ export function executeShellCommand(
                 '  guide         Game Boy hardware controls',
                 '  theme         Toggle Light / Matte Dark',
                 '  lang          Toggle PT / EN',
+                '  vol <0-200>   Set SFX volume (e.g. vol 150 | vol mute)',
                 '  zelda         16-bit secret #01',
                 '  chrono        16-bit secret #02',
                 '  unlock all    Unlock all secret cartridges',
@@ -299,6 +302,75 @@ export function executeShellCommand(
         ].join('\n'),
       });
       break;
+
+    case 'vol':
+    case 'volume': {
+      const renderBar = (pct: number) => {
+        const filled = Math.round((pct / 200) * 20);
+        return `[${'█'.repeat(filled)}${'·'.repeat(20 - filled)}] ${pct}%`;
+      };
+
+      if (!arg) {
+        const currentPct = Math.round(getMasterVolume() * 100);
+        out.push({
+          kind: 'accent',
+          text:
+            lang === 'pt'
+              ? `VOLUME SFX: ${renderBar(currentPct)}\nUso: vol <0-200> | vol mute | vol reset`
+              : `SFX VOLUME: ${renderBar(currentPct)}\nUsage: vol <0-200> | vol mute | vol reset`,
+        });
+        break;
+      }
+
+      if (arg === 'mute' || arg === 'off') {
+        setMasterVolume(0);
+        out.push({
+          kind: 'accent',
+          text:
+            lang === 'pt'
+              ? `VOLUME SFX: ${renderBar(0)} (MUDO)`
+              : `SFX VOLUME: ${renderBar(0)} (MUTED)`,
+        });
+        break;
+      }
+
+      if (arg === 'reset' || arg === 'default') {
+        setMasterVolume(1);
+        playButtonA();
+        out.push({
+          kind: 'accent',
+          text:
+            lang === 'pt'
+              ? `VOLUME SFX RESTAURADO: ${renderBar(100)}`
+              : `SFX VOLUME RESET: ${renderBar(100)}`,
+        });
+        break;
+      }
+
+      const num = Number(arg.replace('%', ''));
+      if (!Number.isFinite(num) || num < 0 || num > 200) {
+        out.push({
+          kind: 'error',
+          text:
+            lang === 'pt'
+              ? 'Valor inválido. Use um número de 0 a 200 (ex: vol 130, vol mute, vol reset).'
+              : 'Invalid value. Use a number from 0 to 200 (e.g. vol 130, vol mute, vol reset).',
+        });
+        break;
+      }
+
+      const updated = setMasterVolume(num / 100);
+      const pct = Math.round(updated * 100);
+      if (pct > 0) playButtonA();
+      out.push({
+        kind: 'accent',
+        text:
+          lang === 'pt'
+            ? `VOLUME SFX AJUSTADO: ${renderBar(pct)}`
+            : `SFX VOLUME SET: ${renderBar(pct)}`,
+      });
+      break;
+    }
 
     case 'unlock':
       if (arg === 'all') {
