@@ -196,6 +196,7 @@ export function GameBoyConsole({
           />
 
           <ConsoleControls
+            isPoweredOn={isPoweredOn}
             onUp={() => {
               onKonamiInput?.('up');
               if (displayedProject?.id === SECRET_MARIO_ID && isPoweredOn) {

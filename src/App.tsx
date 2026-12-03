@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   MODULE_ORDER,
   ModuleId,
-  PROJECTS,
   ProjectCartridge,
   SECRET_MARIO_ID,
+  SECRET_MARIO_PROJECT,
   SECRET_SHELL_ID,
+  SECRET_SHELL_PROJECT,
   SECRET_SYNTH_ID,
+  SECRET_SYNTH_PROJECT,
   TrayFilter,
 } from './data/portfolio';
 import { usePreferences } from './hooks/usePreferences';
@@ -68,10 +70,19 @@ export function App() {
     };
   }, [modalProject, isShellOpen, isCvOpen]);
 
+  const unlockedSecrets: ProjectCartridge[] = [];
+  if (shellUnlocked) unlockedSecrets.push(SECRET_SHELL_PROJECT);
+  if (marioUnlocked) unlockedSecrets.push(SECRET_MARIO_PROJECT);
+  if (synthUnlocked) unlockedSecrets.push(SECRET_SYNTH_PROJECT);
+
   const filteredProjects =
-    filter === 'all' || filter === 'secret'
-      ? projectsWithColors
-      : projectsWithColors.filter((p) => p.module === filter);
+    filter === 'secret'
+      ? unlockedSecrets.length > 0
+        ? unlockedSecrets
+        : projectsWithColors
+      : filter === 'all'
+        ? [...projectsWithColors, ...unlockedSecrets]
+        : projectsWithColors.filter((p) => p.module === filter);
 
   const activeProject = resolveActiveProject(activeProjectId);
 
@@ -99,13 +110,13 @@ export function App() {
   };
 
   const modalIndex = modalProject
-    ? PROJECTS.findIndex((p) => p.id === modalProject.id)
+    ? projectsWithColors.findIndex((p) => p.id === modalProject.id)
     : -1;
 
   const stepModalProject = (delta: -1 | 1) => {
     if (modalIndex === -1) return;
-    const nextIdx = (modalIndex + delta + PROJECTS.length) % PROJECTS.length;
-    const next = PROJECTS[nextIdx];
+    const nextIdx = (modalIndex + delta + projectsWithColors.length) % projectsWithColors.length;
+    const next = projectsWithColors[nextIdx];
     setModalProject(next);
     setActiveProjectId(next.id);
   };
@@ -184,7 +195,7 @@ export function App() {
         onPrevProject={() => stepModalProject(-1)}
         onNextProject={() => stepModalProject(1)}
         positionLabel={
-          modalIndex >= 0 ? `${modalIndex + 1} / ${PROJECTS.length}` : undefined
+          modalIndex >= 0 ? `${modalIndex + 1} / ${projectsWithColors.length}` : undefined
         }
       />
 

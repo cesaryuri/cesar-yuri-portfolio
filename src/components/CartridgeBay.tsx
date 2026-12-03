@@ -154,10 +154,12 @@ export function CartridgeBay({
             <span>
               {isSecretTab
                 ? `[${secretCount} / 3 SECRET ROMS]`
-                : `[${startIndex + 1}–${Math.min(
-                    startIndex + PAGE_SIZE,
-                    filteredProjects.length
-                  )} / ${filteredProjects.length} ROMS]`}
+                : filteredProjects.length === 0
+                  ? '[0 / 0 ROMS]'
+                  : `[${startIndex + 1}–${Math.min(
+                      startIndex + PAGE_SIZE,
+                      filteredProjects.length
+                    )} / ${filteredProjects.length} ROMS]`}
             </span>
           </div>
 
