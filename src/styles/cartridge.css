@@ -319,13 +319,13 @@
 /* Authentic Nintendo DMG-01 cool-neutral gray cartridge plastic in Light Mode */
 :root:not([data-theme='dark']) .cartridge-card:not([class*='cartridge-shell-']),
 :root:not([data-theme='dark']) .gb-top-cartridge:not([class*='cartridge-shell-']) {
-  --cart-hi: #bcbab6;
-  --cart-mid: #a6a4a0;
-  --cart-lo: #807e7a;
-  --cart-recess: #8e8c88;
-  --cart-seam: rgba(24, 24, 22, 0.3);
-  --cart-rib: rgba(24, 24, 22, 0.38);
-  --cart-ink: #383734;
+  --cart-hi: #d6d5d1;
+  --cart-mid: #c5c3be;
+  --cart-lo: #a2a09b;
+  --cart-recess: #b0aea9;
+  --cart-seam: rgba(24, 24, 22, 0.24);
+  --cart-rib: rgba(24, 24, 22, 0.3);
+  --cart-ink: #4c4b47;
   --cart-border: #262523;
 }
 
