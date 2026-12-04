@@ -20,6 +20,7 @@ export function CartridgePagination({
   if (totalPages <= 1) return null;
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const toBankLetter = (n: number) => String.fromCharCode(64 + n);
 
   return (
     <div className="tray-pagination" role="navigation" aria-label="Cartridge tray pagination">
@@ -35,7 +36,7 @@ export function CartridgePagination({
 
       <div className="pagination-bank-group">
         <span className="pagination-bank-label">
-          {bankLabel} 0{currentPage} / 0{totalPages}
+          {bankLabel} {toBankLetter(currentPage)} / {toBankLetter(totalPages)}
         </span>
         <div className="pagination-slots">
           {pages.map((page) => {
@@ -49,7 +50,7 @@ export function CartridgePagination({
                 onClick={() => onPageChange(page)}
               >
                 <span className={`slot-led ${isActive ? 'lit' : ''}`} />
-                <span>0{page}</span>
+                <span>{toBankLetter(page)}</span>
               </button>
             );
           })}

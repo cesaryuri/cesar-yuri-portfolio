@@ -142,10 +142,41 @@
   flex-wrap: wrap;
 }
 
+/* Distinct module-tinted style for external project/repo/paper links (Light & Dark Mode) */
+.modal-ext-link-btn {
+  background: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 13%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 62%, var(--border-hard));
+  color: var(--text-primary);
+}
+
+.modal-ext-link-btn svg {
+  color: var(--mod-accent, var(--mod-ai));
+}
+
+.modal-ext-link-btn:hover {
+  background: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 24%, var(--bg-surface));
+}
+
+[data-theme='dark'] .modal-ext-link-btn {
+  background: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 20%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 65%, var(--border-hard));
+  color: #f4f3ee;
+}
+
+[data-theme='dark'] .modal-ext-link-btn svg {
+  color: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 82%, #ffffff);
+}
+
+[data-theme='dark'] .modal-ext-link-btn:hover {
+  background: color-mix(in srgb, var(--mod-accent, var(--mod-ai)) 32%, var(--bg-surface));
+}
+
 .modal-pager {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .modal-pos-label {

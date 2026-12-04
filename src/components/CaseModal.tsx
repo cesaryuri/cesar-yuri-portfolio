@@ -215,7 +215,8 @@ export function CaseModal({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hw-btn hw-btn-secondary hw-btn-sm"
+                className="hw-btn hw-btn-sm modal-ext-link-btn"
+                style={{ ['--mod-accent' as string]: meta.colorVar }}
               >
                 <span>{link.label[lang]}</span>
                 <ExternalLink size={12} />
