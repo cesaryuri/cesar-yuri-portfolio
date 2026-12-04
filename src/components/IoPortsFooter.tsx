@@ -8,10 +8,9 @@ const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL
 
 interface Props {
   lang: Lang;
-  onOpenCvModal: () => void;
 }
 
-export function IoPortsFooter({ lang, onOpenCvModal }: Props) {
+export function IoPortsFooter({ lang }: Props) {
   const copy = UI_COPY[lang];
   const [copied, setCopied] = useState(false);
 
@@ -115,20 +114,20 @@ export function IoPortsFooter({ lang, onOpenCvModal }: Props) {
                 </div>
               </a>
 
-              <button
-                type="button"
-                onClick={onOpenCvModal}
+              <a
+                href="/cv/cv-cesar-yuri-geral.pdf"
+                target="_blank"
+                rel="noreferrer"
                 className="io-port-btn"
-                style={{ textAlign: 'left' }}
               >
                 <FileDown size={18} />
                 <div className="io-port-meta">
                   <span className="io-port-code">[PORT 04 · DOC]</span>
                   <span className="io-port-name">
-                    {lang === 'pt' ? 'Currículos (4 Perfis) ↓' : 'Resumes (4 Profiles) ↓'}
+                    {lang === 'pt' ? 'Currículo (PDF) ↗' : 'Resume (PDF) ↗'}
                   </span>
                 </div>
-              </button>
+              </a>
             </div>
 
             <div className="io-direct-bar">

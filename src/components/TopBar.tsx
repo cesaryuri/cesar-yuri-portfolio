@@ -9,7 +9,6 @@ interface Props {
   onChangeTheme: (t: Theme) => void;
   activePage: PageId;
   onSelectPage: (page: PageId) => void;
-  onOpenCvModal: () => void;
 }
 
 export function TopBar({
@@ -19,7 +18,6 @@ export function TopBar({
   onChangeTheme,
   activePage,
   onSelectPage,
-  onOpenCvModal,
 }: Props) {
   const copy = UI_COPY[lang];
 
@@ -76,14 +74,15 @@ export function TopBar({
               ]}
             />
 
-            <button
-              type="button"
+            <a
+              href="/cv/cv-cesar-yuri-geral.pdf"
+              target="_blank"
+              rel="noreferrer"
               className="hw-btn hw-btn-secondary hw-btn-sm"
-              onClick={onOpenCvModal}
             >
               <FileDown size={13} />
               <span>CV.PDF</span>
-            </button>
+            </a>
 
             <button
               type="button"

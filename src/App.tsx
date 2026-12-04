@@ -22,7 +22,6 @@ import { QuestLogSection } from './components/QuestLogSection';
 import { ExpansionPaks } from './components/ExpansionPaks';
 import { IoPortsFooter } from './components/IoPortsFooter';
 import { CaseModal } from './components/CaseModal';
-import { CvModal } from './components/CvModal';
 import { ShellModal } from './components/ShellModal';
 import { PageNavigator } from './components/ui/PageNavigator';
 
@@ -35,7 +34,6 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
   const [isShellOpen, setIsShellOpen] = useState(false);
-  const [isCvOpen, setIsCvOpen] = useState(false);
 
   const handleCloseCaseModal = useCallback(() => setModalProject(null), []);
   const handleOpenShellModal = useCallback(() => setIsShellOpen(true), []);
@@ -63,12 +61,11 @@ export function App() {
 
   // Single source of truth for modal body scroll lock
   useEffect(() => {
-    document.body.style.overflow =
-      modalProject || isShellOpen || isCvOpen ? 'hidden' : '';
+    document.body.style.overflow = modalProject || isShellOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [modalProject, isShellOpen, isCvOpen]);
+  }, [modalProject, isShellOpen]);
 
   const unlockedSecrets: ProjectCartridge[] = [];
   if (shellUnlocked) unlockedSecrets.push(SECRET_SHELL_PROJECT);
@@ -130,7 +127,6 @@ export function App() {
         onChangeTheme={setTheme}
         activePage={activePage}
         onSelectPage={goToPage}
-        onOpenCvModal={() => setIsCvOpen(true)}
       />
 
       <main className="page-viewport" key={activePage}>
@@ -173,9 +169,7 @@ export function App() {
         )}
 
         {activePage === 'lab' && <ExpansionPaks lang={lang} />}
-        {activePage === 'contact' && (
-          <IoPortsFooter lang={lang} onOpenCvModal={() => setIsCvOpen(true)} />
-        )}
+        {activePage === 'contact' && <IoPortsFooter lang={lang} />}
       </main>
 
       <PageNavigator
@@ -198,8 +192,6 @@ export function App() {
           modalIndex >= 0 ? `${modalIndex + 1} / ${projectsWithColors.length}` : undefined
         }
       />
-
-      <CvModal isOpen={isCvOpen} lang={lang} onClose={() => setIsCvOpen(false)} />
 
       <ShellModal
         isOpen={isShellOpen}
