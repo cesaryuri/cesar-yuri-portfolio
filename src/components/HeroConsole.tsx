@@ -153,8 +153,8 @@ export function HeroConsole({
                 </div>
                 <div className="hero-active-pak-title">
                   {lang === 'pt'
-                    ? 'Escolha um cartucho na bandeja abaixo para iniciar.'
-                    : 'Pick a cartridge from the tray below to power on.'}
+                    ? 'Explore o console ou abra um projeto direto da bandeja.'
+                    : 'Explore the console or open a project directly from the tray.'}
                 </div>
                 <div className="hero-active-pak-actions">
                   <button
