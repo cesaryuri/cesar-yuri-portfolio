@@ -306,4 +306,153 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       },
     },
   },
+  {
+    id: 'mconf-olist-analysis',
+    code: 'CY-12',
+    module: 'mod-01',
+    title: {
+      pt: 'Análise de dados Olist & IBGE (Desafio Mconf)',
+      en: 'Olist & IBGE Data Analysis (Mconf Challenge)',
+    },
+    badge: { pt: 'DADOS · DESAFIO MCONF', en: 'DATA · MCONF CHALLENGE' },
+    shortDesc: {
+      pt: 'Análise exploratória e diagnóstico de qualidade das bases Olist e IBGE em Python para identificar gargalos de integração, padrões temporais e oportunidades de expansão regional.',
+      en: 'Exploratory analysis and data-quality diagnostics over Olist and IBGE datasets in Python to uncover integration bottlenecks, temporal patterns, and regional growth opportunities.',
+    },
+    decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
+    decision: {
+      pt: 'A junção das bases Olist e IBGE revelou perda de ~0,73% dos registros por variações na escrita de cidades (ex.: "mogi-guacu" vs "mogi guaçu"); a recomendação técnica foi padronizar a integração usando CEP como chave.',
+      en: 'Joining Olist and IBGE tables revealed ~0.73% record loss caused by city-name spelling variations (e.g., "mogi-guacu" vs "mogi guaçu"); the technical recommendation was standardizing integration via postal code (CEP) keys.',
+    },
+    context: {
+      pt: 'Projeto desenvolvido no Google Colab em Python para o desafio técnico da Mconf, cruzando dados públicos de e-commerce da Olist (clientes, pedidos e geolocalização) com dados populacionais do IBGE.',
+      en: 'Built in Python on Google Colab for the Mconf technical challenge, cross-referencing Olist public e-commerce datasets (customers, orders, geolocation) with IBGE population data.',
+    },
+    problem: {
+      pt: 'Avaliar a integridade e padronização de bases reais com mais de 1 milhão de registros de geolocalização, identificar inconsistências entre tabelas e transformar os dados em recomendações práticas de expansão de mercado.',
+      en: 'Assess data integrity across real datasets with over 1 million geolocation records, detect cross-table inconsistencies, and turn findings into actionable market-expansion recommendations.',
+    },
+    architectureNotes: {
+      pt: [
+        'Entendimento & modelagem: análise de cardinalidade e relações entre clientes, pedidos, geolocalização (Olist) e população municipal (IBGE).',
+        'Limpeza e qualidade: auditoria de nulos (2.965 pedidos sem data de entrega), duplicidades e 8.011 nomes únicos de cidades frente aos 5.570 municípios oficiais do Brasil.',
+        'Exploração & visualização: gráficos com Matplotlib e Seaborn cobrindo concentração estadual, penetração de mercado por cidade, evolução mensal e distribuição por hora do dia.',
+      ],
+      en: [
+        'Data understanding & modeling: cardinality and relationship checks across customers, orders, geolocation (Olist), and municipal population (IBGE).',
+        'Cleaning & quality audit: null checks (2,965 orders missing delivery dates), duplicates, and 8,011 unique city strings compared against Brazil’s 5,570 official municipalities.',
+        'Exploration & visualization: Matplotlib and Seaborn charts covering state concentration, city-level market penetration, monthly order trends, and hourly demand.',
+      ],
+    },
+    engineeringHighlights: {
+      pt: [
+        'Diagnóstico de perda na junção (~0,73%) rastreado até falta de normalização textual nos nomes de municípios, embasando a troca para chave por CEP.',
+        'Cruzamento com dados populacionais do IBGE para calcular penetração de mercado e priorizar cidades subatendidas fora do eixo Sudeste.',
+      ],
+      en: [
+        'Traced ~0.73% join loss to unnormalized city-name strings, supporting a shift to standardized postal-code (CEP) join keys.',
+        'Cross-referenced IBGE population counts to compute market penetration and rank underserved cities outside the Southeast corridor.',
+      ],
+    },
+    results: {
+      pt: 'Mapeamento de 99.441 pedidos únicos e 96.096 clientes (~3.300 recorrentes), identificando concentração em São Paulo, pico de vendas na Black Friday e janela principal de compras entre 10h e 22h.',
+      en: 'Mapped 99,441 unique orders and 96,096 customers (~3,300 repeat buyers), identifying São Paulo concentration, a Black Friday sales peak, and peak purchasing hours between 10:00 and 22:00.',
+    },
+    resultEvidences: {
+      pt: [
+        'Qualidade: 0 nulos na base de clientes; 2.965 pedidos sem data de entrega sinalizando possíveis gargalos logísticos; 8.011 cidades únicas na geolocalização (>1M de linhas) vs 5.570 municípios oficiais.',
+        'Expansão regional: baixa penetração no Norte e Nordeste, com destaque para São José de Ribamar (245 mil hab., apenas 14 clientes), Manaus (>2,1M hab.), Marabá, Parauapebas e Juazeiro do Norte.',
+        'Notebook completo reproduzível no Google Colab com metodologia em 5 etapas e visualizações.',
+      ],
+      en: [
+        'Data quality: zero nulls in customers; 2,965 orders missing delivery dates pointing to logistics bottlenecks; 8,011 unique geolocation city names (>1M rows) vs 5,570 official municipalities.',
+        'Regional growth: low penetration in North and Northeast Brazil, highlighting São José de Ribamar (245k pop., only 14 customers), Manaus (>2.1M pop.), Marabá, Parauapebas, and Juazeiro do Norte.',
+        'Full reproducible Google Colab notebook with 5-stage methodology and charts.',
+      ],
+    },
+    learnings: {
+      pt: [
+        'Chaves textuais como nome de cidade geram perdas silenciosas em joins; identificadores padronizados (CEP/código IBGE) são essenciais antes de análises geográficas.',
+        'Evoluções mapeadas: dashboards interativos e modelos preditivos para priorização de expansão regional.',
+      ],
+      en: [
+        'Textual join keys such as city names cause silent record loss; standardized identifiers (CEP / IBGE code) are essential before geospatial analysis.',
+        'Mapped next steps: interactive dashboards and predictive models for regional market expansion.',
+      ],
+    },
+    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Google Colab', 'EDA'],
+    githubUrl: 'https://github.com/cesaryuri/Desafio-Analise-de-Dados-MCONF',
+    externalLinks: [
+      {
+        label: { pt: 'ABRIR NO COLAB', en: 'OPEN IN COLAB' },
+        url: 'https://colab.research.google.com/drive/1EPyGNjaqEnnRqpugaYwTmq_7YEUzPR_w',
+      },
+    ],
+    media: {
+      src: '/projects/mconf/oportunidades-penetracao.png',
+      alt: {
+        pt: 'Gráfico de cidades com menor penetração de mercado e maior potencial de expansão',
+        en: 'Chart of cities with lowest market penetration and highest expansion potential',
+      },
+      caption: {
+        pt: 'Cidades com maior potencial de crescimento fora do eixo tradicional (cruzamento Olist × IBGE).',
+        en: 'Cities with highest growth potential outside the core region (Olist × IBGE cross-analysis).',
+      },
+    },
+    gallery: [
+      {
+        src: '/projects/mconf/evolucao-mensal-pedidos.png',
+        alt: {
+          pt: 'Gráfico de evolução mensal do volume de pedidos na base Olist',
+          en: 'Line chart of monthly order volume in the Olist dataset',
+        },
+        caption: {
+          pt: 'Evolução mensal de pedidos com crescimento consistente até 2017 e pico na Black Friday.',
+          en: 'Monthly order trend showing steady growth through 2017 and a Black Friday peak.',
+        },
+      },
+      {
+        src: '/projects/mconf/volume-pedidos-hora.png',
+        alt: {
+          pt: 'Gráfico de volume de pedidos por hora do dia',
+          en: 'Bar chart of order volume by hour of the day',
+        },
+        caption: {
+          pt: 'Distribuição de compras ao longo do dia — maior volume entre 10h e 22h, com pico à tarde.',
+          en: 'Hourly order distribution — highest purchasing volume between 10:00 and 22:00, peaking in the afternoon.',
+        },
+      },
+      {
+        src: '/projects/mconf/distribuicao-geografica.png',
+        alt: {
+          pt: 'Top 20 estados com maior volume de clientes na Olist',
+          en: 'Top 20 Brazilian states by Olist customer volume',
+        },
+        caption: {
+          pt: 'Top 20 estados por volume de clientes, evidenciando forte concentração em São Paulo.',
+          en: 'Top 20 states by customer volume, highlighting heavy concentration in São Paulo.',
+        },
+      },
+    ],
+    diagram: {
+      pt: {
+        input: { label: 'Bases Olist + IBGE', sub: '99k Pedidos · >1M Geoloc' },
+        core: { label: 'Pipeline Python / Pandas', sub: 'Limpeza & Qualidade', accent: true },
+        branches: [
+          { label: 'Diagnóstico de Joins', sub: 'Perda 0,73% · Chave CEP' },
+          { label: 'EDA & Visualização', sub: 'Matplotlib · Seaborn' },
+        ],
+        output: { label: 'Insights de Expansão', sub: 'Penetração · Sazonalidade' },
+      },
+      en: {
+        input: { label: 'Olist + IBGE Data', sub: '99k Orders · >1M Geoloc' },
+        core: { label: 'Python / Pandas Pipeline', sub: 'Cleaning & Quality', accent: true },
+        branches: [
+          { label: 'Join Diagnostics', sub: '0.73% Loss · CEP Key' },
+          { label: 'EDA & Visualization', sub: 'Matplotlib · Seaborn' },
+        ],
+        output: { label: 'Expansion Insights', sub: 'Penetration · Seasonality' },
+      },
+    },
+  },
 ];
