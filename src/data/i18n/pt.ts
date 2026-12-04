@@ -48,7 +48,7 @@ export const PT_COPY: UiCopy = {
     {
       ch: 'CH-02',
       title: 'SIMPLICIDADE FUNCIONAL',
-      desc: 'Código claro, pouca complexidade desnecessária e foco no que resolve o problema. Sem métricas inventadas.',
+      desc: 'Código claro, pouca complexidade desnecessária e foco no que resolve o problema.',
     },
     {
       ch: 'CH-03',
@@ -83,7 +83,7 @@ export const PT_COPY: UiCopy = {
         {
           tag: 'NEES · DESDE SET 2025',
           title: 'Aluno pesquisador em IA aplicada',
-          desc: 'No Núcleo de Excelência em Tecnologias Sociais (NEES), desenvolvo um assistente RAG em Python, Flask e LangChain integrado à API Oficial do WhatsApp. Desde fevereiro de 2026, também desenvolvo um agente Text-to-SQL com LangGraph e PostgreSQL para consultas e relatórios em linguagem natural — pesquisas que resultaram em dois artigos publicados no ENIAC/SBC.',
+          desc: 'No Núcleo de Excelência em Tecnologias Sociais (NEES), desenvolvo um assistente RAG em Python, Flask e LangChain integrado à API Oficial do WhatsApp. Desde fevereiro de 2026, também desenvolvo um agente Text-to-SQL com LangGraph e PostgreSQL para consultas e relatórios em linguagem natural. Essas pesquisas resultaram em dois artigos publicados no ENIAC/SBC.',
           tags: ['Python', 'Flask', 'LangChain', 'LangGraph', 'FAISS', 'PostgreSQL'],
         },
         {

@@ -58,8 +58,8 @@ const CV_PROFILES: CvProfile[] = [
       en: 'Full Stack & Backend',
     },
     desc: {
-      pt: 'Foco em Node.js, TypeScript, Fastify, APIs REST, PostgreSQL, Docker e testes.',
-      en: 'Focused on Node.js, TypeScript, Fastify, REST APIs, PostgreSQL, Docker, and testing.',
+      pt: 'Foco em Node.js, TypeScript, Express, APIs REST, PostgreSQL, Docker e testes.',
+      en: 'Focused on Node.js, TypeScript, Express, REST APIs, PostgreSQL, Docker, and testing.',
     },
     href: '/cv/cv-cesar-yuri-fullstack.pdf',
     downloadName: 'Cesar-Yuri-CV-FullStack.pdf',

@@ -34,7 +34,8 @@ export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
     stack: [
       'Node.js',
       'TypeScript',
-      'Fastify',
+      'Express',
+      'Zod',
       'Flask',
       'Prisma ORM',
       'PostgreSQL',

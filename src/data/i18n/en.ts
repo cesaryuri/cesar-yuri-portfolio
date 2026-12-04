@@ -12,7 +12,7 @@ export const EN_COPY: UiCopy = {
   heroTitle: 'From low-level to applied AI.',
   heroSub: 'I build AI applications, APIs, and web and mobile interfaces.',
   heroBio:
-    'I study Computer Engineering at UFRPE and am a student researcher at NEES. I work on generative AI applications, including RAG and agents that query databases. I also build APIs with Node.js and TypeScript and applications with React and Flutter. In IoT projects, I connect firmware, apps, and backend services.',
+    'I study Computer Engineering at UFRPE and work as an AI student researcher at NEES. I work on generative AI applications, including RAG and agents that query databases. I also build APIs with Node.js and TypeScript and applications with React and Flutter. In IoT projects, I connect firmware, apps, and backend services.',
   ctaPrimary: 'EXPLORE PROJECTS',
   ctaGithub: 'GitHub (@cesaryuri)',
   consoleHeader: 'CY-16 // MODULAR CONSOLE',
@@ -48,7 +48,7 @@ export const EN_COPY: UiCopy = {
     {
       ch: 'CH-02',
       title: 'FUNCTIONAL SIMPLICITY',
-      desc: 'Clear code, minimal unnecessary complexity, and a focus on solving the problem. No invented metrics.',
+      desc: 'Clear code, minimal unnecessary complexity, and a focus on solving the problem.',
     },
     {
       ch: 'CH-03',
@@ -83,7 +83,7 @@ export const EN_COPY: UiCopy = {
         {
           tag: 'NEES · SINCE SEP 2025',
           title: 'Student Researcher in Applied AI',
-          desc: 'At the Center of Excellence in Social Technologies (NEES), I develop a Python, Flask, and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and PostgreSQL for natural-language queries and reports — research that led to two papers published at ENIAC/SBC.',
+          desc: 'At the Center of Excellence in Social Technologies (NEES), I develop a Python, Flask, and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and PostgreSQL for natural-language queries and reports. This research led to two papers published at ENIAC/SBC.',
           tags: ['Python', 'Flask', 'LangChain', 'LangGraph', 'FAISS', 'PostgreSQL'],
         },
         {

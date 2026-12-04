@@ -76,11 +76,11 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     },
     learnings: {
       pt: [
-        'Contaminação de contexto em sessões longas: em diálogos extensos após consultar pedidos de clientes, o LLM pode misturar dados de cliente com canais oficiais da loja — mitigável com uma ferramenta determinística get_store_info e mascaramento de PII nos resultados SQL.',
+        'Contaminação de contexto em sessões longas: em diálogos extensos após consultar pedidos de clientes, o LLM pode misturar dados de cliente com canais oficiais da loja, o que pode ser evitado com uma ferramenta determinística get_store_info e mascaramento de PII nos resultados SQL.',
         'Roteamento por tarefa: nem toda etapa exige o mesmo modelo; modelos maiores fazem diferença no Text-to-SQL complexo, enquanto embeddings e síntese simples podem rodar em modelos mais leves.',
       ],
       en: [
-        'Context contamination in long sessions: after querying customer orders, the LLM can occasionally mix customer details with official store contacts — addressable via a deterministic get_store_info tool and PII masking on SQL results.',
+        'Context contamination in long sessions: after querying customer orders, the LLM can occasionally mix customer details with official store contacts, which can be avoided with a deterministic get_store_info tool and PII masking on SQL results.',
         'Task-specific routing: complex Text-to-SQL benefits from stronger reasoning models, while retrieval and simpler synthesis can be evaluated on lighter models.',
       ],
     },
@@ -122,8 +122,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Scenario 01: catalog lookup, active promotions, and Pix rule',
         },
         caption: {
-          pt: 'Cenário 01 — Promoção ativa e regra de não cumulatividade do desconto no Pix.',
-          en: 'Scenario 01 — Active promotion and non-cumulative Pix discount rule.',
+          pt: 'Cenário 01: Promoção ativa e regra de não cumulatividade do desconto no Pix.',
+          en: 'Scenario 01: Active promotion and non-cumulative Pix discount rule.',
         },
       },
       {
@@ -133,8 +133,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Scenario 02: hybrid order status lookup via SQL and store policies via RAG',
         },
         caption: {
-          pt: 'Cenário 02 — Recuperação híbrida: status do pedido via SQL + regras de devolução e garantia via RAG.',
-          en: 'Scenario 02 — Hybrid retrieval: order status via SQL + return and warranty policies via RAG.',
+          pt: 'Cenário 02: Recuperação híbrida com status do pedido via SQL e regras de devolução e garantia via RAG.',
+          en: 'Scenario 02: Hybrid retrieval combining order status via SQL with return and warranty policies via RAG.',
         },
       },
       {
@@ -144,8 +144,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Scenario 03: out-of-stock handling, alternatives, and guardrails',
         },
         caption: {
-          pt: 'Cenário 03 — Tratamento de itens indisponíveis, sugestão de alternativas e guardrails de prompt.',
-          en: 'Scenario 03 — Out-of-stock handling, alternative suggestions, and prompt guardrails.',
+          pt: 'Cenário 03: Tratamento de itens indisponíveis, sugestão de alternativas e guardrails de prompt.',
+          en: 'Scenario 03: Out-of-stock handling, alternative suggestions, and prompt guardrails.',
         },
       },
       {
@@ -155,8 +155,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Scenario 04: support channels and human handoff',
         },
         caption: {
-          pt: 'Cenário 04 — Encaminhamento e consulta aos canais oficiais de atendimento da loja.',
-          en: 'Scenario 04 — Human handoff and official store support channels.',
+          pt: 'Cenário 04: Encaminhamento e consulta aos canais oficiais de atendimento da loja.',
+          en: 'Scenario 04: Human handoff and official store support channels.',
         },
       },
     ],
@@ -217,8 +217,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       ],
     },
     results: {
-      pt: 'Integração funcional com a API oficial do WhatsApp e avaliação comparativa entre 6 LLMs comerciais e open-source (famílias Gemini, GPT, Llama e Gemma via Ollama) usando DeepEval (GEval), além de análise de latência e custo — trabalho publicado no ENIAC/SBC.',
-      en: 'Working integration with the official WhatsApp API and comparative evaluation of 6 commercial and open-source LLMs (Gemini, GPT, Llama, and Gemma via Ollama) using DeepEval (GEval), alongside latency and cost analysis — published at ENIAC/SBC.',
+      pt: 'Integração funcional com a API oficial do WhatsApp e avaliação comparativa entre 6 LLMs comerciais e open-source (famílias Gemini, GPT, Llama e Gemma via Ollama) usando DeepEval (GEval), além de análise de latência e custo. O trabalho foi publicado no ENIAC/SBC.',
+      en: 'Working integration with the official WhatsApp API and comparative evaluation of 6 commercial and open-source LLMs (Gemini, GPT, Llama, and Gemma via Ollama) using DeepEval (GEval), alongside latency and cost analysis. The work was published at ENIAC/SBC.',
     },
     resultEvidences: {
       pt: [
@@ -293,8 +293,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       ],
     },
     results: {
-      pt: 'Cinco LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini e GPT-5.2) foram avaliados em 22 perguntas originais em português usando Execution Accuracy (EX) e equivalência semântica (EM) — trabalho publicado no ENIAC/SBC.',
-      en: 'Five LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini, and GPT-5.2) were evaluated across 22 original Portuguese questions using Execution Accuracy (EX) and semantic equivalence (EM) — published at ENIAC/SBC.',
+      pt: 'Cinco LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini e GPT-5.2) foram avaliados em 22 perguntas originais em português usando Execution Accuracy (EX) e equivalência semântica (EM). O trabalho foi publicado no ENIAC/SBC.',
+      en: 'Five LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini, and GPT-5.2) were evaluated across 22 original Portuguese questions using Execution Accuracy (EX) and semantic equivalence (EM). The work was published at ENIAC/SBC.',
     },
     resultEvidences: {
       pt: [
@@ -446,8 +446,8 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Bar chart of order volume by hour of the day',
         },
         caption: {
-          pt: 'Distribuição de compras ao longo do dia — maior volume entre 10h e 22h, com pico à tarde.',
-          en: 'Hourly order distribution — highest purchasing volume between 10:00 and 22:00, peaking in the afternoon.',
+          pt: 'Distribuição de compras ao longo do dia: maior volume entre 10h e 22h, com pico à tarde.',
+          en: 'Hourly order distribution: highest purchasing volume between 10:00 and 22:00, peaking in the afternoon.',
         },
       },
       {
@@ -457,7 +457,7 @@ export const AI_PROJECTS: ProjectCartridge[] = [
           en: 'Top 20 Brazilian states by Olist customer volume',
         },
         caption: {
-          pt: 'Top 20 estados por volume de clientes, evidenciando forte concentração em São Paulo.',
+          pt: 'Top 20 estados por volume de clientes, mostrando forte concentração em São Paulo.',
           en: 'Top 20 states by customer volume, highlighting heavy concentration in São Paulo.',
         },
       },
