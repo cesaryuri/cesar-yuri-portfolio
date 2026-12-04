@@ -52,12 +52,12 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     resultEvidences: {
       pt: [
-        'Dois artigos científicos publicados nos anais do SBES (SBC) — mapeamento de requisitos e apresentação da ferramenta.',
+        'Artigo científico publicado nos anais do SBES (SBC) apresentando a ferramenta.',
         'Sistema web publicado em produção (lgpd-checklist.cin.ufpe.br) com vídeo demonstrativo arquivado no Zenodo.',
         'Suíte automatizada unificada (npm run test:all) cobrindo testes de unidade, integração E2E e regras arquiteturais.',
       ],
       en: [
-        'Two peer-reviewed papers published in SBES (SBC) proceedings — requirements mapping and tool paper.',
+        'Peer-reviewed tool paper published in SBES (SBC) proceedings.',
         'Live web system hosted in production (lgpd-checklist.cin.ufpe.br) with demonstration video archived on Zenodo.',
         'Unified automated test suite (npm run test:all) covering unit, E2E integration, and architectural rules.',
       ],
@@ -74,12 +74,8 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
         url: 'https://github.com/cesaryuri/LGPD-checklist-frontend',
       },
       {
-        label: { pt: 'ARTIGO SBES · FERRAMENTA', en: 'SBES TOOL PAPER' },
+        label: { pt: 'ARTIGO SBES · SBC', en: 'SBES · SBC PAPER' },
         url: 'https://sol.sbc.org.br/index.php/sbes/article/view/47269',
-      },
-      {
-        label: { pt: 'ARTIGO SBES · REQUISITOS', en: 'SBES REQUIREMENTS PAPER' },
-        url: 'https://sol.sbc.org.br/index.php/sbes/article/view/30416',
       },
       {
         label: { pt: 'VÍDEO · ZENODO', en: 'VIDEO · ZENODO' },

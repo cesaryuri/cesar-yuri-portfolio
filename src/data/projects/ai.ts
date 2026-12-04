@@ -192,13 +192,13 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'PESQUISA · ARTIGO ENIAC/SBC', en: 'RESEARCH · ENIAC/SBC PAPER' },
     shortDesc: {
-      pt: 'Assistente multiusuário conectado à API oficial do WhatsApp para responder perguntas com base em documentos PDF, adaptando as respostas a diferentes perfis de usuário.',
-      en: 'Multi-user assistant connected to the official WhatsApp API to answer questions from PDF documents, adapting responses to different user profiles.',
+      pt: 'Assistente conectado à API oficial do WhatsApp para responder perguntas com base em documentos PDF, adaptando as respostas a diferentes perfis de usuário.',
+      en: 'Assistant connected to the official WhatsApp API to answer questions from PDF documents, adapting responses to different user profiles.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O perfil de acesso é controlado pelo estado da conversa e por restrições explícitas no prompt, garantindo respostas restritas ao contexto permitido enquanto o Flask atende webhooks concorrentes.',
-      en: 'Access profiles are controlled through conversation state and explicit prompt constraints, keeping answers within the allowed context while Flask handles concurrent webhooks.',
+      pt: 'O perfil de acesso é controlado pelo estado da conversa e por restrições explícitas no prompt, garantindo respostas restritas ao contexto permitido enquanto o Flask atende os webhooks.',
+      en: 'Access profiles are controlled through conversation state and explicit prompt constraints, keeping answers within the allowed context while Flask handles webhooks.',
     },
     context: {
       pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES para responder dúvidas frequentes (FAQ) com base em documentos PDF de forma contextualizada, respeitando o nível de acesso de cada perfil.',
