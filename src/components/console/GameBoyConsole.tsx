@@ -201,11 +201,11 @@ export function GameBoyConsole({
             }}
             onLeft={() => {
               onKonamiInput?.('left');
-              toggleScreenMode(-1);
+              toggleScreenMode();
             }}
             onRight={() => {
               onKonamiInput?.('right');
-              toggleScreenMode(1);
+              toggleScreenMode();
             }}
             onPressA={() => {
               onKonamiInput?.('a');

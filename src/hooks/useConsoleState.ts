@@ -8,11 +8,9 @@ import {
   playPowerOn,
 } from '../services/retroAudio';
 
-export type ScreenMode = 'overview' | 'specs' | 'stack';
+export type ScreenMode = 'overview' | 'specs';
 export type LcdPalette = '16bit' | 'dmg';
 export type CartridgeMotion = 'empty' | 'seated' | 'ejecting' | 'inserting';
-
-const SCREEN_MODES: ScreenMode[] = ['overview', 'specs', 'stack'];
 
 export interface ConsoleHardwareState {
   isPoweredOn: boolean;
@@ -171,17 +169,10 @@ export function useConsoleState({
     [isPoweredOn, projects, activeProject, onSelectProject]
   );
 
-  const toggleScreenMode = useCallback(
-    (delta: -1 | 1 = 1) => {
-      if (!isPoweredOn || !activeProject) return;
-      setScreenMode((prev) => {
-        const idx = SCREEN_MODES.indexOf(prev);
-        const safeIdx = idx === -1 ? 0 : idx;
-        return SCREEN_MODES[(safeIdx + delta + SCREEN_MODES.length) % SCREEN_MODES.length];
-      });
-    },
-    [isPoweredOn, activeProject]
-  );
+  const toggleScreenMode = useCallback(() => {
+    if (!isPoweredOn || !activeProject) return;
+    setScreenMode((prev) => (prev === 'overview' ? 'specs' : 'overview'));
+  }, [isPoweredOn, activeProject]);
 
   const pressA = useCallback(() => {
     if (!isPoweredOn || !activeProject) return;
@@ -216,12 +207,9 @@ export function useConsoleState({
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         cycleProject(1);
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
-        toggleScreenMode(-1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        toggleScreenMode(1);
+        toggleScreenMode();
       }
     };
     window.addEventListener('keydown', onKeyDown);
