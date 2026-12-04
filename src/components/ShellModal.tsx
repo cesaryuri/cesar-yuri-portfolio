@@ -53,10 +53,11 @@ export function ShellModal({
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    window.setTimeout(() => inputRef.current?.focus(), 40);
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 40);
 
     return () => {
       window.removeEventListener('keydown', onKey);
+      window.clearTimeout(focusTimer);
     };
   }, [isOpen, onClose]);
 

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CartridgeShellColor,
   Lang,
@@ -14,7 +14,11 @@ import {
 } from '../data/portfolio';
 import { useKonamiCode } from './useKonamiCode';
 import { defaultStorage } from '../services/storage';
-import { playSecretChime } from '../services/retroAudio';
+import {
+  playOneUpChime,
+  playSecretChime,
+  playSynthUnlockChord,
+} from '../services/retroAudio';
 
 const SHELL_UNLOCK_KEY = 'cy-shell-unlocked';
 const MARIO_UNLOCK_KEY = 'cy-mario-unlocked';
@@ -69,11 +73,26 @@ export function useSecrets({
     [shellOverrides]
   );
 
+  const toastIdRef = useRef(0);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
   const showToast = useCallback((msg: string) => {
-    const id = Date.now();
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    const id = ++toastIdRef.current;
     setToastState({ id, msg });
-    window.setTimeout(() => {
+    toastTimerRef.current = window.setTimeout(() => {
       setToastState((prev) => (prev?.id === id ? null : prev));
+      toastTimerRef.current = null;
     }, 4200);
   }, []);
 
@@ -97,7 +116,7 @@ export function useSecrets({
     defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
     onSelectFilter('secret');
     onSelectProject(SECRET_MARIO_ID);
-    playSecretChime('square');
+    playOneUpChime();
     showToast(
       lang === 'pt'
         ? '1-UP! CARTUCHO SECRETO DESBLOQUEADO · CY-1UP // JUMP.ROM'
@@ -110,7 +129,7 @@ export function useSecrets({
     defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
     onSelectFilter('secret');
     onSelectProject(SECRET_SYNTH_ID);
-    playSecretChime('square');
+    playSynthUnlockChord();
     showToast(
       lang === 'pt'
         ? '♪ SYNTH DESBLOQUEADO · CY-88 // SYNTH.ROM'

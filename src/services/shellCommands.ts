@@ -76,6 +76,9 @@ export function executeShellCommand(
 ): ShellCommandResult {
   const { lang, theme } = ctx;
   const trimmed = raw.trim();
+  if (!trimmed) {
+    return { type: 'append', entries: [] };
+  }
   const [cmdRaw, ...rest] = trimmed.split(/\s+/);
   const cmd = cmdRaw.toLowerCase();
   const arg = rest.join(' ').toLowerCase();
@@ -347,7 +350,8 @@ export function executeShellCommand(
         break;
       }
 
-      const num = Number(arg.replace('%', ''));
+      const cleaned = arg.replace('%', '').trim();
+      const num = cleaned.length > 0 ? Number(cleaned) : Number.NaN;
       if (!Number.isFinite(num) || num < 0 || num > 200) {
         out.push({
           kind: 'error',
@@ -391,6 +395,13 @@ export function executeShellCommand(
       break;
 
     case 'lock':
+      if (arg !== '' && arg !== 'all') {
+        out.push({
+          kind: 'error',
+          text: lang === 'pt' ? 'Uso: lock ou lock all' : 'Usage: lock or lock all',
+        });
+        break;
+      }
       ctx.onLockShell(arg === 'all');
       ctx.onClose();
       return { type: 'closed' };

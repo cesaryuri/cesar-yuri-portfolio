@@ -18,9 +18,15 @@ export function getMasterVolume(): number {
 }
 
 export function setMasterVolume(level: number): number {
+  if (!Number.isFinite(level)) return masterVolume;
   masterVolume = Math.min(2, Math.max(0, Number(level.toFixed(2))));
   defaultStorage.setItem(VOLUME_STORAGE_KEY, String(masterVolume));
   return masterVolume;
+}
+
+export function resetAudioStateForTests(initialVolume = 1) {
+  sharedCtx = null;
+  masterVolume = Math.min(2, Math.max(0, initialVolume));
 }
 
 function scaledGain(peak: number): number {
@@ -34,9 +40,11 @@ function getAudioContext(): AudioContext | null {
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
     if (!AudioCtx) return null;
-    if (!sharedCtx) sharedCtx = new AudioCtx();
+    if (!sharedCtx || sharedCtx.state === 'closed') sharedCtx = new AudioCtx();
     if (sharedCtx.state === 'suspended') {
-      void sharedCtx.resume();
+      sharedCtx.resume().catch(() => {
+        // Autoplay policy may block before a user gesture; fail silently
+      });
     }
     return sharedCtx;
   } catch {
@@ -60,9 +68,10 @@ function playTone(
   const gain = ctx.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
+  const attack = Math.min(0.008, Math.max(0.001, duration * 0.4));
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.008);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration, attack + 0.002));
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
@@ -92,7 +101,8 @@ export function playJumpBeep() {
   osc.type = 'square';
   osc.frequency.setValueAtTime(320, now);
   osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
-  gain.gain.setValueAtTime(effectivePeak, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.004);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
   osc.connect(gain);
   gain.connect(ctx.destination);
@@ -165,9 +175,10 @@ function playSweep(
   osc.type = type;
   osc.frequency.setValueAtTime(fromFreq, now);
   osc.frequency.exponentialRampToValueAtTime(Math.max(20, toFreq), now + duration);
+  const attack = Math.min(0.006, Math.max(0.001, duration * 0.4));
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.006);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration, attack + 0.002));
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);

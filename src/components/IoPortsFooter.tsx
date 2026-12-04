@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/portfolio';
 import { SectionHeader } from './ui/SectionHeader';
@@ -13,12 +13,27 @@ interface Props {
 export function IoPortsFooter({ lang }: Props) {
   const copy = UI_COPY[lang];
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL_ADDRESS);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2200);
     } catch {
       window.location.href = `mailto:${EMAIL_ADDRESS}`;
     }
