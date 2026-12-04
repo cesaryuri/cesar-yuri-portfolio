@@ -41,13 +41,6 @@
   border: 1px solid var(--border-hard);
 }
 
-.reader-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 /* Horizontal Technical Schematic Diagram */
 .pcb-screen {
   background: var(--screen-bg);

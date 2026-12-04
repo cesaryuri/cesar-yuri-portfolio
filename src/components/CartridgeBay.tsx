@@ -191,7 +191,6 @@ export function CartridgeBay({
                   project={project}
                   lang={lang}
                   isSelected={isSelected}
-                  isWide={false}
                   onSelect={() => selectAndScroll(project.id)}
                   onEject={onEjectProject}
                   onOpenCase={() => onOpenModal(project)}

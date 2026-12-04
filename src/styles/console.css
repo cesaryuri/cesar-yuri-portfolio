@@ -576,14 +576,6 @@
   background: rgba(105, 184, 122, 0.24);
 }
 
-.gb-empty-subbtn {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: rgba(235, 240, 232, 0.55);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Powered-Off Standby Screen */
 .gb-lcd.powered-off {
   background: #2e332c;

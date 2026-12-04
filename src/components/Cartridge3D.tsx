@@ -7,7 +7,6 @@ interface Props {
   project: ProjectCartridge;
   lang: Lang;
   isSelected: boolean;
-  isWide: boolean;
   onSelect: () => void;
   onEject: () => void;
   onOpenCase: () => void;
@@ -17,7 +16,6 @@ export function Cartridge3D({
   project,
   lang,
   isSelected,
-  isWide,
   onSelect,
   onEject,
   onOpenCase,
@@ -29,7 +27,7 @@ export function Cartridge3D({
   // When plugged into the Game Boy, leave an empty recessed slot in the tray
   if (isSelected) {
     return (
-      <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
+      <div className="cartridge-scene">
         <div
           className="cartridge-empty-slot"
           style={{ borderColor: meta.colorVar }}
@@ -80,9 +78,9 @@ export function Cartridge3D({
       : '';
 
   return (
-    <div className={`cartridge-scene ${isWide ? 'wide' : ''}`}>
+    <div className="cartridge-scene">
       <article
-        className={`cartridge-card cartridge-gb-3d ${shellClass} ${isSelected ? 'selected' : ''}`}
+        className={`cartridge-card cartridge-gb-3d ${shellClass}`}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
         style={cardStyle}
@@ -118,11 +116,11 @@ export function Cartridge3D({
                 <div className="cartridge-title">{project.title[lang]}</div>
                 <p className="cartridge-desc">{project.shortDesc[lang]}</p>
 
-                <StackPills items={project.stack} limit={isWide ? 5 : 4} compact />
+                <StackPills items={project.stack} limit={4} compact />
 
                 <div className="cartridge-footer-row">
                   <span style={{ color: meta.colorVar }}>
-                    {isSelected ? `● ${copy.pluggedLabel}` : `▶ ${copy.insertLabel}`}
+                    {`▶ ${copy.insertLabel}`}
                   </span>
                   <button
                     type="button"
@@ -153,10 +151,8 @@ export function Cartridge3D({
         <button
           type="button"
           className="cartridge-select-overlay"
-          aria-label={`${project.title[lang]} — ${
-            isSelected ? copy.pluggedLabel : copy.insertLabel
-          }`}
-          aria-pressed={isSelected}
+          aria-label={`${project.title[lang]} · ${copy.insertLabel}`}
+          aria-pressed={false}
           onClick={onSelect}
         />
       </article>
