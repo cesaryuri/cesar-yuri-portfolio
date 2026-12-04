@@ -32,15 +32,15 @@ export function getShellBootLines(lang: Lang): ShellLogEntry[] {
     {
       id: 1,
       kind: 'accent',
-      text: '★ CY-00 // SHELL.ROM [DIAGNOSTIC CARTRIDGE v1.6]',
+      text: '★ CY-00 // SHELL.ROM [SYSTEM TERMINAL v1.6]',
     },
     {
       id: 2,
       kind: 'system',
       text:
         lang === 'pt'
-          ? 'Konami Code confirmado. Bem-vindo ao terminal de diagnóstico do console.'
-          : 'Konami Code confirmed. Welcome to the console diagnostic shell.',
+          ? 'Konami Code confirmado. Bem-vindo ao terminal secreto do console.'
+          : 'Konami Code confirmed. Welcome to the console secret terminal.',
     },
     {
       id: 3,

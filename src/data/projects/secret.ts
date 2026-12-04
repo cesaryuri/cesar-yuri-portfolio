@@ -19,8 +19,8 @@ export const SECRET_SHELL_PROJECT: ProjectCartridge = {
     en: 'GOLD EDITION · SYS',
   },
   shortDesc: {
-    pt: 'Cartucho secreto de diagnóstico desbloqueado via Konami Code. Abre o prompt retrô com comandos, pintura de cartuchos e segredos 16-bit.',
-    en: 'Secret diagnostic cartridge unlocked via Konami Code. Opens the retro prompt with commands, cartridge shell painting, and 16-bit secrets.',
+    pt: 'Cartucho secreto de terminal desbloqueado via Konami Code. Abre o prompt retrô com comandos, pintura de cartuchos e segredos 16-bit.',
+    en: 'Secret terminal cartridge unlocked via Konami Code. Opens the retro prompt with commands, cartridge shell painting, and 16-bit secrets.',
   },
   decisionTitle: {
     pt: 'COMANDOS SECRETOS',
@@ -32,19 +32,19 @@ export const SECRET_SHELL_PROJECT: ProjectCartridge = {
   },
   context: { pt: '', en: '' },
   results: { pt: '', en: '' },
-  stack: ['CLI', 'DIAGNOSTICS', 'PAINT', '16-BIT'],
+  stack: ['CLI', 'COMMANDS', 'PAINT', '16-BIT'],
   diagram: {
     pt: {
       input: { label: 'KONAMI CODE' },
       core: { label: 'CY-00 // SHELL.ROM', accent: true },
       branches: [{ label: 'CLI' }],
-      output: { label: 'DIAGNOSTIC' },
+      output: { label: 'SHELL' },
     },
     en: {
       input: { label: 'KONAMI CODE' },
       core: { label: 'CY-00 // SHELL.ROM', accent: true },
       branches: [{ label: 'CLI' }],
-      output: { label: 'DIAGNOSTIC' },
+      output: { label: 'SHELL' },
     },
   },
 };

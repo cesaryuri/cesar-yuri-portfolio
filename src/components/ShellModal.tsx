@@ -129,14 +129,14 @@ export function ShellModal({
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="CY-00 Diagnostic Shell"
+      aria-label="CY-00 Command Shell"
       onClick={onClose}
     >
       <div className="shell-card" onClick={(e) => e.stopPropagation()}>
         <div className="shell-top">
           <div className="shell-top-left">
             <span className="shell-badge">CY-00 · SYS</span>
-            <span className="shell-top-title">SHELL.ROM // DIAGNOSTIC PROMPT</span>
+            <span className="shell-top-title">SHELL.ROM // COMMAND TERMINAL</span>
           </div>
           <button
             type="button"
