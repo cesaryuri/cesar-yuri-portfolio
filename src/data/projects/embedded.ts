@@ -97,46 +97,168 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     module: 'mod-03',
     shellColor: 'green',
     title: {
-      pt: 'Li-Fi',
-      en: 'Li-Fi',
+      pt: 'Li-Fi · Comunicação Óptica (LiChat)',
+      en: 'Li-Fi · Optical Communication (LiChat)',
     },
     badge: { pt: 'CHAT ÓPTICO · ARTIGO PUBLICADO', en: 'OPTICAL CHAT · PUBLISHED PAPER' },
     shortDesc: {
-      pt: 'Chat em Flutter para enviar texto, emojis e imagens codificadas em Base64 por um enlace óptico entre dois ESP32.',
-      en: 'Flutter chat for sending text, emojis, and Base64-encoded images over an optical link between two ESP32 boards.',
+      pt: 'Sistema Li-Fi offline com PCBs próprias, dois ESP32, laser de 650 nm e app Flutter (LiChat) para envio de texto, emojis e imagens por luz visível.',
+      en: 'Offline Li-Fi system with custom PCBs, two ESP32 boards, a 650 nm laser, and a Flutter app (LiChat) for sending text, emojis, and images over visible light.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O app Flutter conecta por Wi-Fi e socket ao ESP32 transmissor ou receptor. O ESP32 TX envia os dados por um laser de 650 nm; o ESP32 RX recebe o sinal pelo fotodiodo BPW34 e pelo amplificador MCP6002. Nos testes, foi observada saturação no BPW34.',
-      en: 'The Flutter app connects over Wi-Fi and a socket to the transmitter or receiver ESP32. The TX board sends data through a 650 nm laser; the RX board receives it through a BPW34 photodiode and MCP6002 amplifier. Testing revealed saturation in the BPW34.',
+      pt: 'Separamos o sistema em três camadas (física OOK, enlace com fragmentação e CRC-8, e aplicação no app LiChat) e reprojetamos o estágio analógico do receptor para rejeitar luz ambiente antes da leitura digital no ESP32.',
+      en: 'We split the system into three layers (OOK physical, link layer with fragmentation and CRC-8, and the LiChat app) and redesigned the receiver analog front-end to reject ambient light before digital capture on the ESP32.',
     },
     context: {
-      pt: 'Projeto desenvolvido na disciplina de Princípios da Comunicação, integrando um chat em Flutter, sockets Wi-Fi e transmissão óptica entre ESP32.',
-      en: 'Project developed for the Principles of Communication course, integrating a Flutter chat, Wi-Fi sockets, and optical transmission between ESP32 boards.',
+      pt: 'Projeto desenvolvido em equipe na disciplina de Princípios da Comunicação (UFRPE), integrando eletrônica analógica e digital, fabricação de PCBs, firmware embarcado e aplicativo móvel para validar transmissão de dados sem radiofrequência.',
+      en: 'Team project built for the Principles of Communication course (UFRPE), combining analog and digital electronics, custom PCB design, embedded firmware, and a mobile app to validate RF-free data transmission.',
+    },
+    problem: {
+      pt: 'A luz ambiente (lâmpadas e claridade indireta) saturava o amplificador inicial do receptor e degradava os pulsos do laser, limitando a taxa de transmissão e elevando erros de leitura em ambiente interno.',
+      en: 'Ambient lighting (indoor lamps and indirect daylight) saturated the initial receiver amplifier and distorted the laser pulses, limiting throughput and increasing bit errors indoors.',
+    },
+    architectureNotes: {
+      pt: [
+        'Aplicação (LiChat em Flutter): conecta por rede Wi-Fi local diretamente aos módulos ESP32, funcionando totalmente offline para envio de texto, emojis e imagens compactadas.',
+        'Transmissor óptico (PCB própria): o ESP32 recebe os dados via socket local, monta os quadros e aciona um laser vermelho de 650 nm em modulação OOK através de chaveamento rápido com MOSFET BS170.',
+        'Receptor óptico (PCB própria): o fotodiodo BPW34 capta as variações luminosas com barreira física e filtro óptico vermelho, passando por amplificador de transimpedância (MCP6002), filtro passa-alta e Schmitt Trigger (74HC14) até o ESP32.',
+        'Protocolo de enlace próprio: inclui sincronização, fragmentação de mensagens, ordenação de pacotes e checagem de integridade por CRC-8 antes da remontagem.',
+      ],
+      en: [
+        'Application (LiChat in Flutter): connects over local Wi-Fi directly to the ESP32 nodes, operating fully offline for text, emojis, and compressed images.',
+        'Optical transmitter (custom PCB): the ESP32 receives data over a local socket, builds frames, and drives a 650 nm red laser using OOK modulation via fast BS170 MOSFET switching.',
+        'Optical receiver (custom PCB): a BPW34 photodiode with physical baffling and a red optical filter feeds a transimpedance amplifier (MCP6002), high-pass filter, and Schmitt Trigger (74HC14) into the ESP32.',
+        'Custom link protocol: handles synchronization, message fragmentation, packet ordering, and CRC-8 integrity verification before reassembly.',
+      ],
+    },
+    engineeringHighlights: {
+      pt: [
+        'Reprojeto do front-end analógico: substituir o amplificador operacional inicial (TL082) pelo MCP6002 e combinar filtro passa-alta, Schmitt Trigger 74HC14 e filtragem óptica reduziu a saturação por luz ambiente e dobrou a taxa teórica do enlace.',
+        'Diagnóstico e calibração em tempo real no app: o LiChat inclui modo de alinhamento do feixe, medidor de sinal, contador de erros de CRC e ajuste dinâmico de tempo de bit, intervalo entre pacotes e payload direto no hardware.',
+        'Transmissão robusta até com reflexão indireta: nos ensaios em bancada, o enlace manteve comunicação funcional tanto em linha de visada direta quanto refletido em superfície metálica.',
+      ],
+      en: [
+        'Analog front-end redesign: replacing the initial op-amp (TL082) with an MCP6002 alongside high-pass filtering, a 74HC14 Schmitt Trigger, and optical filtering curbed ambient-light saturation and doubled theoretical throughput.',
+        'Live diagnostics and hardware tuning in the app: LiChat includes a beam alignment mode, live signal indicator, CRC error counter, and runtime tuning of bit duration, inter-packet spacing, and payload size.',
+        'Resilient link under indirect reflection: bench tests confirmed working communication both in direct line-of-sight and bounced off metallic reflective surfaces.',
+      ],
     },
     results: {
-      pt: 'O enlace atingiu taxa bruta medida de aproximadamente 20 kb/s, cerca de 50 μs por bit. Os resultados foram publicados em artigo.',
-      en: 'The link reached a measured raw rate of about 20 kb/s, around 50 μs per bit. The results were published in a paper.',
+      pt: 'Com as otimizações no receptor, o tempo de bit caiu de 100 μs (~10 kb/s) para 50 μs (~20 kb/s teóricos), dobrando a velocidade e aumentando a estabilidade do chat óptico. Os resultados foram publicados em artigo.',
+      en: 'Receiver optimizations reduced bit duration from 100 μs (~10 kb/s) to 50 μs (~20 kb/s theoretical), doubling link speed and improving optical chat stability. The results were published in a paper.',
     },
-    stack: ['Flutter', 'Wi-Fi', 'Sockets', 'Base64', 'ESP32', 'Laser 650 nm', 'BPW34', 'MCP6002 TIA', 'OOK', 'Manchester', 'CRC-8', 'EasyEDA'],
+    resultEvidences: {
+      pt: [
+        'Evolução medida em bancada: redução do tempo de bit de 100 μs para 50 μs (+100% na taxa teórica) após a migração de TL082 para MCP6002 + filtro passa-alta + 74HC14.',
+        'Hardware completo integrado em duas placas de circuito impresso dedicadas (TX e RX) com suportes mecânicos para alinhamento do laser e do fotodiodo.',
+        'Envio ponta a ponta de texto, emojis e imagens compactadas totalmente offline pelo app LiChat, com verificação de integridade por CRC-8.',
+      ],
+      en: [
+        'Measured bench improvement: bit duration cut from 100 μs to 50 μs (+100% theoretical rate) after migrating from TL082 to MCP6002 + high-pass filter + 74HC14.',
+        'Complete hardware integrated onto two custom PCBs (TX and RX) with mechanical mounts for aligning the laser and photodiode.',
+        'End-to-end offline transmission of text, emojis, and compressed images via the LiChat app with CRC-8 integrity verification.',
+      ],
+    },
+    learnings: {
+      pt: [
+        'Em enlaces ópticos de baixo custo, o gargalo raramente é o microcontrolador: o condicionamento analógico e a rejeição de luz ambiente definem o limite prático de velocidade e estabilidade.',
+        'Ferramentas de diagnóstico integradas ao app (alinhamento, leitura de sinal e ajuste de parâmetros sem regravar firmware) aceleram muito a depuração de hardware em bancada.',
+        'Próximos passos naturais mapeados nos testes incluem modulação com relógio embutido (como Manchester), envio binário direto no lugar de Base64 e canais independentes para operação Full-Duplex.',
+      ],
+      en: [
+        'In low-cost optical links, the microcontroller is rarely the bottleneck: analog signal conditioning and ambient-light rejection set the practical ceiling for speed and reliability.',
+        'Built-in diagnostic tools in the app (alignment aid, live signal readout, and runtime tuning without reflashing firmware) dramatically speed up hardware bench debugging.',
+        'Natural next steps identified in testing include self-clocking modulation (such as Manchester), direct binary framing instead of Base64, and independent channels for full-duplex operation.',
+      ],
+    },
+    stack: ['Flutter', 'Wi-Fi Local', 'Sockets TCP', 'ESP32', 'Laser 650 nm', 'BS170', 'BPW34', 'MCP6002 TIA', '74HC14', 'OOK', 'CRC-8', 'EasyEDA'],
+    media: {
+      src: '/projects/lifi/hardware-rx-final.png',
+      alt: {
+        pt: 'Placa receptora Li-Fi finalizada com ESP32, estágio analógico e suporte do fotodiodo BPW34',
+        en: 'Finished Li-Fi receiver PCB with ESP32, analog front-end, and BPW34 photodiode mount',
+      },
+      caption: {
+        pt: 'Módulo receptor (RX) finalizado em PCB própria: fotodiodo BPW34 com barreira óptica, TIA MCP6002, filtro passa-alta, 74HC14 e ESP32.',
+        en: 'Finished receiver (RX) module on a custom PCB: baffled BPW34 photodiode, MCP6002 TIA, high-pass filter, 74HC14, and ESP32.',
+      },
+    },
+    gallery: [
+      {
+        src: '/projects/lifi/hardware-tx-final.png',
+        alt: {
+          pt: 'Placa transmissora Li-Fi finalizada com ESP32, MOSFET BS170 e laser de 650 nm',
+          en: 'Finished Li-Fi transmitter PCB with ESP32, BS170 MOSFET, and 650 nm laser',
+        },
+        caption: {
+          pt: 'Módulo transmissor (TX) finalizado em PCB própria com ESP32, alimentação step-down, MOSFET BS170 e suporte do laser de 650 nm.',
+          en: 'Finished transmitter (TX) module on a custom PCB with ESP32, step-down power stage, BS170 MOSFET, and 650 nm laser mount.',
+        },
+      },
+      {
+        src: '/projects/lifi/pcb-tx-3d.jpg',
+        alt: {
+          pt: 'Simulação 3D da PCB do transmissor Li-Fi',
+          en: '3D PCB render of the Li-Fi transmitter board',
+        },
+        caption: {
+          pt: 'Simulação 3D da placa transmissora (TX) projetada como shield dedicado para ESP32 WROOM.',
+          en: '3D render of the transmitter (TX) board designed as a dedicated ESP32 WROOM shield.',
+        },
+      },
+      {
+        src: '/projects/lifi/pcb-rx-3d.jpg',
+        alt: {
+          pt: 'Simulação 3D da PCB do receptor Li-Fi',
+          en: '3D PCB render of the Li-Fi receiver board',
+        },
+        caption: {
+          pt: 'Simulação 3D da placa receptora (RX) integrando amplificação analógica, filtragem e Schmitt Trigger.',
+          en: '3D render of the receiver (RX) board integrating analog amplification, filtering, and Schmitt Trigger.',
+        },
+      },
+      {
+        src: '/projects/lifi/app-diagnostic.png',
+        alt: {
+          pt: 'Tela de diagnóstico Li-Fi do aplicativo LiChat em Flutter',
+          en: 'Li-Fi diagnostics screen in the LiChat Flutter app',
+        },
+        caption: {
+          pt: 'Tela de Diagnóstico do app LiChat: medidor de sinal em tempo real, contador de erros de CRC, modo de alinhamento e console do gateway.',
+          en: 'LiChat diagnostics screen: live signal meter, CRC error counter, beam alignment mode, and gateway console.',
+        },
+      },
+      {
+        src: '/projects/lifi/app-config.png',
+        alt: {
+          pt: 'Tela de configurações de hardware do aplicativo LiChat em Flutter',
+          en: 'Hardware configuration screen in the LiChat Flutter app',
+        },
+        caption: {
+          pt: 'Configurações de hardware em tempo real no LiChat: ajuste de duração do bit óptico, intervalo entre pacotes e tamanho do payload.',
+          en: 'Runtime hardware tuning in LiChat: optical bit duration, inter-packet spacing, and payload size controls.',
+        },
+      },
+    ],
     diagram: {
       pt: {
-        input: { label: 'App Flutter', sub: 'Chat · Wi-Fi · Socket · Base64' },
-        core: { label: 'ESP32 TX', sub: 'OOK + Manchester + CRC-8', accent: true },
+        input: { label: 'App LiChat (Flutter)', sub: 'Wi-Fi Local · Socket TCP' },
+        core: { label: 'ESP32 TX', sub: 'OOK · Fragmentação · CRC-8', accent: true },
         branches: [
-          { label: 'Laser 650 nm', sub: 'Transmissão óptica' },
-          { label: 'ESP32 RX · BPW34', sub: 'MCP6002 · Recepção óptica' },
+          { label: 'BS170 + Laser 650 nm', sub: 'Transmissão óptica' },
+          { label: 'BPW34 · MCP6002 · 74HC14', sub: 'Condicionamento + ESP32 RX' },
         ],
-        output: { label: 'Chat Flutter', sub: 'Texto · Emojis · Imagens' },
+        output: { label: 'App LiChat (RX)', sub: 'Texto · Emojis · Imagens' },
       },
       en: {
-        input: { label: 'Flutter App', sub: 'Chat · Wi-Fi · Socket · Base64' },
-        core: { label: 'ESP32 TX', sub: 'OOK + Manchester + CRC-8', accent: true },
+        input: { label: 'LiChat App (Flutter)', sub: 'Local Wi-Fi · TCP Socket' },
+        core: { label: 'ESP32 TX', sub: 'OOK · Framing · CRC-8', accent: true },
         branches: [
-          { label: '650 nm Laser', sub: 'Optical transmission' },
-          { label: 'ESP32 RX · BPW34', sub: 'MCP6002 · Optical reception' },
+          { label: 'BS170 + 650 nm Laser', sub: 'Optical transmission' },
+          { label: 'BPW34 · MCP6002 · 74HC14', sub: 'Conditioning + ESP32 RX' },
         ],
-        output: { label: 'Flutter Chat', sub: 'Text · Emojis · Images' },
+        output: { label: 'LiChat App (RX)', sub: 'Text · Emojis · Images' },
       },
     },
   },
