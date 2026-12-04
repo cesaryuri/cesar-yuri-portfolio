@@ -142,7 +142,6 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
       en: 'A REST API and relational model built with Prisma, with migrations to evolve the schema. The Flutter app supports records management, document lookup, and maintenance scheduling.',
     },
     stack: ['Node.js', 'TypeScript', 'MQTT', 'Prisma', 'PostgreSQL', 'AWS', 'Heroku', 'ESP32', 'Flutter'],
-    githubUrl: undefined,
     diagram: {
       pt: {
         input: { label: 'ESP32 + ACS712', sub: 'Leitura de Corrente' },

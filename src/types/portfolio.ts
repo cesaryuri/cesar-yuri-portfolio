@@ -55,8 +55,6 @@ export interface ProjectCartridge {
   id: string;
   code: string;
   module: ModuleId;
-  featured?: boolean;
-  wide?: boolean;
   shellColor?: CartridgeShellColor;
   isSecret?: boolean;
   title: Record<Lang, string>;
@@ -122,14 +120,11 @@ export interface UiCopy {
   heroBio: string;
   ctaPrimary: string;
   ctaGithub: string;
-  consoleHeader: string;
   consoleHint: string;
-  consoleSpecs: { k: string; v: string }[];
   projectsKicker: string;
   projectsTitle: string;
   projectsSub: string;
   filterAll: string;
-  activeSlotLabel: string;
   inspectCase: string;
   insertLabel: string;
   pluggedLabel: string;

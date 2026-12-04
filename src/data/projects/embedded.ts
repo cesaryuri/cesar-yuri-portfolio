@@ -95,7 +95,6 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
     id: 'lifi-optical',
     code: 'CY-03',
     module: 'mod-03',
-    wide: true,
     shellColor: 'green',
     title: {
       pt: 'Li-Fi',

@@ -5,7 +5,6 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     id: 'artefact-hybrid-agent',
     code: 'CY-01',
     module: 'mod-01',
-    featured: true,
     shellColor: 'orange',
     title: {
       pt: 'Agente híbrido de RAG e Text-to-SQL',
@@ -185,7 +184,6 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     id: 'faq-rag-chatbot',
     code: 'CY-02',
     module: 'mod-01',
-    wide: true,
     title: {
       pt: 'Assistente RAG para WhatsApp',
       en: 'WhatsApp RAG Assistant',
