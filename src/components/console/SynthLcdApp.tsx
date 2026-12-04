@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { LcdPalette } from '../../hooks/useConsoleState';
 import {
+  getSynthAnalyser,
   playArpeggio,
   playSecretChime,
   playSynthNote,
@@ -8,7 +10,11 @@ import {
 
 interface Props {
   waveSignal: number;
+  lcdPalette: LcdPalette;
 }
+
+const SCOPE_W = 244;
+const SCOPE_H = 44;
 
 const NOTES = [
   { key: 'a', label: 'C5', freq: 523.25 },
@@ -27,30 +33,122 @@ const WAVES: { id: SynthWave; label: string }[] = [
   { id: 'sawtooth', label: 'SAW' },
 ];
 
-export function SynthLcdApp({ waveSignal }: Props) {
+export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
   const [waveIdx, setWaveIdx] = useState(0);
   const [activeNote, setActiveNote] = useState<string>('READY');
-  const [bars, setBars] = useState<number[]>([25, 40, 22, 55, 32, 48, 28, 36]);
-  const decayRef = useRef<number | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rafRef = useRef<number>(0);
+  const activeUntilRef = useRef<number>(0);
+  const paletteRef = useRef<LcdPalette>(lcdPalette);
+  paletteRef.current = lcdPalette;
 
   const currentWave = WAVES[waveIdx];
 
+  const drawScopeFrame = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const isDmg = paletteRef.current === 'dmg';
+    const bg = isDmg ? '#7f9f0e' : '#0d1424';
+    const gridColor = isDmg ? 'rgba(15, 56, 15, 0.25)' : 'rgba(147, 164, 200, 0.16)';
+    const traceColor = isDmg ? '#0f380f' : '#4ade80';
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, SCOPE_W, SCOPE_H);
+
+    // Subtle bench oscilloscope graticule
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, SCOPE_H / 2);
+    ctx.lineTo(SCOPE_W, SCOPE_H / 2);
+    for (let x = 30; x < SCOPE_W; x += 30) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, SCOPE_H);
+    }
+    ctx.stroke();
+
+    const analyser = getSynthAnalyser();
+    ctx.strokeStyle = traceColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    if (!analyser) {
+      ctx.moveTo(0, SCOPE_H / 2);
+      ctx.lineTo(SCOPE_W, SCOPE_H / 2);
+      ctx.stroke();
+      return;
+    }
+
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+
+    // Rising zero-crossing trigger for stable retro oscilloscope lock
+    let trigger = 0;
+    for (let i = 1; i < buf.length / 2; i++) {
+      if (buf[i - 1] < 0 && buf[i] >= 0) {
+        trigger = i;
+        break;
+      }
+    }
+
+    const samplesToDraw = Math.min(128, buf.length - trigger);
+    const sliceW = SCOPE_W / Math.max(1, samplesToDraw - 1);
+    const ampScale = SCOPE_H * 4.2;
+
+    for (let i = 0; i < samplesToDraw; i++) {
+      const sample = Math.max(-0.46, Math.min(0.46, buf[trigger + i] * 6));
+      const x = i * sliceW;
+      const y = SCOPE_H / 2 - sample * (ampScale / 6);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }, []);
+
+  const wakeScope = useCallback(
+    (durationMs = 950) => {
+      activeUntilRef.current = Math.max(
+        activeUntilRef.current,
+        performance.now() + durationMs
+      );
+      if (rafRef.current) return;
+
+      const loop = () => {
+        drawScopeFrame();
+        if (performance.now() < activeUntilRef.current) {
+          rafRef.current = window.requestAnimationFrame(loop);
+        } else {
+          rafRef.current = 0;
+          drawScopeFrame();
+        }
+      };
+      rafRef.current = window.requestAnimationFrame(loop);
+    },
+    [drawScopeFrame]
+  );
+
+  // Redraw baseline on mount & palette switch
+  useEffect(() => {
+    drawScopeFrame();
+  }, [lcdPalette, drawScopeFrame]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
+
   const triggerNote = useCallback(
-    (label: string, freq: number, noteIdx: number) => {
+    (label: string, freq: number) => {
       playSynthNote(freq, currentWave.id);
       setActiveNote(label);
-      setBars(
-        NOTES.map((_, i) => {
-          const dist = Math.abs(i - noteIdx);
-          return Math.max(18, 95 - dist * 16 + Math.floor(Math.random() * 10));
-        })
-      );
-      if (decayRef.current) window.clearTimeout(decayRef.current);
-      decayRef.current = window.setTimeout(() => {
-        setBars([20, 30, 18, 35, 24, 32, 20, 26]);
-      }, 260);
+      wakeScope(900);
     },
-    [currentWave.id]
+    [currentWave.id, wakeScope]
   );
 
   const cycleWave = useCallback(() => {
@@ -64,12 +162,6 @@ export function SynthLcdApp({ waveSignal }: Props) {
       cycleWave();
     }
   }, [waveSignal, cycleWave]);
-
-  useEffect(() => {
-    return () => {
-      if (decayRef.current) window.clearTimeout(decayRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -87,7 +179,7 @@ export function SynthLcdApp({ waveSignal }: Props) {
       const lower = e.key.toLowerCase();
       const idx = NOTES.findIndex((n) => n.key === lower);
       if (idx >= 0) {
-        triggerNote(NOTES[idx].label, NOTES[idx].freq, idx);
+        triggerNote(NOTES[idx].label, NOTES[idx].freq);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -103,19 +195,22 @@ export function SynthLcdApp({ waveSignal }: Props) {
         </button>
       </div>
 
-      <div className="synth-meter" aria-hidden="true">
-        {bars.map((h, i) => (
-          <span key={i} className="synth-bar" style={{ height: `${h}%` }} />
-        ))}
+      <div className="synth-scope-frame" aria-hidden="true">
+        <canvas
+          ref={canvasRef}
+          width={SCOPE_W}
+          height={SCOPE_H}
+          className="synth-scope-canvas"
+        />
       </div>
 
       <div className="synth-keys" role="group" aria-label="8-bit Chiptune Keyboard">
-        {NOTES.map((n, idx) => (
+        {NOTES.map((n) => (
           <button
             key={n.label}
             type="button"
             className={`synth-key ${activeNote === n.label ? 'is-hit' : ''}`}
-            onClick={() => triggerNote(n.label, n.freq, idx)}
+            onClick={() => triggerNote(n.label, n.freq)}
           >
             <span className="synth-key-note">{n.label}</span>
             <span className="synth-key-bind">{n.key.toUpperCase()}</span>
@@ -130,6 +225,7 @@ export function SynthLcdApp({ waveSignal }: Props) {
           onClick={() => {
             setActiveNote('ARP');
             playArpeggio(currentWave.id);
+            wakeScope(1350);
           }}
         >
           ♪ ARP
@@ -140,6 +236,7 @@ export function SynthLcdApp({ waveSignal }: Props) {
           onClick={() => {
             setActiveNote('SECRET');
             playSecretChime(currentWave.id);
+            wakeScope(1650);
           }}
         >
           ★ CHIME

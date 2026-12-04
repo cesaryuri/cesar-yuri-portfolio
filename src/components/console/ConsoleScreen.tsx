@@ -150,7 +150,7 @@ export function ConsoleScreen({
                   jumpSignal={jumpSignal}
                 />
               ) : project.id === SECRET_SYNTH_ID ? (
-                <SynthLcdApp waveSignal={waveSignal} />
+                <SynthLcdApp waveSignal={waveSignal} lcdPalette={lcdPalette} />
               ) : screenMode === 'overview' ? (
                 <div className="gb-specs-view">
                   <div className="gb-specs-content">

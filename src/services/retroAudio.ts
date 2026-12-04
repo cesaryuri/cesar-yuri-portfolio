@@ -4,6 +4,7 @@ import { defaultStorage } from './storage';
 const VOLUME_STORAGE_KEY = 'cy-audio-vol';
 
 let sharedCtx: AudioContext | null = null;
+let sharedAnalyser: AnalyserNode | null = null;
 let masterVolume = loadInitialVolume();
 
 function loadInitialVolume(): number {
@@ -26,6 +27,7 @@ export function setMasterVolume(level: number): number {
 
 export function resetAudioStateForTests(initialVolume = 1) {
   sharedCtx = null;
+  sharedAnalyser = null;
   masterVolume = Math.min(2, Math.max(0, initialVolume));
 }
 
@@ -40,7 +42,10 @@ function getAudioContext(): AudioContext | null {
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
     if (!AudioCtx) return null;
-    if (!sharedCtx || sharedCtx.state === 'closed') sharedCtx = new AudioCtx();
+    if (!sharedCtx || sharedCtx.state === 'closed') {
+      sharedCtx = new AudioCtx();
+      sharedAnalyser = null;
+    }
     if (sharedCtx.state === 'suspended') {
       sharedCtx.resume().catch(() => {
         // Autoplay policy may block before a user gesture; fail silently
@@ -50,6 +55,27 @@ function getAudioContext(): AudioContext | null {
   } catch {
     return null;
   }
+}
+
+function getAudioOutputNode(ctx: AudioContext): AudioNode {
+  if (typeof ctx.createAnalyser !== 'function') {
+    return ctx.destination;
+  }
+  if (!sharedAnalyser) {
+    sharedAnalyser = ctx.createAnalyser();
+    sharedAnalyser.fftSize = 256;
+    sharedAnalyser.smoothingTimeConstant = 0.55;
+    sharedAnalyser.connect(ctx.destination);
+  }
+  return sharedAnalyser;
+}
+
+export function getSynthAnalyser(): AnalyserNode | null {
+  if (!sharedCtx || sharedCtx.state === 'closed') return null;
+  if (!sharedAnalyser && typeof sharedCtx.createAnalyser === 'function') {
+    getAudioOutputNode(sharedCtx);
+  }
+  return sharedAnalyser;
 }
 
 function playTone(
@@ -73,7 +99,7 @@ function playTone(
   gain.gain.exponentialRampToValueAtTime(effectivePeak, now + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration, attack + 0.002));
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(getAudioOutputNode(ctx));
   osc.start(now);
   osc.stop(now + duration + 0.01);
 }
@@ -105,7 +131,7 @@ export function playJumpBeep() {
   gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.004);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(getAudioOutputNode(ctx));
   osc.start(now);
   osc.stop(now + 0.11);
 }
@@ -180,7 +206,7 @@ function playSweep(
   gain.gain.exponentialRampToValueAtTime(effectivePeak, now + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration, attack + 0.002));
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(getAudioOutputNode(ctx));
   osc.start(now);
   osc.stop(now + duration + 0.01);
 }
