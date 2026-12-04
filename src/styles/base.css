@@ -237,11 +237,18 @@ button {
   border-radius: 12px;
   padding: 10px 14px;
   box-shadow: 5px 5px 0 var(--shadow-hard), inset 0 1px 0 var(--bg-shell-highlight);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+}
+
+.page-nav-dock > :first-child {
+  justify-self: start;
+}
+
+.page-nav-dock > :last-child {
+  justify-self: end;
 }
 
 .page-dots-group {
@@ -305,8 +312,6 @@ button {
 
   .page-nav-dock {
     width: 100%;
-    flex-wrap: nowrap;
-    justify-content: space-between;
     padding: 8px 10px;
     gap: 6px;
   }
