@@ -33,8 +33,8 @@ export interface ModuleMetadata {
   softVar: string;
   name: Record<Lang, string>;
   shortName: Record<Lang, string>;
-  tags: string;
   stack: string[];
+  stackEn?: string[];
 }
 
 export interface ProjectMedia {

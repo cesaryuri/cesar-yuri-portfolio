@@ -91,7 +91,10 @@ export function PatchbaySection({ lang, onSelectModule }: Props) {
                         </button>
                       )}
                     </div>
-                    <StackPills items={meta.stack} compact />
+                    <StackPills
+                      items={lang === 'en' && meta.stackEn ? meta.stackEn : meta.stack}
+                      compact
+                    />
                   </div>
                 );
               })}

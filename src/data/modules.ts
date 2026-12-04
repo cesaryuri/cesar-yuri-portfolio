@@ -10,7 +10,6 @@ export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
     softVar: 'var(--mod-ai-soft)',
     name: { pt: 'IA Aplicada & Agentes', en: 'Applied AI & Agents' },
     shortName: { pt: 'IA & AGENTES', en: 'AI & AGENTS' },
-    tags: 'RAG · Text-to-SQL · Tool Calling · LangGraph',
     stack: [
       'Python',
       'LangChain',
@@ -30,7 +29,6 @@ export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
     softVar: 'var(--mod-be-soft)',
     name: { pt: 'Backend & APIs', en: 'Backend & APIs' },
     shortName: { pt: 'BACKEND', en: 'BACKEND' },
-    tags: 'Node.js · TypeScript · Python · Docker',
     stack: [
       'Node.js',
       'TypeScript',
@@ -53,7 +51,6 @@ export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
     softVar: 'var(--mod-hw-soft)',
     name: { pt: 'Embarcados & IoT', en: 'Embedded & IoT' },
     shortName: { pt: 'EMBARCADOS & IoT', en: 'EMBEDDED & IoT' },
-    tags: 'ESP32 · C/C++ · RS-485 · Modbus · PCB · Robótica',
     stack: [
       'C / C++',
       'ESP32',
@@ -65,6 +62,19 @@ export const MODULES_META: Record<ModuleId, ModuleMetadata> = {
       'MQTT',
       'EasyEDA (PCB)',
       'Eletrônica Analógica/Digital',
+      'Linux',
+    ],
+    stackEn: [
+      'C / C++',
+      'ESP32',
+      'Raspberry Pi Pico W',
+      'Arduino',
+      'MicroPython',
+      'RS-485',
+      'Modbus RTU',
+      'MQTT',
+      'EasyEDA (PCB)',
+      'Analog & Digital Electronics',
       'Linux',
     ],
   },
