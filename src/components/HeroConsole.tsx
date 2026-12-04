@@ -8,12 +8,15 @@ import {
 } from '../data/portfolio';
 import { getCartridgePresentation } from '../data/cartridgePresentation';
 import { GameBoyConsole } from './console/GameBoyConsole';
+import { ConsoleHardwareState } from '../hooks/useConsoleState';
 import { KonamiToken } from '../hooks/useKonamiCode';
 
 interface Props {
   lang: Lang;
   projects: ProjectCartridge[];
   activeProject: ProjectCartridge | null;
+  initialHardwareState?: ConsoleHardwareState;
+  onHardwareStateChange?: (next: ConsoleHardwareState) => void;
   onSelectProject: (id: string) => void;
   onEjectProject: () => void;
   onCycleModule: () => void;
@@ -27,6 +30,8 @@ export function HeroConsole({
   lang,
   projects,
   activeProject,
+  initialHardwareState,
+  onHardwareStateChange,
   onSelectProject,
   onEjectProject,
   onCycleModule,
@@ -169,6 +174,8 @@ export function HeroConsole({
             lang={lang}
             projects={projects}
             activeProject={activeProject}
+            initialHardwareState={initialHardwareState}
+            onHardwareStateChange={onHardwareStateChange}
             onSelectProject={onSelectProject}
             onEjectProject={onEjectProject}
             onCycleModule={onCycleModule}

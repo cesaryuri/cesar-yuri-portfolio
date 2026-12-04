@@ -8,13 +8,23 @@ import {
   playPowerOn,
 } from '../services/retroAudio';
 
-export type ScreenMode = 'overview' | 'specs';
+export type ScreenMode = 'overview' | 'specs' | 'stack';
 export type LcdPalette = '16bit' | 'dmg';
 export type CartridgeMotion = 'empty' | 'seated' | 'ejecting' | 'inserting';
+
+const SCREEN_MODES: ScreenMode[] = ['overview', 'specs', 'stack'];
+
+export interface ConsoleHardwareState {
+  isPoweredOn: boolean;
+  lcdPalette: LcdPalette;
+  screenMode: ScreenMode;
+}
 
 interface Params {
   projects: ProjectCartridge[];
   activeProject: ProjectCartridge | null;
+  initialHardwareState?: ConsoleHardwareState;
+  onHardwareStateChange?: (next: ConsoleHardwareState) => void;
   onSelectProject: (id: string) => void;
   onCycleModule: () => void;
   onOpenCase: (project: ProjectCartridge) => void;
@@ -24,6 +34,8 @@ interface Params {
 export function useConsoleState({
   projects,
   activeProject,
+  initialHardwareState,
+  onHardwareStateChange,
   onSelectProject,
   onCycleModule,
   onOpenCase,
@@ -31,13 +43,23 @@ export function useConsoleState({
 }: Params) {
   const [displayedProject, setDisplayedProject] =
     useState<ProjectCartridge | null>(activeProject);
-  const [screenMode, setScreenMode] = useState<ScreenMode>('overview');
-  const [lcdPalette, setLcdPalette] = useState<LcdPalette>('16bit');
-  const [isPoweredOn, setIsPoweredOn] = useState<boolean>(Boolean(activeProject));
+  const [screenMode, setScreenMode] = useState<ScreenMode>(
+    initialHardwareState?.screenMode ?? 'overview'
+  );
+  const [lcdPalette, setLcdPalette] = useState<LcdPalette>(
+    initialHardwareState?.lcdPalette ?? '16bit'
+  );
+  const [isPoweredOn, setIsPoweredOn] = useState<boolean>(
+    initialHardwareState?.isPoweredOn ?? Boolean(activeProject)
+  );
   const [motion, setMotion] = useState<CartridgeMotion>(
     activeProject ? 'seated' : 'empty'
   );
   const [isBooting, setIsBooting] = useState(false);
+
+  useEffect(() => {
+    onHardwareStateChange?.({ isPoweredOn, lcdPalette, screenMode });
+  }, [isPoweredOn, lcdPalette, screenMode, onHardwareStateChange]);
 
   const isPoweredOnRef = useRef(isPoweredOn);
   isPoweredOnRef.current = isPoweredOn;
@@ -149,10 +171,17 @@ export function useConsoleState({
     [isPoweredOn, projects, activeProject, onSelectProject]
   );
 
-  const toggleScreenMode = useCallback(() => {
-    if (!isPoweredOn || !activeProject) return;
-    setScreenMode((prev) => (prev === 'overview' ? 'specs' : 'overview'));
-  }, [isPoweredOn, activeProject]);
+  const toggleScreenMode = useCallback(
+    (delta: -1 | 1 = 1) => {
+      if (!isPoweredOn || !activeProject) return;
+      setScreenMode((prev) => {
+        const idx = SCREEN_MODES.indexOf(prev);
+        const safeIdx = idx === -1 ? 0 : idx;
+        return SCREEN_MODES[(safeIdx + delta + SCREEN_MODES.length) % SCREEN_MODES.length];
+      });
+    },
+    [isPoweredOn, activeProject]
+  );
 
   const pressA = useCallback(() => {
     if (!isPoweredOn || !activeProject) return;
@@ -187,9 +216,12 @@ export function useConsoleState({
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         cycleProject(1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        toggleScreenMode();
+        toggleScreenMode(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        toggleScreenMode(1);
       }
     };
     window.addEventListener('keydown', onKeyDown);

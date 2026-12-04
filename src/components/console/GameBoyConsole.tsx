@@ -8,7 +8,10 @@ import {
 } from '../../data/portfolio';
 import { getCartridgePresentation } from '../../data/cartridgePresentation';
 import { useCardTilt3D } from '../../hooks/useCardTilt3D';
-import { useConsoleState } from '../../hooks/useConsoleState';
+import {
+  ConsoleHardwareState,
+  useConsoleState,
+} from '../../hooks/useConsoleState';
 import { KonamiToken } from '../../hooks/useKonamiCode';
 import { ConsoleControls } from './ConsoleControls';
 import { ConsoleScreen } from './ConsoleScreen';
@@ -17,6 +20,8 @@ interface Props {
   lang: Lang;
   projects: ProjectCartridge[];
   activeProject: ProjectCartridge | null;
+  initialHardwareState?: ConsoleHardwareState;
+  onHardwareStateChange?: (next: ConsoleHardwareState) => void;
   onSelectProject: (id: string) => void;
   onEjectProject: () => void;
   onCycleModule: () => void;
@@ -31,6 +36,8 @@ export function GameBoyConsole({
   lang,
   projects,
   activeProject,
+  initialHardwareState,
+  onHardwareStateChange,
   onSelectProject,
   onEjectProject,
   onCycleModule,
@@ -60,6 +67,8 @@ export function GameBoyConsole({
   } = useConsoleState({
     projects,
     activeProject,
+    initialHardwareState,
+    onHardwareStateChange,
     onSelectProject,
     onCycleModule,
     onOpenCase,
@@ -192,11 +201,11 @@ export function GameBoyConsole({
             }}
             onLeft={() => {
               onKonamiInput?.('left');
-              toggleScreenMode();
+              toggleScreenMode(-1);
             }}
             onRight={() => {
               onKonamiInput?.('right');
-              toggleScreenMode();
+              toggleScreenMode(1);
             }}
             onPressA={() => {
               onKonamiInput?.('a');

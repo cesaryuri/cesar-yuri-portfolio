@@ -25,6 +25,8 @@ interface Props {
   projects: ProjectCartridge[];
   filter: TrayFilter;
   onChangeFilter: (f: TrayFilter) => void;
+  currentPage?: number;
+  onChangePage?: (page: number) => void;
   activeProjectId: string | null;
   onSelectProject: (id: string) => void;
   onEjectProject: () => void;
@@ -40,6 +42,8 @@ export function CartridgeBay({
   projects,
   filter,
   onChangeFilter,
+  currentPage: controlledPage,
+  onChangePage,
   activeProjectId,
   onSelectProject,
   onEjectProject,
@@ -50,7 +54,9 @@ export function CartridgeBay({
   onOpenShell,
 }: Props) {
   const copy = UI_COPY[lang];
-  const [currentPage, setCurrentPage] = useState(1);
+  const [internalPage, setInternalPage] = useState(1);
+  const currentPage = controlledPage ?? internalPage;
+  const setCurrentPage = onChangePage ?? setInternalPage;
 
   const unlockedSecrets: ProjectCartridge[] = [];
   if (shellUnlocked) unlockedSecrets.push(SECRET_SHELL_PROJECT);

@@ -169,10 +169,10 @@ export function ConsoleScreen({
                           : `${copy.inspectCase} [A]`}
                       </span>
                     </button>
-                    <span className="gb-lcd-page-ind">◀ 1/2 ▶</span>
+                    <span className="gb-lcd-page-ind">◀ 1/3 ▶</span>
                   </div>
                 </div>
-              ) : (
+              ) : screenMode === 'specs' ? (
                 <div className="gb-specs-view">
                   <div className="gb-specs-content">
                     <div className="gb-lcd-badge">{project.decisionTitle[lang]}</div>
@@ -180,9 +180,35 @@ export function ConsoleScreen({
                   </div>
                   <div className="gb-lcd-bottom-row">
                     <div className="gb-specs-stack">
-                      {project.stack.slice(0, 6).join(' · ')}
+                      {project.stack.slice(0, 4).join(' · ')}
                     </div>
-                    <span className="gb-lcd-page-ind">◀ 2/2 ▶</span>
+                    <span className="gb-lcd-page-ind">◀ 2/3 ▶</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="gb-specs-view">
+                  <div className="gb-specs-content">
+                    <div className="gb-lcd-badge">
+                      {lang === 'pt' ? 'STACK & FLUXO' : 'STACK & SIGNAL'}
+                    </div>
+                    <div className="gb-stack-grid">
+                      {project.stack.slice(0, 8).map((tech) => (
+                        <span className="gb-stack-chip" key={tech}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="gb-flow-line">
+                      {project.diagram[lang].input.label} → {project.diagram[lang].core.label} →{' '}
+                      {project.diagram[lang].output.label}
+                    </div>
+                  </div>
+                  <div className="gb-lcd-bottom-row">
+                    <button type="button" className="gb-lcd-cta" onClick={onConfirm}>
+                      <span>▶</span>
+                      <span>{`${copy.inspectCase} [A]`}</span>
+                    </button>
+                    <span className="gb-lcd-page-ind">◀ 3/3 ▶</span>
                   </div>
                 </div>
               )}

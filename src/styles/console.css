@@ -781,6 +781,47 @@
   overflow: hidden;
 }
 
+.gb-stack-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.gb-stack-chip {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: rgba(147, 164, 200, 0.14);
+  border: 1px solid rgba(147, 164, 200, 0.3);
+  color: #f0f4ff;
+  line-height: 1.25;
+}
+
+.gb-flow-line {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--screen-green);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gb-lcd.palette-dmg .gb-stack-chip {
+  background: rgba(15, 56, 15, 0.14);
+  border-color: #306230;
+  color: #0f380f;
+}
+
+.gb-lcd.palette-dmg .gb-flow-line {
+  color: #0f380f;
+  font-weight: 700;
+}
+
 .gb-key-legend {
   margin-top: 16px;
   font-family: var(--font-mono);

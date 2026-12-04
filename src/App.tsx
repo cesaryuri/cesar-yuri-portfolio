@@ -14,6 +14,7 @@ import {
 import { usePreferences } from './hooks/usePreferences';
 import { usePageNavigation } from './hooks/usePageNavigation';
 import { useSecrets } from './hooks/useSecrets';
+import { ConsoleHardwareState } from './hooks/useConsoleState';
 import { TopBar } from './components/TopBar';
 import { HeroConsole } from './components/HeroConsole';
 import { CartridgeBay } from './components/CartridgeBay';
@@ -31,9 +32,16 @@ export function App() {
     usePageNavigation();
 
   const [filter, setFilter] = useState<TrayFilter>('all');
+  const [trayPage, setTrayPage] = useState(1);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [modalProject, setModalProject] = useState<ProjectCartridge | null>(null);
   const [isShellOpen, setIsShellOpen] = useState(false);
+  const [consoleHardwareState, setConsoleHardwareState] =
+    useState<ConsoleHardwareState>({
+      isPoweredOn: false,
+      lcdPalette: '16bit',
+      screenMode: 'overview',
+    });
 
   const handleCloseCaseModal = useCallback(() => setModalProject(null), []);
   const handleOpenShellModal = useCallback(() => setIsShellOpen(true), []);
@@ -182,6 +190,8 @@ export function App() {
               lang={lang}
               projects={filteredProjects}
               activeProject={activeProject}
+              initialHardwareState={consoleHardwareState}
+              onHardwareStateChange={setConsoleHardwareState}
               onSelectProject={setActiveProjectId}
               onEjectProject={() => setActiveProjectId(null)}
               onCycleModule={handleCycleModule}
@@ -195,6 +205,8 @@ export function App() {
               projects={projectsWithColors}
               filter={filter}
               onChangeFilter={setFilter}
+              currentPage={trayPage}
+              onChangePage={setTrayPage}
               activeProjectId={activeProjectId}
               onSelectProject={setActiveProjectId}
               onEjectProject={() => setActiveProjectId(null)}
