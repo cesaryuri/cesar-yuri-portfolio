@@ -204,6 +204,34 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES para atender usuários e usuários pelo WhatsApp.',
       en: 'Developed as part of research affiliated with NEES to support end users and users through WhatsApp.',
     },
+    problem: {
+      pt: 'Usuários com perfis distintos no sistema sistema de atendimento precisavam consultar rapidamente orientações de manuais PDF oficiais pelo WhatsApp, sem receber respostas fora do escopo do seu perfil.',
+      en: 'Users with different roles in the service system needed quick answers from official PDF manuals over WhatsApp without receiving out-of-scope guidance.',
+    },
+    architectureNotes: {
+      pt: [
+        'Camada HTTP (app.py / Flask): recebe webhooks da WhatsApp Cloud API e direciona mensagens concorrentes por usuário.',
+        'Controlador de fluxo (controlador de fluxo): gerencia estado da conversa (ativo, pausado e perfil selecionado) e envia menus interativos de listas/botões automaticamente.',
+        'Motor RAG modular (core/rag.py, rag_utils.py, prompt_rules.py): indexa os PDFs da pasta context/ em FAISS local com recriação automática quando os documentos mudam.',
+        'Cliente de mensageria (cliente de mensageria): aplica formatação otimizada para leitura no WhatsApp e mantém memória curta das últimas interações.',
+      ],
+      en: [
+        'HTTP layer (app.py / Flask): receives WhatsApp Cloud API webhooks and routes concurrent per-user messages.',
+        'Flow controller (controlador de fluxo): tracks conversation state (active, paused, selected role) and sends interactive list/button menus automatically.',
+        'Modular RAG engine (core/rag.py, rag_utils.py, prompt_rules.py): indexes PDFs from context/ into a local FAISS store, rebuilding automatically when source PDFs change.',
+        'Messaging client (cliente de mensageria): formats responses for WhatsApp readability while preserving short-term conversation memory.',
+      ],
+    },
+    engineeringHighlights: {
+      pt: [
+        'Injeção de contexto por tópicos: após o usuário escolher o perfil no menu interativo, o retrieval e as instruções restringem a resposta à seção correspondente do manual.',
+        'Separação clara de responsabilidades em core/ (webhook HTTP, controle de fluxo, motor RAG, regras de prompt e cliente da API Meta).',
+      ],
+      en: [
+        'Topic-scoped context injection: once a user selects their role in the interactive menu, retrieval and prompt rules restrict answers to the matching manual section.',
+        'Clear separation of concerns under core/ (HTTP webhook, conversation flow, RAG engine, prompt rules, and Meta API client).',
+      ],
+    },
     results: {
       pt: 'Integração com a API oficial do WhatsApp e testes comparativos com Gemini, GPT, Claude e modelos locais. A qualidade das respostas é avaliada com métricas para sistemas RAG.',
       en: 'Integrated with the official WhatsApp API and evaluated across Gemini, GPT, Claude, and local models. RAG response quality is assessed with dedicated metrics.',

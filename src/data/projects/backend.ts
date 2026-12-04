@@ -24,9 +24,41 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
       pt: 'A ferramenta de auditoria IoT foi desenvolvida em pesquisa CNPq/UFRPE sobre governança de dados e privacidade em dispositivos conectados.',
       en: 'The IoT audit tool was developed through CNPq/UFRPE research on data governance and privacy in connected devices.',
     },
+    architectureNotes: {
+      pt: [
+        'Clean Architecture em 3 camadas: Domain (entidades, regras de negócio e casos de uso), Delivery (rotas HTTP / API REST) e Infrastructure (PostgreSQL, Prisma ORM e serviços externos).',
+        'Ambiente reproduzível com Docker Compose subindo API, banco PostgreSQL e PGAdmin, com migrations versionadas via Prisma.',
+        'Frontend desacoplado em React (LGPD-checklist-frontend) consumindo a API REST autenticada por JWT.',
+      ],
+      en: [
+        '3-layer Clean Architecture: Domain (entities, business rules, and use cases), Delivery (HTTP / REST API routes), and Infrastructure (PostgreSQL, Prisma ORM, and external services).',
+        'Reproducible Docker Compose setup running the API, PostgreSQL, and PGAdmin with versioned Prisma migrations.',
+        'Decoupled React frontend (LGPD-checklist-frontend) consuming the JWT-authenticated REST API.',
+      ],
+    },
+    engineeringHighlights: {
+      pt: [
+        'Pirâmide completa de testes automatizados: unitários (npm run test), integração ponta a ponta (test:e2e) e testes de arquitetura (test:arch) para garantir aderência às fronteiras da Clean Architecture.',
+        'Modelagem orientada à conformidade com leis de proteção de dados (LGPD, GDPR, CCPA e ADPPA), rastreando requisitos por projeto e dispositivo.',
+      ],
+      en: [
+        'Three-tier automated test suite: unit tests (npm run test), end-to-end integration tests (test:e2e), and architecture tests (test:arch) enforcing Clean Architecture boundaries.',
+        'Compliance-driven domain modeling covering LGPD, GDPR, CCPA, and ADPPA requirements per project and device.',
+      ],
+    },
     results: {
       pt: 'A pesquisa comparativa mapeou mais de 40 requisitos entre LGPD, GDPR, CCPA e ADPPA e resultou em artigo publicado; esse trabalho fundamentou a checklist.',
       en: 'A comparative study mapped over 40 requirements across LGPD, GDPR, CCPA, and ADPPA and led to a published paper that informed the checklist.',
+    },
+    resultEvidences: {
+      pt: [
+        'Artigo científico publicado nos anais do SBES (SBC) documentando o desenvolvimento do sistema.',
+        'Suíte automatizada unificada (npm run test:all) cobrindo testes de unidade, integração E2E e regras arquiteturais.',
+      ],
+      en: [
+        'Peer-reviewed paper published in SBES (SBC) proceedings documenting the system.',
+        'Unified automated test suite (npm run test:all) covering unit, E2E integration, and architectural rules.',
+      ],
     },
     stack: ['Node.js', 'TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'Flutter', 'Docker', 'Vitest'],
     githubUrl: 'https://github.com/cesaryuri/LGPD-checklist-api',
@@ -128,12 +160,38 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
       pt: 'O Pico W lê umidade, temperatura, pH e condutividade por RS-485. O sistema conecta firmware MicroPython, configuração e análise no app Flutter, API Node.js/JavaScript no Heroku e histórico em PostgreSQL na AWS.',
       en: 'The Pico W reads moisture, temperature, pH, and conductivity over RS-485. The system connects MicroPython firmware, setup and analysis in the Flutter app, a JavaScript/Node.js API on Heroku, and historical data in PostgreSQL on AWS.',
     },
+    problem: {
+      pt: 'Voltado à agricultura familiar, o sistema busca oferecer ao produtor acompanhamento prático do status atual do solo e recomendações de manejo com base em sensores inteligentes, sem exigir configuração técnica complexa em campo.',
+      en: 'Designed for family farming, the system provides growers with practical soil-status monitoring and care recommendations from smart sensors without requiring complex field setup.',
+    },
+    architectureNotes: {
+      pt: [
+        'Firmware embarcado (Raspberry Pi Pico W em MicroPython): realiza leitura dos sensores agronômicos via RS-485 e expõe modo Access Point + servidor socket HTTP no primeiro pareamento.',
+        'Backend REST (Node.js / JavaScript no Heroku + PostgreSQL na AWS): recebe e armazena o histórico de medições por cultura e dispositivo.',
+        'Aplicativo Flutter (App-Agrotech): gerencia o pareamento inicial do Wi-Fi, exibe o status atual do solo e aplica regras de recomendação para manejo.',
+      ],
+      en: [
+        'Embedded firmware (Raspberry Pi Pico W in MicroPython): acquires agronomic sensor readings over RS-485 and exposes an Access Point + HTTP socket server for initial Wi-Fi provisioning.',
+        'REST backend (Node.js / JavaScript on Heroku + PostgreSQL on AWS): ingests and stores historical measurements by crop and sensor.',
+        'Flutter app (App-Agrotech): handles initial Wi-Fi provisioning, displays live soil status, and applies management recommendation rules.',
+      ],
+    },
     results: {
       pt: 'Além do monitoramento e do histórico agrícola, o app interpreta combinações dos parâmetros do solo e apresenta recomendações personalizadas ao agricultor. O projeto integra configuração por socket, firmware, Flutter, API REST e banco PostgreSQL.',
       en: 'Alongside monitoring and agricultural history, the app interprets combinations of soil parameters and presents personalized recommendations to farmers. The project integrates socket-based setup, firmware, Flutter, a REST API, and PostgreSQL.',
     },
     stack: ['Raspberry Pi Pico W', 'MicroPython', 'RS-485', 'Socket HTTP', 'Flutter', 'API REST', 'JavaScript', 'Node.js', 'Heroku', 'PostgreSQL', 'AWS'],
-    githubUrl: undefined,
+    githubUrl: 'https://github.com/cesaryuri/App-Agrotech',
+    externalLinks: [
+      {
+        label: { pt: 'BACKEND API', en: 'BACKEND API' },
+        url: 'https://github.com/cesaryuri/Backend-Projeto-Agrotech',
+      },
+      {
+        label: { pt: 'FIRMWARE PICO W', en: 'PICO W FIRMWARE' },
+        url: 'https://github.com/cesaryuri/Soil-sensor-analyzer-with-Raspberry-Pi-Pico-W-IoT',
+      },
+    ],
     diagram: {
       pt: {
         input: { label: 'Sensor de Solo', sub: 'RS-485 · Leitura Agronômica' },
