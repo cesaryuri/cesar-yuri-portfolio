@@ -182,7 +182,7 @@ export const AI_PROJECTS: ProjectCartridge[] = [
     },
   },
   {
-    id: 'nees-whatsapp-rag',
+    id: 'faq-rag-chatbot',
     code: 'CY-02',
     module: 'mod-01',
     wide: true,
@@ -190,71 +190,71 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       pt: 'Assistente RAG para WhatsApp',
       en: 'WhatsApp RAG Assistant',
     },
-    badge: { pt: 'PESQUISA · NEES', en: 'RESEARCH · NEES' },
+    badge: { pt: 'PESQUISA · ARTIGO ENIAC/SBC', en: 'RESEARCH · ENIAC/SBC PAPER' },
     shortDesc: {
-      pt: 'Assistente multiusuário conectado à API oficial do WhatsApp para responder perguntas com base em documentos.',
-      en: 'Multi-user assistant connected to the official WhatsApp API to answer questions using document sources.',
+      pt: 'Assistente multiusuário conectado à API oficial do WhatsApp para responder perguntas com base em documentos PDF, adaptando as respostas a diferentes perfis de usuário.',
+      en: 'Multi-user assistant connected to the official WhatsApp API to answer questions from PDF documents, adapting responses to different user profiles.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O perfil de acesso é controlado pelo estado da conversa e pelas instruções do agente; o Flask atende webhooks concorrentes.',
-      en: 'Access profiles are managed through conversation state and agent instructions, while Flask handles concurrent webhooks.',
+      pt: 'O perfil de acesso é controlado pelo estado da conversa e por restrições explícitas no prompt, garantindo respostas restritas ao contexto permitido enquanto o Flask atende webhooks concorrentes.',
+      en: 'Access profiles are controlled through conversation state and explicit prompt constraints, keeping answers within the allowed context while Flask handles concurrent webhooks.',
     },
     context: {
-      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES para atender usuários e usuários pelo WhatsApp.',
-      en: 'Developed as part of research affiliated with NEES to support end users and users through WhatsApp.',
-    },
-    problem: {
-      pt: 'Usuários com perfis distintos no sistema sistema de atendimento precisavam consultar rapidamente orientações de manuais PDF oficiais pelo WhatsApp, sem receber respostas fora do escopo do seu perfil.',
-      en: 'Users with different roles in the service system needed quick answers from official PDF manuals over WhatsApp without receiving out-of-scope guidance.',
+      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES para responder dúvidas frequentes (FAQ) com base em documentos PDF de forma contextualizada, respeitando o nível de acesso de cada perfil.',
+      en: 'Developed as part of research affiliated with NEES to answer frequently asked questions (FAQ) from PDF documents in a contextualized way, respecting each profile’s access level.',
     },
     architectureNotes: {
       pt: [
-        'Camada HTTP (app.py / Flask): recebe webhooks da WhatsApp Cloud API e direciona mensagens concorrentes por usuário.',
-        'Controlador de fluxo (controlador de fluxo): gerencia estado da conversa (ativo, pausado e perfil selecionado) e envia menus interativos de listas/botões automaticamente.',
-        'Motor RAG modular (core/rag.py, rag_utils.py, prompt_rules.py): indexa os PDFs da pasta context/ em FAISS local com recriação automática quando os documentos mudam.',
-        'Cliente de mensageria (cliente de mensageria): aplica formatação otimizada para leitura no WhatsApp e mantém memória curta das últimas interações.',
+        'Base em PDF processada em trechos de 1.000 caracteres (overlap de 200) e indexada localmente em FAISS com reconstrução automática.',
+        'Backend em Python e Flask recebendo webhooks da API oficial do WhatsApp, com busca vetorial (k = 5) via LangChain e memória de curto prazo (window memory).',
+        'Controle de fluxo baseado em estado condicionando escopo, tom e detalhamento a quatro perfis de acesso anonimizados.',
       ],
       en: [
-        'HTTP layer (app.py / Flask): receives WhatsApp Cloud API webhooks and routes concurrent per-user messages.',
-        'Flow controller (controlador de fluxo): tracks conversation state (active, paused, selected role) and sends interactive list/button menus automatically.',
-        'Modular RAG engine (core/rag.py, rag_utils.py, prompt_rules.py): indexes PDFs from context/ into a local FAISS store, rebuilding automatically when source PDFs change.',
-        'Messaging client (cliente de mensageria): formats responses for WhatsApp readability while preserving short-term conversation memory.',
-      ],
-    },
-    engineeringHighlights: {
-      pt: [
-        'Injeção de contexto por tópicos: após o usuário escolher o perfil no menu interativo, o retrieval e as instruções restringem a resposta à seção correspondente do manual.',
-        'Separação clara de responsabilidades em core/ (webhook HTTP, controle de fluxo, motor RAG, regras de prompt e cliente da API Meta).',
-      ],
-      en: [
-        'Topic-scoped context injection: once a user selects their role in the interactive menu, retrieval and prompt rules restrict answers to the matching manual section.',
-        'Clear separation of concerns under core/ (HTTP webhook, conversation flow, RAG engine, prompt rules, and Meta API client).',
+        'PDF knowledge base split into 1,000-character chunks (200 overlap) and indexed locally in FAISS with automatic rebuild.',
+        'Python and Flask backend handling official WhatsApp API webhooks, vector search (k = 5) via LangChain, and short-term window memory.',
+        'State-based flow control adapting scope, tone, and detail across four anonymized access profiles.',
       ],
     },
     results: {
-      pt: 'Integração com a API oficial do WhatsApp e testes comparativos com Gemini, GPT, Claude e modelos locais. A qualidade das respostas é avaliada com métricas para sistemas RAG.',
-      en: 'Integrated with the official WhatsApp API and evaluated across Gemini, GPT, Claude, and local models. RAG response quality is assessed with dedicated metrics.',
+      pt: 'Integração funcional com a API oficial do WhatsApp e avaliação comparativa entre 6 LLMs comerciais e open-source (famílias Gemini, GPT, Llama e Gemma via Ollama) usando DeepEval (GEval), além de análise de latência e custo — trabalho publicado no ENIAC/SBC.',
+      en: 'Working integration with the official WhatsApp API and comparative evaluation of 6 commercial and open-source LLMs (Gemini, GPT, Llama, and Gemma via Ollama) using DeepEval (GEval), alongside latency and cost analysis — published at ENIAC/SBC.',
     },
-    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Gemini', 'GPT', 'Claude', 'Hugging Face', 'DeepEval', 'Meta WhatsApp API'],
+    resultEvidences: {
+      pt: [
+        'Artigo publicado no ENIAC/SBC: "A Comparative Analysis of LLMs in a FAQ Chatbot: A Case Study".',
+        'Avaliação em 39 perguntas de FAQ entre 4 perfis anonimizados: modelos comerciais superaram os open-source locais no GEval (DeepEval); GPT-5.2 equilibrou qualidade e latência, e GPT-5-mini teve o menor custo entre os pagos.',
+      ],
+      en: [
+        'Paper published at ENIAC/SBC: "A Comparative Analysis of LLMs in a FAQ Chatbot: A Case Study".',
+        'Evaluated across 39 FAQ questions and 4 anonymized profiles: commercial models outperformed local open-source models on GEval (DeepEval); GPT-5.2 balanced quality and latency, while GPT-5-mini had the lowest cost among paid APIs.',
+      ],
+    },
+    stack: ['Python', 'Flask', 'LangChain', 'FAISS', 'Ollama', 'DeepEval', 'Gemini', 'GPT', 'Meta WhatsApp API'],
+    externalLinks: [
+      {
+        label: { pt: 'ARTIGO ENIAC · SBC', en: 'ENIAC · SBC PAPER' },
+        url: 'https://sol.sbc.org.br/index.php/eniac/article/view/47010/46767',
+      },
+    ],
     diagram: {
       pt: {
-        input: { label: 'WhatsApp Meta API', sub: 'Webhooks Multi-usuário' },
-        core: { label: 'Flask + State Manager', sub: 'Threads & Perfil', accent: true },
+        input: { label: 'WhatsApp Meta API', sub: 'Webhooks + 4 Perfis' },
+        core: { label: 'Flask + LangChain', sub: 'Estado & Prompt por Perfil', accent: true },
         branches: [
-          { label: 'FAISS Vector DB', sub: 'Busca Semântica' },
-          { label: 'Memória de Janela', sub: 'Contexto por Usuário' },
+          { label: 'FAISS Vector DB', sub: 'PDF · Chunks 1000 · k=5' },
+          { label: 'Window Memory', sub: 'Contexto por Usuário' },
         ],
-        output: { label: 'Gemini LLM', sub: 'Resposta no WhatsApp' },
+        output: { label: 'Resposta no WhatsApp', sub: 'Avaliação DeepEval · 6 LLMs' },
       },
       en: {
-        input: { label: 'Meta WhatsApp API', sub: 'Multi-user Webhooks' },
-        core: { label: 'Flask + State Manager', sub: 'Threads & Profile', accent: true },
+        input: { label: 'Meta WhatsApp API', sub: 'Webhooks + 4 Profiles' },
+        core: { label: 'Flask + LangChain', sub: 'State & Profile Prompt', accent: true },
         branches: [
-          { label: 'FAISS Vector DB', sub: 'Semantic Search' },
+          { label: 'FAISS Vector DB', sub: 'PDF · 1000-char Chunks · k=5' },
           { label: 'Window Memory', sub: 'Per-User Context' },
         ],
-        output: { label: 'Gemini LLM', sub: 'WhatsApp Reply' },
+        output: { label: 'WhatsApp Reply', sub: 'DeepEval · 6 LLMs Evaluated' },
       },
     },
   },
@@ -266,43 +266,71 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       pt: 'Agente Text-to-SQL para relatórios',
       en: 'Text-to-SQL Reporting Agent',
     },
-    badge: { pt: 'PESQUISA · NEES', en: 'RESEARCH · NEES' },
+    badge: { pt: 'PESQUISA · ARTIGO ENIAC/SBC', en: 'RESEARCH · ENIAC/SBC PAPER' },
     shortDesc: {
-      pt: 'Aplicação de IA generativa que transforma perguntas em linguagem natural em consultas a bancos de dados e relatórios textuais, acessível por uma interface Streamlit.',
-      en: 'Generative AI application that turns natural-language questions into database queries and written reports, accessed through a Streamlit interface.',
+      pt: 'Aplicação de IA generativa que transforma perguntas em linguagem natural em consultas SQL validadas sobre PostgreSQL e relatórios textuais em interface Streamlit.',
+      en: 'Generative AI application that turns natural-language questions into validated SQL queries over PostgreSQL and written reports through a Streamlit interface.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'O LangGraph coordena a geração, validação e execução de SQL; os resultados consultados alimentam um modelo que redige o relatório em linguagem natural.',
-      en: 'LangGraph coordinates SQL generation, validation, and execution; query results then feed a model that writes the report in natural language.',
+      pt: 'O LangGraph coordena geração, validação SELECT-only via SQLAlchemy e execução no PostgreSQL; os resultados consultados alimentam o modelo que redige a análise em linguagem natural.',
+      en: 'LangGraph coordinates SQL generation, SELECT-only validation via SQLAlchemy, and execution on PostgreSQL; query results then feed the model that writes the analysis in natural language.',
     },
     context: {
-      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES. A aplicação conecta uma interface de usuário ao banco relacional para explorar dados por perguntas, sem exigir que a pessoa escreva SQL manualmente.',
-      en: 'Developed as part of research affiliated with NEES. The application connects a user interface to a relational database, enabling data exploration through questions instead of manually written SQL.',
+      pt: 'Desenvolvido no contexto da pesquisa vinculada ao NEES. A aplicação conecta uma interface de usuário a um banco relacional PostgreSQL real para explorar dados por perguntas em português, sem exigir escrita manual de SQL.',
+      en: 'Developed as part of research affiliated with NEES. The application connects a user interface to a real PostgreSQL relational database so users can explore data through Portuguese questions without writing SQL manually.',
+    },
+    architectureNotes: {
+      pt: [
+        'Grafo de estados em LangGraph com nós de inferência e execução de ferramentas, controlando iterações do agente.',
+        'Injeção automática do esquema relacional via LangChain e validação via SQLAlchemy aceitando exclusivamente consultas SELECT (rejeitando DDL/DML).',
+        'Execução contra banco PostgreSQL real e síntese dos resultados em linguagem natural na interface Streamlit.',
+      ],
+      en: [
+        'LangGraph state graph with inference and tool-execution nodes and configurable iteration limits.',
+        'Automatic relational schema injection via LangChain and SQLAlchemy validation allowing strictly SELECT-only queries (blocking DDL/DML).',
+        'Execution against a real PostgreSQL database with natural-language synthesis in the Streamlit interface.',
+      ],
     },
     results: {
-      pt: 'As consultas foram avaliadas com Exact Match (EM) e Execution Accuracy (EX). Também medimos a qualidade textual dos relatórios e obtivemos resultados positivos nessa avaliação.',
-      en: 'Queries were evaluated with Exact Match (EM) and Execution Accuracy (EX). We also assessed report writing quality and obtained positive results in that evaluation.',
+      pt: 'Cinco LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini e GPT-5.2) foram avaliados em 22 perguntas originais em português usando Execution Accuracy (EX) e equivalência semântica (EM) — trabalho publicado no ENIAC/SBC.',
+      en: 'Five LLMs (Gemini 2.5 Flash, Gemini 2.5 Pro, GPT-4o, GPT-5 mini, and GPT-5.2) were evaluated across 22 original Portuguese questions using Execution Accuracy (EX) and semantic equivalence (EM) — published at ENIAC/SBC.',
     },
-    stack: ['Python', 'LangGraph', 'LangChain', 'PostgreSQL', 'Streamlit', 'Text-to-SQL'],
+    resultEvidences: {
+      pt: [
+        'Artigo publicado no ENIAC/SBC: "Comparative Evaluation of Large Language Models in the Text-to-SQL Task in a Real Domain-Specific Database".',
+        'Gemini 2.5 Flash liderou em Execution Accuracy (72,7%); Gemini 2.5 Pro e GPT-5.2 lideraram em correção semântica (77,3%), com o GPT-5.2 resolvendo 100% das consultas de alta complexidade.',
+      ],
+      en: [
+        'Paper published at ENIAC/SBC: "Comparative Evaluation of Large Language Models in the Text-to-SQL Task in a Real Domain-Specific Database".',
+        'Gemini 2.5 Flash led Execution Accuracy (72.7%); Gemini 2.5 Pro and GPT-5.2 led semantic correctness (77.3%), with GPT-5.2 solving 100% of high-complexity queries.',
+      ],
+    },
+    stack: ['Python', 'LangGraph', 'LangChain', 'SQLAlchemy', 'PostgreSQL', 'Streamlit', 'Text-to-SQL'],
+    externalLinks: [
+      {
+        label: { pt: 'ARTIGO ENIAC · SBC', en: 'ENIAC · SBC PAPER' },
+        url: 'https://sol.sbc.org.br/index.php/eniac/article/view/47067/46824',
+      },
+    ],
     diagram: {
       pt: {
-        input: { label: 'Usuário / Streamlit', sub: 'Pergunta em Linguagem Natural' },
-        core: { label: 'Grafo LangGraph', sub: 'Validação & Estado', accent: true },
+        input: { label: 'Usuário / Streamlit', sub: 'Pergunta em Português' },
+        core: { label: 'Grafo LangGraph', sub: 'Inferência & Validação', accent: true },
         branches: [
-          { label: 'Gerador SQL', sub: 'Schema & Views' },
-          { label: 'PostgreSQL', sub: 'Execução Segura' },
+          { label: 'LangChain Schema', sub: 'Injeção Automática' },
+          { label: 'SQLAlchemy Guard', sub: 'SELECT-only · PostgreSQL' },
         ],
-        output: { label: 'Relatório em Texto', sub: 'Análise gerada pelo modelo na interface' },
+        output: { label: 'Relatório & Avaliação', sub: 'EX · EM · 5 LLMs' },
       },
       en: {
-        input: { label: 'User / Streamlit', sub: 'Natural-Language Question' },
-        core: { label: 'LangGraph State', sub: 'Validation Flow', accent: true },
+        input: { label: 'User / Streamlit', sub: 'Portuguese Question' },
+        core: { label: 'LangGraph State', sub: 'Inference & Validation', accent: true },
         branches: [
-          { label: 'SQL Generator', sub: 'Schema & Views' },
-          { label: 'PostgreSQL', sub: 'Safe Execution' },
+          { label: 'LangChain Schema', sub: 'Automatic Injection' },
+          { label: 'SQLAlchemy Guard', sub: 'SELECT-only · PostgreSQL' },
         ],
-        output: { label: 'Written Report', sub: 'Model-generated analysis in the app' },
+        output: { label: 'Report & Evaluation', sub: 'EX · EM · 5 LLMs' },
       },
     },
   },

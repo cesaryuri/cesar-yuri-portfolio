@@ -83,8 +83,8 @@ export const EN_COPY: UiCopy = {
         {
           tag: 'NEES · SINCE SEP 2025',
           title: 'Student Researcher in Applied AI',
-          desc: 'At the Center of Excellence in Social Technologies (NEES), I am developing a Python and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and LangChain that queries PostgreSQL databases and generates analytical reports in text.',
-          tags: ['Python', 'PostgreSQL', 'LangChain', 'LangGraph'],
+          desc: 'At the Center of Excellence in Social Technologies (NEES), I develop a Python, Flask, and LangChain RAG assistant integrated with the official WhatsApp API. Since February 2026, I have also been developing a Text-to-SQL agent with LangGraph and PostgreSQL for natural-language queries and reports — research that led to two papers published at ENIAC/SBC.',
+          tags: ['Python', 'Flask', 'LangChain', 'LangGraph', 'FAISS', 'PostgreSQL'],
         },
         {
           tag: 'CNPq / UFRPE · SINCE OCT 2024',
