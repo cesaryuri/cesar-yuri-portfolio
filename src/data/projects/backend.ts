@@ -12,13 +12,13 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     badge: { pt: 'API TESTADA', en: 'TESTED API' },
     shortDesc: {
-      pt: 'Aplicação full-stack para auditorias de privacidade em projetos IoT, com API Node.js/TypeScript, banco PostgreSQL e interfaces em React e Flutter.',
-      en: 'Full-stack application for privacy audits in IoT projects, with a Node.js/TypeScript API, PostgreSQL database, and React and Flutter interfaces.',
+      pt: 'Aplicação full-stack para auditorias de privacidade em projetos IoT, com API Node.js/TypeScript (Express, Zod, bcrypt e JWT), banco PostgreSQL e interface web em React e TypeScript.',
+      en: 'Full-stack application for privacy audits in IoT projects, with a Node.js/TypeScript API (Express, Zod, bcrypt, and JWT), PostgreSQL database, and React/TypeScript web interface.',
     },
     decisionTitle: { pt: 'DECISÃO DE ENGENHARIA', en: 'ENGINEERING DECISION' },
     decision: {
-      pt: 'A API REST usa Fastify, Prisma e PostgreSQL para organizar autenticação e regras de auditoria; React e Flutter oferecem interfaces para acessar o fluxo.',
-      en: 'The REST API uses Fastify, Prisma, and PostgreSQL for authentication and audit rules; React and Flutter provide interfaces to the workflow.',
+      pt: 'A API REST em Express, Prisma e PostgreSQL utiliza validação de esquemas com Zod, senhas protegidas com bcrypt e autenticação JWT; o frontend em React e TypeScript conduz o fluxo de auditoria e geração de relatórios.',
+      en: 'The REST API in Express, Prisma, and PostgreSQL uses Zod schema validation, bcrypt password hashing, and JWT authentication; the React and TypeScript frontend drives the audit workflow and report generation.',
     },
     context: {
       pt: 'A ferramenta de auditoria IoT foi desenvolvida em pesquisa CNPq/UFRPE sobre governança de dados e privacidade em dispositivos conectados.',
@@ -62,7 +62,7 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
         'Unified automated test suite (npm run test:all) covering unit, E2E integration, and architectural rules.',
       ],
     },
-    stack: ['Node.js', 'TypeScript', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'Flutter', 'Docker', 'Vitest'],
+    stack: ['Node.js', 'TypeScript', 'Express', 'Zod', 'bcrypt', 'JWT', 'Prisma', 'PostgreSQL', 'React', 'Docker', 'Vitest', 'Supertest'],
     githubUrl: 'https://github.com/cesaryuri/LGPD-checklist-api',
     externalLinks: [
       {
@@ -100,20 +100,20 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     diagram: {
       pt: {
-        input: { label: 'HTTP / Auth JWT', sub: 'Rotas REST' },
-        core: { label: 'Fastify + TypeScript', sub: 'Regras de Auditoria', accent: true },
+        input: { label: 'React / TS + Auth JWT', sub: 'Validação Zod · bcrypt' },
+        core: { label: 'Express + TypeScript', sub: 'Clean Architecture', accent: true },
         branches: [
           { label: 'Prisma + Postgres', sub: 'Persistência Relacional' },
-          { label: 'Vitest + Docker', sub: 'Testes & Container' },
+          { label: 'Vitest + Supertest', sub: 'Unit · E2E · Arch · Docker' },
         ],
         output: { label: 'Checklist LGPD/GDPR', sub: 'Auditoria Verificável' },
       },
       en: {
-        input: { label: 'HTTP / Auth', sub: 'REST Endpoints' },
-        core: { label: 'Fastify + TypeScript', sub: 'Audit Rules', accent: true },
+        input: { label: 'React / TS + JWT Auth', sub: 'Zod Validation · bcrypt' },
+        core: { label: 'Express + TypeScript', sub: 'Clean Architecture', accent: true },
         branches: [
           { label: 'Prisma + Postgres', sub: 'Relational DB' },
-          { label: 'Vitest + Docker', sub: 'Tests & Container' },
+          { label: 'Vitest + Supertest', sub: 'Unit · E2E · Arch · Docker' },
         ],
         output: { label: 'LGPD/GDPR Audit', sub: 'Verified Compliance' },
       },
