@@ -185,9 +185,9 @@ export const EN_COPY: UiCopy = {
     'Outside of coding, I enjoy music, maker electronics, and video games, from current releases to SNES classics like Zelda and Chrono Trigger.',
   offDutyBadges: ['♪ AUDIO', '⚡ MAKER ELECTRONICS', '◆ CLASSIC GAMES'],
   contactKicker: '// 04. CONTACT · OPEN TO OPPORTUNITIES',
-  contactTitle: 'Let’s build something solid together.',
+  contactTitle: 'Have an opportunity in mind? Let’s talk.',
   contactSub:
-    'I’m looking for an internship or junior role in applied AI, backend engineering, or embedded systems and IoT.',
+    'I’m looking for an internship or junior role in applied AI, backend, or IoT. My email is right below.',
   footerNote: '© 2026 Cesar Yuri · Belo Jardim / Recife, Brazil · Built modularly.',
   modalContext: 'CONTEXT & PROBLEM',
   modalDecision: 'ENGINEERING DECISION',
