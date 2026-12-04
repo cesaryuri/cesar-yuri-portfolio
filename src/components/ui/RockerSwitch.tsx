@@ -26,6 +26,7 @@ export function RockerSwitch<T extends string>({
           key={opt.value}
           type="button"
           className={`rocker-btn ${value === opt.value ? 'active' : ''}`}
+          aria-pressed={value === opt.value}
           onClick={() => onChange(opt.value)}
           title={opt.title}
         >

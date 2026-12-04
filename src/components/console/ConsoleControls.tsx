@@ -142,7 +142,8 @@ export function ConsoleControls({
                 playMetaButton();
                 onPressSelect();
               }}
-              title="SELECT — Toggle Menu / Specs"
+              aria-label="SELECT · Cycle Module Filter"
+              title="SELECT · Cycle Module Filter"
             />
             <span>SELECT</span>
           </div>
@@ -154,7 +155,8 @@ export function ConsoleControls({
                 playMetaButton();
                 onPressStart();
               }}
-              title="START — Open Modules"
+              aria-label="START · Jump to Cartridge Tray"
+              title="START · Jump to Cartridge Tray"
             />
             <span>START</span>
           </div>

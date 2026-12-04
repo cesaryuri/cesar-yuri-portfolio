@@ -37,6 +37,19 @@ export function App() {
 
   const handleCloseCaseModal = useCallback(() => setModalProject(null), []);
   const handleOpenShellModal = useCallback(() => setIsShellOpen(true), []);
+  const handleCloseShellModal = useCallback(() => setIsShellOpen(false), []);
+  const handleOpenProjectFromShell = useCallback((proj: ProjectCartridge) => {
+    setActiveProjectId(proj.id);
+    setModalProject(proj);
+  }, []);
+  const handleToggleTheme = useCallback(
+    () => setTheme(theme === 'light' ? 'dark' : 'light'),
+    [theme, setTheme]
+  );
+  const handleToggleLang = useCallback(
+    () => setLang(lang === 'pt' ? 'en' : 'pt'),
+    [lang, setLang]
+  );
 
   const {
     shellUnlocked,
@@ -200,13 +213,10 @@ export function App() {
         isOpen={isShellOpen}
         lang={lang}
         theme={theme}
-        onClose={() => setIsShellOpen(false)}
-        onOpenProject={(proj) => {
-          setActiveProjectId(proj.id);
-          setModalProject(proj);
-        }}
-        onToggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-        onToggleLang={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+        onClose={handleCloseShellModal}
+        onOpenProject={handleOpenProjectFromShell}
+        onToggleTheme={handleToggleTheme}
+        onToggleLang={handleToggleLang}
         onPaintCartridge={handlePaintCartridge}
         onUnlockAllSecrets={handleUnlockAllSecrets}
         onLockShell={handleLockShell}

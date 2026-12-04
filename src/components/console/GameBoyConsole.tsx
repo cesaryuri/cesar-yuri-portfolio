@@ -154,6 +154,7 @@ export function GameBoyConsole({
             <button
               type="button"
               className={`gb-mini-switch ${isPoweredOn ? 'is-on' : ''}`}
+              aria-pressed={isPoweredOn}
               onClick={togglePower}
               title={lang === 'pt' ? 'Ligar / Desligar Console' : 'Power ON / OFF'}
             >
@@ -166,6 +167,7 @@ export function GameBoyConsole({
             <button
               type="button"
               className={`gb-mini-switch ${lcdPalette === 'dmg' ? 'is-dmg' : ''}`}
+              aria-pressed={lcdPalette === 'dmg'}
               onClick={toggleLcdPalette}
               title={
                 lang === 'pt'
