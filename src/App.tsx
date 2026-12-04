@@ -72,6 +72,36 @@ export function App() {
     onCloseCaseModal: handleCloseCaseModal,
   });
 
+  // Deep-link support: open ?project=cy-01 (or project id) on initial load
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('project')?.trim().toLowerCase();
+    if (!param) return;
+    const match = projectsWithColors.find(
+      (p) => p.code.toLowerCase() === param || p.id.toLowerCase() === param
+    );
+    if (match) {
+      setActiveProjectId(match.id);
+      setModalProject(match);
+    }
+    // Run only once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep ?project= query param synced with the currently open CaseModal
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const nextCode = modalProject ? modalProject.code.toLowerCase() : null;
+    if (nextCode) {
+      if (url.searchParams.get('project') !== nextCode) {
+        url.searchParams.set('project', nextCode);
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } else if (url.searchParams.has('project')) {
+      url.searchParams.delete('project');
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, [modalProject]);
+
   // Single source of truth for modal scroll lock (both html & body prevent background scroll)
   useEffect(() => {
     const locked = Boolean(modalProject || isShellOpen);

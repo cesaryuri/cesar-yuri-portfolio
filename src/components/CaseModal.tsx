@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Github, Link2, X } from 'lucide-react';
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
 import { CaseHeaderSheet } from './case/CaseHeaderSheet';
@@ -25,12 +25,23 @@ export function CaseModal({
   positionLabel,
 }: Props) {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   useEffect(() => {
     if (!project) return;
     scrollAreaRef.current?.scrollTo({ top: 0 });
+    setLinkCopied(false);
   }, [project?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!project) return;
@@ -50,6 +61,23 @@ export function CaseModal({
   const engHighlights = project.engineeringHighlights?.[lang];
   const evidences = project.resultEvidences?.[lang];
   const learnings = project.learnings?.[lang];
+
+  const handleCopyDeepLink = async () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}?project=${project.code.toLowerCase()}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setLinkCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setLinkCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
+    } catch {
+      // Clipboard unavailable (e.g. non-secure context)
+    }
+  };
 
   return (
     <div
@@ -72,14 +100,38 @@ export function CaseModal({
             <span className="modal-header-badge">{project.badge[lang]}</span>
           </div>
 
-          <button
-            type="button"
-            className="hw-btn hw-btn-secondary hw-btn-sm"
-            onClick={onClose}
-          >
-            <X size={13} />
-            <span>{copy.modalClose}</span>
-          </button>
+          <div className="modal-header-actions">
+            <button
+              type="button"
+              className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={handleCopyDeepLink}
+              title={
+                lang === 'pt'
+                  ? 'Copiar link direto deste projeto'
+                  : 'Copy direct link to this project'
+              }
+            >
+              {linkCopied ? <Check size={13} /> : <Link2 size={13} />}
+              <span>
+                {linkCopied
+                  ? lang === 'pt'
+                    ? 'LINK COPIADO'
+                    : 'LINK COPIED'
+                  : lang === 'pt'
+                    ? 'COPIAR LINK'
+                    : 'COPY LINK'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={onClose}
+            >
+              <X size={13} />
+              <span>{copy.modalClose}</span>
+            </button>
+          </div>
         </div>
 
         {/* Dedicated Scrollable Datasheet Body */}

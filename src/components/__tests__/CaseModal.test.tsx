@@ -61,4 +61,21 @@ describe('CaseModal integration', () => {
 
     expect(document.querySelector('video')).not.toBeNull();
   });
+
+  it('copies shareable ?project= deep link when clicking copy link button', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    render(<CaseModal project={artefactProject} lang="pt" onClose={vi.fn()} />);
+
+    const copyBtn = screen.getByRole('button', { name: /COPIAR LINK/i });
+    await user.click(copyBtn);
+
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('?project=cy-01'));
+    expect(screen.getByRole('button', { name: /LINK COPIADO/i })).toBeInTheDocument();
+  });
 });
