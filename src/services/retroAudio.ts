@@ -6,6 +6,7 @@ const VOLUME_STORAGE_KEY = 'cy-audio-vol';
 let sharedCtx: AudioContext | null = null;
 let sharedAnalyser: AnalyserNode | null = null;
 let masterVolume = loadInitialVolume();
+const activeSynthVoices = new Map<string, { osc: OscillatorNode; gain: GainNode }>();
 
 function loadInitialVolume(): number {
   const raw = defaultStorage.getItem(VOLUME_STORAGE_KEY);
@@ -28,6 +29,7 @@ export function setMasterVolume(level: number): number {
 export function resetAudioStateForTests(initialVolume = 1) {
   sharedCtx = null;
   sharedAnalyser = null;
+  activeSynthVoices.clear();
   masterVolume = Math.min(2, Math.max(0, initialVolume));
 }
 
@@ -146,6 +148,63 @@ export type SynthWave = 'square' | 'triangle' | 'sawtooth';
 
 export function playSynthNote(freq: number, wave: SynthWave = 'square') {
   playTone(freq, 0, 0.24, wave, wave === 'triangle' ? 0.075 : 0.042);
+}
+
+export function startSynthNote(
+  noteId: string,
+  freq: number,
+  wave: SynthWave = 'square'
+) {
+  if (activeSynthVoices.has(noteId)) return;
+  const effectivePeak = scaledGain(wave === 'triangle' ? 0.068 : 0.036);
+  if (effectivePeak <= 0.0001) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = wave;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(effectivePeak, now + 0.01);
+  osc.connect(gain);
+  gain.connect(getAudioOutputNode(ctx));
+  osc.start(now);
+
+  activeSynthVoices.set(noteId, { osc, gain });
+}
+
+export function stopSynthNote(noteId: string) {
+  const voice = activeSynthVoices.get(noteId);
+  if (!voice) return;
+  activeSynthVoices.delete(noteId);
+
+  const ctx = sharedCtx;
+  if (!ctx || ctx.state === 'closed') {
+    try {
+      voice.osc.stop();
+    } catch {
+      // Already stopped
+    }
+    return;
+  }
+
+  const now = ctx.currentTime;
+  try {
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setValueAtTime(Math.max(0.0001, voice.gain.gain.value), now);
+    voice.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    voice.osc.stop(now + 0.075);
+  } catch {
+    // Ignore if already stopped
+  }
+}
+
+export function stopAllSynthNotes() {
+  for (const noteId of Array.from(activeSynthVoices.keys())) {
+    stopSynthNote(noteId);
+  }
 }
 
 export function playSynthUnlockChord() {

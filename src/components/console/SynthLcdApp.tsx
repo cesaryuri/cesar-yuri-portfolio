@@ -4,7 +4,9 @@ import {
   getSynthAnalyser,
   playArpeggio,
   playSecretChime,
-  playSynthNote,
+  startSynthNote,
+  stopAllSynthNotes,
+  stopSynthNote,
   SynthWave,
 } from '../../services/retroAudio';
 
@@ -35,10 +37,12 @@ const WAVES: { id: SynthWave; label: string }[] = [
 
 export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
   const [waveIdx, setWaveIdx] = useState(0);
-  const [activeNote, setActiveNote] = useState<string>('READY');
+  const [heldNotes, setHeldNotes] = useState<string[]>([]);
+  const [lastPreset, setLastPreset] = useState<string>('READY');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);
   const activeUntilRef = useRef<number>(0);
+  const heldNotesRef = useRef<Set<string>>(new Set());
   const paletteRef = useRef<LcdPalette>(lcdPalette);
   paletteRef.current = lcdPalette;
 
@@ -108,7 +112,7 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
   }, []);
 
   const wakeScope = useCallback(
-    (durationMs = 950) => {
+    (durationMs = 450) => {
       activeUntilRef.current = Math.max(
         activeUntilRef.current,
         performance.now() + durationMs
@@ -117,7 +121,7 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
 
       const loop = () => {
         drawScopeFrame();
-        if (performance.now() < activeUntilRef.current) {
+        if (heldNotesRef.current.size > 0 || performance.now() < activeUntilRef.current) {
           rafRef.current = window.requestAnimationFrame(loop);
         } else {
           rafRef.current = 0;
@@ -134,26 +138,53 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
     drawScopeFrame();
   }, [lcdPalette, drawScopeFrame]);
 
+  const releaseAllNotes = useCallback(() => {
+    if (heldNotesRef.current.size === 0) return;
+    heldNotesRef.current.clear();
+    setHeldNotes([]);
+    stopAllSynthNotes();
+    wakeScope(350);
+  }, [wakeScope]);
+
   useEffect(() => {
+    const onBlur = () => releaseAllNotes();
+    window.addEventListener('blur', onBlur);
     return () => {
+      window.removeEventListener('blur', onBlur);
+      stopAllSynthNotes();
       if (rafRef.current) {
         window.cancelAnimationFrame(rafRef.current);
       }
     };
-  }, []);
+  }, [releaseAllNotes]);
 
-  const triggerNote = useCallback(
+  const holdNote = useCallback(
     (label: string, freq: number) => {
-      playSynthNote(freq, currentWave.id);
-      setActiveNote(label);
-      wakeScope(900);
+      if (heldNotesRef.current.has(label)) return;
+      heldNotesRef.current.add(label);
+      setHeldNotes(Array.from(heldNotesRef.current));
+      setLastPreset(label);
+      startSynthNote(label, freq, currentWave.id);
+      wakeScope(450);
     },
     [currentWave.id, wakeScope]
   );
 
+  const releaseNote = useCallback(
+    (label: string) => {
+      if (!heldNotesRef.current.has(label)) return;
+      heldNotesRef.current.delete(label);
+      setHeldNotes(Array.from(heldNotesRef.current));
+      stopSynthNote(label);
+      wakeScope(350);
+    },
+    [wakeScope]
+  );
+
   const cycleWave = useCallback(() => {
+    releaseAllNotes();
     setWaveIdx((prev) => (prev + 1) % WAVES.length);
-  }, []);
+  }, [releaseAllNotes]);
 
   const lastWaveSignal = useRef(waveSignal);
   useEffect(() => {
@@ -177,19 +208,35 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
         return;
       }
       const lower = e.key.toLowerCase();
-      const idx = NOTES.findIndex((n) => n.key === lower);
-      if (idx >= 0) {
-        triggerNote(NOTES[idx].label, NOTES[idx].freq);
+      const note = NOTES.find((n) => n.key === lower);
+      if (note) {
+        holdNote(note.label, note.freq);
       }
     };
+
+    const onKeyUp = (e: KeyboardEvent) => {
+      const lower = e.key.toLowerCase();
+      const note = NOTES.find((n) => n.key === lower);
+      if (note) {
+        releaseNote(note.label);
+      }
+    };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [triggerNote]);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [holdNote, releaseNote]);
+
+  const hudLabel =
+    heldNotes.length > 0 ? heldNotes.slice(0, 3).join('+') : lastPreset;
 
   return (
     <div className="synth-lcd-wrap">
       <div className="synth-hud">
-        <span>SYNTH-88 · {activeNote}</span>
+        <span>SYNTH-88 · {hudLabel}</span>
         <button type="button" className="synth-wave-btn" onClick={cycleWave}>
           {currentWave.label} [A]
         </button>
@@ -205,17 +252,38 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
       </div>
 
       <div className="synth-keys" role="group" aria-label="8-bit Chiptune Keyboard">
-        {NOTES.map((n) => (
-          <button
-            key={n.label}
-            type="button"
-            className={`synth-key ${activeNote === n.label ? 'is-hit' : ''}`}
-            onClick={() => triggerNote(n.label, n.freq)}
-          >
-            <span className="synth-key-note">{n.label}</span>
-            <span className="synth-key-bind">{n.key.toUpperCase()}</span>
-          </button>
-        ))}
+        {NOTES.map((n) => {
+          const isHeld = heldNotes.includes(n.label);
+          return (
+            <button
+              key={n.label}
+              type="button"
+              className={`synth-key ${isHeld ? 'is-hit' : ''}`}
+              aria-pressed={isHeld}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                holdNote(n.label, n.freq);
+              }}
+              onPointerUp={() => releaseNote(n.label)}
+              onPointerLeave={() => releaseNote(n.label)}
+              onPointerCancel={() => releaseNote(n.label)}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+                  e.preventDefault();
+                  holdNote(n.label, n.freq);
+                }
+              }}
+              onKeyUp={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  releaseNote(n.label);
+                }
+              }}
+            >
+              <span className="synth-key-note">{n.label}</span>
+              <span className="synth-key-bind">{n.key.toUpperCase()}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="synth-presets">
@@ -223,7 +291,7 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
           type="button"
           className="synth-preset-btn"
           onClick={() => {
-            setActiveNote('ARP');
+            setLastPreset('ARP');
             playArpeggio(currentWave.id);
             wakeScope(1350);
           }}
@@ -234,7 +302,7 @@ export function SynthLcdApp({ waveSignal, lcdPalette }: Props) {
           type="button"
           className="synth-preset-btn"
           onClick={() => {
-            setActiveNote('SECRET');
+            setLastPreset('SECRET');
             playSecretChime(currentWave.id);
             wakeScope(1650);
           }}
