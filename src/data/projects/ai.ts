@@ -28,12 +28,138 @@ export const AI_PROJECTS: ProjectCartridge[] = [
       pt: 'Desenvolvido para um domínio real de negócios, no qual perguntas combinam regras e catálogo em texto livre com dados estruturados de estoque e vendas.',
       en: 'Built for a real business domain where questions combine free-text rules and catalog information with structured inventory and sales data.',
     },
+    problem: {
+      pt: 'As informações da loja estavam divididas entre seis arquivos CSV (produtos, estoque, promoções e pedidos) e um PDF de políticas comerciais. Enviar CSVs crus ao LLM ou gerar código Pandas em tempo de execução trazia risco de inconsistências e erros em regras de negócio.',
+      en: 'Store information was split across six CSV tables (products, inventory, promotions, and orders) and a store-policy PDF. Passing raw CSVs to the LLM or generating runtime Pandas code risked inconsistent calculations and broken business rules.',
+    },
+    architectureNotes: {
+      pt: [
+        'Ingestão estruturada: os seis CSVs passam por limpeza na inicialização e são carregados no SQLite com views dedicadas (vw_catalogo_produtos e vw_pedidos_detalhados).',
+        'Recuperação semântica (RAG): o PDF de políticas é extraído via pypdf, dividido em trechos de 1.000 caracteres (sobreposição de 200), convertido com text-embedding-3-small e indexado no FAISS (top-5 trechos).',
+        'Orquestração: um grafo LangGraph coordena o nó do agente (gpt-5.4-mini) e as ferramentas query_sql e search_store_policies com limite configurável de iterações.',
+        'Interface: aplicação Streamlit baseada em protótipo no Figma, com inspeção das ferramentas acionadas, exportação da conversa em Markdown e entrada opcional por voz.',
+      ],
+      en: [
+        'Structured ingestion: six CSV tables are cleaned on startup and loaded into SQLite with dedicated views (vw_catalogo_produtos and vw_pedidos_detalhados).',
+        'Semantic retrieval (RAG): the policy PDF is parsed with pypdf, chunked into 1,000-character segments (200-character overlap), embedded with text-embedding-3-small, and indexed in FAISS (top-5 chunks).',
+        'Orchestration: a LangGraph workflow coordinates the agent node (gpt-5.4-mini) and the query_sql / search_store_policies tools with a configurable iteration cap.',
+        'Interface: Streamlit chat app designed from a Figma prototype, featuring tool-call inspection, Markdown export, and optional voice input.',
+      ],
+    },
+    engineeringHighlights: {
+      pt: [
+        'Regras de negócio nas views SQL: a não cumulatividade do desconto de 5% no Pix com promoções ativas e o zeramento de estoque de produtos descontinuados são resolvidos na camada SQL, reduzindo junções e cálculos propensos a erro no LLM.',
+        'Segurança de consulta: a ferramenta query_sql aplica verificações básicas para restringir a execução a consultas somente leitura.',
+        'Escolha do modelo (gpt-5.4-mini): equilíbrio entre precisão na geração de SQL complexo, latência e custo operacional, mantendo embeddings e recuperação vetorial desacoplados.',
+      ],
+      en: [
+        'Business rules in SQL views: non-cumulative 5% Pix discounts with active promotions and zeroing stock for discontinued items are handled in SQL, reducing error-prone joins and calculations by the LLM.',
+        'Query guardrail: the query_sql tool enforces basic read-only checks at the application level.',
+        'Model choice (gpt-5.4-mini): balanced SQL reasoning accuracy, response latency, and operational cost while keeping embeddings and vector retrieval decoupled.',
+      ],
+    },
     results: {
       pt: 'Arquitetura híbrida com dados migrados de CSV para SQLite, ferramentas separadas por responsabilidade e documentação das decisões de engenharia.',
       en: 'Hybrid architecture with data migrated from CSV to SQLite, tools separated by responsibility, and documented engineering decisions.',
     },
-    stack: ['Python', 'Tool Calling', 'RAG', 'Text-to-SQL', 'SQLite', 'APIs'],
+    resultEvidences: {
+      pt: [
+        '4 cenários ponta a ponta documentados com transcrições reais e capturas de tela (catálogo e promoções, pedido + políticas híbridas, produto fora de estoque/guardrails e encaminhamento humano).',
+        'Respostas híbridas em um único turno combinando consulta SQL no pedido #4 com regras de devolução, troca e garantia recuperadas via FAISS.',
+        'Análise exploratória documentada em notebook (notebooks/analise_exploratoria.ipynb) antes da modelagem relacional.',
+      ],
+      en: [
+        '4 end-to-end scenarios documented with real transcripts and screenshots (catalog & promotions, hybrid order + policy query, out-of-stock/guardrails, and human handoff).',
+        'Single-turn hybrid answers combining SQL lookup on order #4 with return, exchange, and warranty policies retrieved via FAISS.',
+        'Exploratory data analysis documented in a notebook (notebooks/analise_exploratoria.ipynb) prior to relational modeling.',
+      ],
+    },
+    learnings: {
+      pt: [
+        'Contaminação de contexto em sessões longas: em diálogos extensos após consultar pedidos de clientes, o LLM pode misturar dados de cliente com canais oficiais da loja — mitigável com uma ferramenta determinística get_store_info e mascaramento de PII nos resultados SQL.',
+        'Roteamento por tarefa: nem toda etapa exige o mesmo modelo; modelos maiores fazem diferença no Text-to-SQL complexo, enquanto embeddings e síntese simples podem rodar em modelos mais leves.',
+      ],
+      en: [
+        'Context contamination in long sessions: after querying customer orders, the LLM can occasionally mix customer details with official store contacts — addressable via a deterministic get_store_info tool and PII masking on SQL results.',
+        'Task-specific routing: complex Text-to-SQL benefits from stronger reasoning models, while retrieval and simpler synthesis can be evaluated on lighter models.',
+      ],
+    },
+    stack: ['Python', 'LangGraph', 'Tool Calling', 'RAG', 'Text-to-SQL', 'FAISS', 'SQLite', 'Streamlit', 'APIs'],
     githubUrl: 'https://github.com/cesaryuri/desafio-ai-engineer-artefact',
+    externalLinks: [
+      {
+        label: { pt: 'CENÁRIOS & TRANSCRIÇÕES', en: 'SCENARIOS & TRANSCRIPTS' },
+        url: 'https://github.com/cesaryuri/desafio-ai-engineer-artefact/blob/main/examples/exemplos_conversas.md',
+      },
+    ],
+    media: {
+      src: '/projects/artefact/app-home.png',
+      alt: {
+        pt: 'Interface principal do assistente Empório da Música no Streamlit',
+        en: 'Main Streamlit interface of the Empório da Música assistant',
+      },
+      caption: {
+        pt: 'Interface principal da aplicação em Streamlit, baseada em protótipo desenvolvido no Figma.',
+        en: 'Main Streamlit application interface, built from a Figma prototype.',
+      },
+    },
+    gallery: [
+      {
+        src: '/projects/artefact/app-conversation.png',
+        alt: {
+          pt: 'Exemplo de conversa consultando catálogo de violões',
+          en: 'Conversation example querying the guitar catalog',
+        },
+        caption: {
+          pt: 'Consulta ao catálogo de produtos com recomendações e checagem de disponibilidade via SQLite.',
+          en: 'Product catalog query with recommendations and availability check via SQLite.',
+        },
+      },
+      {
+        src: '/projects/artefact/scenario-01-catalog-promotions.png',
+        alt: {
+          pt: 'Cenário 01: consulta de catálogo, promoções ativas e regra do Pix',
+          en: 'Scenario 01: catalog lookup, active promotions, and Pix rule',
+        },
+        caption: {
+          pt: 'Cenário 01 — Promoção ativa e regra de não cumulatividade do desconto no Pix.',
+          en: 'Scenario 01 — Active promotion and non-cumulative Pix discount rule.',
+        },
+      },
+      {
+        src: '/projects/artefact/scenario-02-order-and-policies.png',
+        alt: {
+          pt: 'Cenário 02: consulta híbrida de status do pedido via SQL e políticas via RAG',
+          en: 'Scenario 02: hybrid order status lookup via SQL and store policies via RAG',
+        },
+        caption: {
+          pt: 'Cenário 02 — Recuperação híbrida: status do pedido via SQL + regras de devolução e garantia via RAG.',
+          en: 'Scenario 02 — Hybrid retrieval: order status via SQL + return and warranty policies via RAG.',
+        },
+      },
+      {
+        src: '/projects/artefact/scenario-03-out-of-stock-and-guardrails.png',
+        alt: {
+          pt: 'Cenário 03: produto indisponível, sugestões alternativas e guardrails',
+          en: 'Scenario 03: out-of-stock handling, alternatives, and guardrails',
+        },
+        caption: {
+          pt: 'Cenário 03 — Tratamento de itens indisponíveis, sugestão de alternativas e guardrails de prompt.',
+          en: 'Scenario 03 — Out-of-stock handling, alternative suggestions, and prompt guardrails.',
+        },
+      },
+      {
+        src: '/projects/artefact/scenario-04-human-handoff.png',
+        alt: {
+          pt: 'Cenário 04: canais de atendimento e encaminhamento humano',
+          en: 'Scenario 04: support channels and human handoff',
+        },
+        caption: {
+          pt: 'Cenário 04 — Encaminhamento e consulta aos canais oficiais de atendimento da loja.',
+          en: 'Scenario 04 — Human handoff and official store support channels.',
+        },
+      },
+    ],
     diagram: {
       pt: {
         input: { label: 'Pergunta do Usuário', sub: 'Linguagem Natural' },

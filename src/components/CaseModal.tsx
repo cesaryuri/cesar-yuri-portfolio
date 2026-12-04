@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react';
 import { Lang, MODULES_META, ProjectCartridge, UI_COPY } from '../data/portfolio';
 import { ArchDiagramView } from './ArchDiagramView';
-import { ProjectMediaFrame } from './ProjectMediaFrame';
+import { CaseHeaderSheet } from './case/CaseHeaderSheet';
+import { CaseMediaGallery } from './case/CaseMediaGallery';
+import { CaseSectionSheet } from './case/CaseSectionSheet';
 import { StackPills } from './ui/StackPills';
 
 interface Props {
@@ -22,19 +24,32 @@ export function CaseModal({
   onNextProject,
   positionLabel,
 }: Props) {
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    if (!project) return;
+    scrollAreaRef.current?.scrollTo({ top: 0 });
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
+      if (isLightboxOpen) return;
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, onClose]);
+  }, [project, onClose, isLightboxOpen]);
 
   if (!project) return null;
 
   const meta = MODULES_META[project.module];
   const copy = UI_COPY[lang];
+  const archNotes = project.architectureNotes?.[lang];
+  const engHighlights = project.engineeringHighlights?.[lang];
+  const evidences = project.resultEvidences?.[lang];
+  const learnings = project.learnings?.[lang];
 
   return (
     <div
@@ -68,60 +83,113 @@ export function CaseModal({
         </div>
 
         {/* Dedicated Scrollable Datasheet Body */}
-        <div className="modal-scroll-area">
+        <div className="modal-scroll-area" ref={scrollAreaRef}>
           <div className="modal-body">
-            {/* Title Sheet */}
-            <div
-              className="modal-sheet modal-title-sheet"
-              style={{ borderLeftColor: meta.colorVar }}
-            >
-              <h2 className="reader-title" style={{ marginBottom: 6 }}>
-                {project.title[lang]}
-              </h2>
-              <p className="reader-desc" style={{ marginBottom: 0 }}>
-                {project.shortDesc[lang]}
-              </p>
-            </div>
+            {/* 1. Identification */}
+            <CaseHeaderSheet project={project} meta={meta} lang={lang} />
 
-            <ProjectMediaFrame
+            {/* 2. Media & Demo (retrocompatible: single image, gallery + lightbox, lazy video) */}
+            <CaseMediaGallery
               media={project.media}
+              gallery={project.gallery}
+              video={project.video}
               code={project.code}
               title={project.title[lang]}
               lang={lang}
+              onLightboxChange={setIsLightboxOpen}
             />
 
-            <div>
+            {/* 3. Context & Problem */}
+            <CaseSectionSheet
+              label={copy.modalContext}
+              text={project.context[lang]}
+              secondaryLabel={
+                project.problem
+                  ? lang === 'pt'
+                    ? 'PROBLEMA & DESAFIO'
+                    : 'PROBLEM & CHALLENGE'
+                  : undefined
+              }
+              secondaryText={project.problem?.[lang]}
+            />
+
+            {/* 4. Architecture & How It Works */}
+            <section className="case-arch-block">
               <div className="modal-section-label">{copy.modalArch}</div>
               <ArchDiagramView
                 diagram={project.diagram[lang]}
                 code={project.code}
                 accentColor={meta.colorVar}
               />
-            </div>
+              {archNotes && archNotes.length > 0 && (
+                <div className="modal-sheet case-arch-notes">
+                  <div className="modal-section-label">
+                    {lang === 'pt'
+                      ? 'COMPONENTES & FLUXO DO SISTEMA'
+                      : 'COMPONENTS & SYSTEM FLOW'}
+                  </div>
+                  <ul className="case-bullet-list">
+                    {archNotes.map((note) => (
+                      <li key={note} className="case-bullet-item">
+                        {note}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
 
-            {/* 2-Column Context + Results Sheets (reduces vertical scroll) */}
-            <div className="modal-two-col">
-              <div className="modal-sheet">
-                <div className="modal-section-label">{copy.modalContext}</div>
-                <p className="modal-sheet-text">{project.context[lang]}</p>
+            {/* 5. Development & Engineering Decisions */}
+            <CaseSectionSheet
+              label={project.decisionTitle[lang] || copy.modalDecision}
+              text={project.decision[lang]}
+              bulletsLabel={
+                engHighlights
+                  ? lang === 'pt'
+                    ? 'ESCOLHAS & JUSTIFICATIVAS TÉCNICAS'
+                    : 'TECHNICAL CHOICES & TRADE-OFFS'
+                  : undefined
+              }
+              bullets={engHighlights}
+              accentColor={meta.colorVar}
+              highlight
+            />
+
+            {/* 6. Results & Evidences */}
+            <CaseSectionSheet
+              label={copy.modalResults}
+              text={project.results[lang]}
+              bulletsLabel={
+                evidences
+                  ? lang === 'pt'
+                    ? 'EVIDÊNCIAS & VALIDAÇÃO'
+                    : 'EVIDENCE & VALIDATION'
+                  : undefined
+              }
+              bullets={evidences}
+            />
+
+            {/* 7. Learnings (optional) */}
+            {learnings && learnings.length > 0 && (
+              <CaseSectionSheet
+                label={
+                  lang === 'pt'
+                    ? 'APRENDIZADOS & EVOLUÇÕES'
+                    : 'LEARNINGS & NEXT STEPS'
+                }
+                bullets={learnings}
+              />
+            )}
+
+            {/* 8. Stack & Technologies */}
+            <section className="case-stack-block">
+              <div className="modal-section-label">
+                {lang === 'pt'
+                  ? 'TECNOLOGIAS & STACK'
+                  : 'TECHNOLOGIES & STACK'}
               </div>
-              <div className="modal-sheet">
-                <div className="modal-section-label">{copy.modalResults}</div>
-                <p className="modal-sheet-text">{project.results[lang]}</p>
-              </div>
-            </div>
-
-            <div
-              className="modal-sheet modal-decision-sheet"
-              style={{ borderLeftColor: meta.colorVar }}
-            >
-              <div className="modal-section-label">{copy.modalDecision}</div>
-              <p className="modal-sheet-text" style={{ color: 'var(--text-primary)' }}>
-                {project.decision[lang]}
-              </p>
-            </div>
-
-            <StackPills items={project.stack} compact />
+              <StackPills items={project.stack} compact />
+            </section>
           </div>
         </div>
 
@@ -132,7 +200,7 @@ export function CaseModal({
               <a
                 href={project.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hw-btn hw-btn-primary hw-btn-sm"
                 style={{ background: meta.colorVar }}
               >
@@ -146,7 +214,7 @@ export function CaseModal({
                 key={link.url}
                 href={link.url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hw-btn hw-btn-secondary hw-btn-sm"
               >
                 <span>{link.label[lang]}</span>

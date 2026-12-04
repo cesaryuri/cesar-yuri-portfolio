@@ -43,6 +43,14 @@ export interface ProjectMedia {
   caption?: Record<Lang, string>;
 }
 
+export interface ProjectVideo {
+  src: string;
+  poster?: string;
+  title?: Record<Lang, string>;
+  caption?: Record<Lang, string>;
+  kind?: 'video' | 'embed';
+}
+
 export interface ProjectCartridge {
   id: string;
   code: string;
@@ -57,11 +65,18 @@ export interface ProjectCartridge {
   decisionTitle: Record<Lang, string>;
   decision: Record<Lang, string>;
   context: Record<Lang, string>;
+  problem?: Record<Lang, string>;
+  architectureNotes?: Record<Lang, string[]>;
+  engineeringHighlights?: Record<Lang, string[]>;
   results: Record<Lang, string>;
+  resultEvidences?: Record<Lang, string[]>;
+  learnings?: Record<Lang, string[]>;
   stack: string[];
   githubUrl?: string;
   externalLinks?: { label: Record<Lang, string>; url: string }[];
   media?: ProjectMedia;
+  gallery?: ProjectMedia[];
+  video?: ProjectVideo;
   diagram: Record<Lang, ArchDiagram>;
 }
 
