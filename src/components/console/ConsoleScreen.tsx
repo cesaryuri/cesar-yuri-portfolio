@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import {
   Lang,
-  MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
   SECRET_SYNTH_ID,
   UI_COPY,
 } from '../../data/portfolio';
+import { getCartridgePresentation } from '../../data/cartridgePresentation';
 import { LcdPalette, ScreenMode } from '../../hooks/useConsoleState';
 import { playCoinBeep } from '../../services/retroAudio';
 import { MarioLcdGame } from './MarioLcdGame';
@@ -45,7 +45,7 @@ export function ConsoleScreen({
   onJumpToTray,
   onUnlockMario,
 }: Props) {
-  const meta = project ? MODULES_META[project.module] : null;
+  const presentation = project ? getCartridgePresentation(project) : null;
   const copy = UI_COPY[lang];
   const [coinTaps, setCoinTaps] = useState(0);
   const [coinPopKey, setCoinPopKey] = useState(0);
@@ -121,26 +121,18 @@ export function ConsoleScreen({
             <>
               <div className="screen-header">
                 <span>
-                  {project.id === SECRET_MARIO_ID
-                    ? `${project.code} · 1-UP`
-                    : project.id === SECRET_SYNTH_ID
-                      ? `${project.code} · ♪ 8B`
-                      : project.isSecret
-                        ? `${project.code} · GOLD`
-                        : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
+                  {project.isSecret
+                    ? `${project.code} · ${
+                        project.id === SECRET_MARIO_ID || project.id === SECRET_SYNTH_ID
+                          ? presentation?.shortCode
+                          : 'GOLD'
+                      }`
+                    : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
                 </span>
                 <span>
                   {isBooting
                     ? 'BOOTING...'
-                    : `${
-                        project.id === SECRET_MARIO_ID
-                          ? 'RUN'
-                          : project.id === SECRET_SYNTH_ID
-                            ? 'SYNTH'
-                            : project.isSecret
-                              ? 'SYS'
-                              : meta?.code
-                      } · [A]`}
+                    : `${presentation?.screenActionCode} · [A]`}
                 </span>
               </div>
 

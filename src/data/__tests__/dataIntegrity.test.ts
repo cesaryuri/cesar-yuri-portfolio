@@ -9,6 +9,7 @@ import {
   SECRET_SYNTH_PROJECT,
   UI_COPY,
 } from '../portfolio';
+import { getCartridgePresentation } from '../cartridgePresentation';
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
@@ -90,5 +91,12 @@ describe('Portfolio data integrity', () => {
         }
       }
     }
+  });
+
+  it('resolves distinct cartridge presentation metadata for regular and secret cartridges', () => {
+    expect(getCartridgePresentation(PROJECTS[0]).ovalText).toBe('CY-16 PAK');
+    expect(getCartridgePresentation(SECRET_SHELL_PROJECT).shortCode).toBe('SYS');
+    expect(getCartridgePresentation(SECRET_MARIO_PROJECT).shortCode).toBe('1-UP');
+    expect(getCartridgePresentation(SECRET_SYNTH_PROJECT).shortCode).toBe('♪ 8B');
   });
 });

@@ -64,7 +64,9 @@ export function CartridgeBay({
 
   const filteredProjects =
     filter === 'secret'
-      ? unlockedSecrets
+      ? unlockedSecrets.length > 0
+        ? unlockedSecrets
+        : projects
       : filter === 'all'
         ? allWithSecrets
         : projects.filter((p) => p.module === filter);

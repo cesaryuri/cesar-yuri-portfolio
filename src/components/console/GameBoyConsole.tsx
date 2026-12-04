@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import {
   Lang,
-  MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
   SECRET_SYNTH_ID,
   UI_COPY,
 } from '../../data/portfolio';
+import { getCartridgePresentation } from '../../data/cartridgePresentation';
 import { useCardTilt3D } from '../../hooks/useCardTilt3D';
 import { useConsoleState } from '../../hooks/useConsoleState';
 import { KonamiToken } from '../../hooks/useKonamiCode';
@@ -68,7 +68,9 @@ export function GameBoyConsole({
 
   const { tiltStyle, onMouseMove, onMouseLeave } = useCardTilt3D(2);
 
-  const meta = displayedProject ? MODULES_META[displayedProject.module] : null;
+  const presentation = displayedProject
+    ? getCartridgePresentation(displayedProject)
+    : null;
   const copy = UI_COPY[lang];
   const currentIdx = displayedProject
     ? Math.max(
@@ -87,7 +89,7 @@ export function GameBoyConsole({
       >
         {/* Top Cartridge Slot — Click plugged cartridge to eject */}
         <div className="gb-top-cartridge-bay">
-          {displayedProject && meta ? (
+          {displayedProject && presentation ? (
             <button
               type="button"
               className={`gb-top-cartridge gb-top-cartridge-ejectable motion-${motion} ${
@@ -108,37 +110,14 @@ export function GameBoyConsole({
                   <span />
                   <span />
                 </div>
-                <span className="gb-top-oval">
-                  {displayedProject.id === SECRET_MARIO_ID
-                    ? '1-UP PAK'
-                    : displayedProject.id === SECRET_SYNTH_ID
-                      ? 'SYNTH PAK'
-                      : displayedProject.isSecret
-                        ? 'GOLD PAK'
-                        : 'CY-16 PAK'}
-                </span>
+                <span className="gb-top-oval">{presentation.ovalText}</span>
                 <span className="gb-top-code">{displayedProject.code}</span>
               </div>
               <div
                 className="gb-top-cart-sticker"
-                style={
-                  displayedProject.id === SECRET_MARIO_ID
-                    ? { background: '#b82c2c', color: '#ffffff' }
-                    : displayedProject.id === SECRET_SYNTH_ID
-                      ? { background: '#4b5a73', color: '#ffffff' }
-                      : displayedProject.isSecret
-                        ? { background: 'var(--mod-lab)', color: '#181816' }
-                        : { background: meta.colorVar }
-                }
+                style={presentation.pillStyle}
               >
-                {displayedProject.id === SECRET_MARIO_ID
-                  ? '1-UP'
-                  : displayedProject.id === SECRET_SYNTH_ID
-                    ? '♪ 8B'
-                    : displayedProject.isSecret
-                      ? 'SYS'
-                      : meta.code}{' '}
-                · {displayedProject.title[lang]}
+                {presentation.shortCode} · {displayedProject.title[lang]}
               </div>
             </button>
           ) : (

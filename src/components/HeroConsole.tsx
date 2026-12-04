@@ -1,12 +1,12 @@
 import { ArrowDown, ExternalLink, Github } from 'lucide-react';
 import {
   Lang,
-  MODULES_META,
   ProjectCartridge,
   SECRET_MARIO_ID,
   SECRET_SYNTH_ID,
   UI_COPY,
 } from '../data/portfolio';
+import { getCartridgePresentation } from '../data/cartridgePresentation';
 import { GameBoyConsole } from './console/GameBoyConsole';
 import { KonamiToken } from '../hooks/useKonamiCode';
 
@@ -36,7 +36,9 @@ export function HeroConsole({
   onUnlockSynth,
 }: Props) {
   const copy = UI_COPY[lang];
-  const activeMeta = activeProject ? MODULES_META[activeProject.module] : null;
+  const activePresentation = activeProject
+    ? getCartridgePresentation(activeProject)
+    : null;
 
   const jumpToTray = () => {
     document.getElementById('cartridge-tray')?.scrollIntoView({ behavior: 'smooth' });
@@ -56,41 +58,17 @@ export function HeroConsole({
             <p className="hero-bio">{copy.heroBio}</p>
 
             {/* Onboarding Prompt when empty, or Active Cartridge Summary once plugged */}
-            {activeProject && activeMeta ? (
+            {activeProject && activePresentation ? (
               <div
                 className="hero-active-pak"
-                style={{
-                  borderLeftColor:
-                    activeProject.id === SECRET_MARIO_ID
-                      ? '#dc4c4c'
-                      : activeProject.id === SECRET_SYNTH_ID
-                        ? '#6e7c92'
-                        : activeProject.isSecret
-                          ? 'var(--mod-lab)'
-                          : activeMeta.colorVar,
-                }}
+                style={{ borderLeftColor: activePresentation.borderColor }}
               >
                 <div className="hero-active-pak-top">
                   <span
                     className="mod-code-pill"
-                    style={
-                      activeProject.id === SECRET_MARIO_ID
-                        ? { background: '#b82c2c', color: '#ffffff' }
-                        : activeProject.id === SECRET_SYNTH_ID
-                          ? { background: '#4b5a73', color: '#ffffff' }
-                          : activeProject.isSecret
-                            ? { background: 'var(--mod-lab)', color: '#181816' }
-                            : { background: activeMeta.colorVar }
-                    }
+                    style={activePresentation.pillStyle}
                   >
-                    {activeProject.code} ·{' '}
-                    {activeProject.id === SECRET_MARIO_ID
-                      ? '1-UP'
-                      : activeProject.id === SECRET_SYNTH_ID
-                        ? '♪ 8B'
-                        : activeProject.isSecret
-                          ? 'SYS'
-                          : activeMeta.code}
+                    {activeProject.code} · {activePresentation.shortCode}
                   </span>
                   <span className="hero-active-pak-badge">
                     {activeProject.badge[lang]}
@@ -105,11 +83,7 @@ export function HeroConsole({
                     <button
                       type="button"
                       className="hw-btn hw-btn-primary hw-btn-sm"
-                      style={
-                        activeProject.isSecret
-                          ? { background: 'var(--mod-lab)', color: '#181816' }
-                          : { background: activeMeta.colorVar }
-                      }
+                      style={activePresentation.pillStyle}
                       onClick={() => onOpenCase(activeProject)}
                     >
                       <span>▶</span>
