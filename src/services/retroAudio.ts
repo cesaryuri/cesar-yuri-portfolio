@@ -33,8 +33,10 @@ export function resetAudioStateForTests(initialVolume = 1) {
   masterVolume = Math.min(2, Math.max(0, initialVolume));
 }
 
+const BASE_OUTPUT_BOOST = 1.25;
+
 function scaledGain(peak: number): number {
-  return peak * masterVolume;
+  return Math.min(0.55, peak * BASE_OUTPUT_BOOST * masterVolume);
 }
 
 function getAudioContext(): AudioContext | null {
@@ -107,19 +109,19 @@ function playTone(
 }
 
 export function playCoinBeep() {
-  playTone(987.77, 0, 0.07, 'square', 0.04); // B5
-  playTone(1318.51, 0.065, 0.16, 'square', 0.04); // E6
+  playTone(987.77, 0, 0.07, 'square', 0.12); // B5
+  playTone(1318.51, 0.065, 0.16, 'square', 0.12); // E6
 }
 
 export function playOneUpChime() {
   const notes = [659.25, 783.99, 1318.51, 1046.5, 1174.66, 1567.98];
   notes.forEach((f, idx) => {
-    playTone(f, idx * 0.075, 0.09, 'square', 0.042);
+    playTone(f, idx * 0.075, 0.09, 'square', 0.12);
   });
 }
 
 export function playJumpBeep() {
-  const effectivePeak = scaledGain(0.04);
+  const effectivePeak = scaledGain(0.12);
   if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -139,15 +141,15 @@ export function playJumpBeep() {
 }
 
 export function playGameOverBeep() {
-  playTone(392.0, 0, 0.11, 'square', 0.04);
-  playTone(349.23, 0.11, 0.11, 'square', 0.04);
-  playTone(261.63, 0.22, 0.22, 'triangle', 0.05);
+  playTone(392.0, 0, 0.11, 'square', 0.12);
+  playTone(349.23, 0.11, 0.11, 'square', 0.12);
+  playTone(261.63, 0.22, 0.22, 'triangle', 0.15);
 }
 
 export type SynthWave = 'square' | 'triangle' | 'sawtooth';
 
 export function playSynthNote(freq: number, wave: SynthWave = 'square') {
-  playTone(freq, 0, 0.24, wave, wave === 'triangle' ? 0.075 : 0.042);
+  playTone(freq, 0, 0.24, wave, wave === 'triangle' ? 0.16 : 0.1);
 }
 
 export function startSynthNote(
@@ -156,7 +158,7 @@ export function startSynthNote(
   wave: SynthWave = 'square'
 ) {
   if (activeSynthVoices.has(noteId)) return;
-  const effectivePeak = scaledGain(wave === 'triangle' ? 0.068 : 0.036);
+  const effectivePeak = scaledGain(wave === 'triangle' ? 0.14 : 0.085);
   if (effectivePeak <= 0.0001) return;
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -210,7 +212,7 @@ export function stopAllSynthNotes() {
 export function playSynthUnlockChord() {
   const chord = [523.25, 659.25, 783.99, 1046.5];
   chord.forEach((f, idx) => {
-    playTone(f, idx * 0.065, 0.22, 'triangle', 0.065);
+    playTone(f, idx * 0.065, 0.22, 'triangle', 0.15);
   });
 }
 
@@ -227,14 +229,14 @@ export function playSecretChime(wave: SynthWave = 'square') {
     { f: 1046.5, d: 0.32 },
   ];
   notes.forEach((n, idx) => {
-    playTone(n.f, idx * 0.09, n.d, wave, 0.048);
+    playTone(n.f, idx * 0.09, n.d, wave, 0.12);
   });
 }
 
 export function playArpeggio(wave: SynthWave = 'square') {
   const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25];
   notes.forEach((f, idx) => {
-    playTone(f, idx * 0.07, 0.11, wave, 0.042);
+    playTone(f, idx * 0.07, 0.11, wave, 0.11);
   });
 }
 
@@ -312,64 +314,64 @@ function playFilteredNoise(
 export function playCartridgeInsert() {
   // Signature physical "shhhk... CLACK-CLACK!" (~290ms):
   // 1) Warm ABS rail glide -> 2) First pin-guide CLACK (140ms) -> 3) Deeper latch CLACK! (215ms)
-  playFilteredNoise(0, 0.135, 880, 1.15, 0.075);
+  playFilteredNoise(0, 0.135, 880, 1.15, 0.11);
 
   // CLACK #1 (pin guide contact)
-  playFilteredNoise(0.14, 0.014, 2100, 2.1, 0.125);
-  playSweep(480, 185, 0.14, 0.028, 'triangle', 0.085);
-  playSweep(145, 62, 0.14, 0.038, 'sine', 0.12);
+  playFilteredNoise(0.14, 0.014, 2100, 2.1, 0.17);
+  playSweep(480, 185, 0.14, 0.028, 'triangle', 0.12);
+  playSweep(145, 62, 0.14, 0.038, 'sine', 0.16);
 
   // CLACK #2 (firm bottom latch lock-in, 75ms later)
-  playFilteredNoise(0.215, 0.018, 1850, 1.85, 0.15);
-  playSweep(420, 150, 0.215, 0.034, 'triangle', 0.095);
-  playSweep(115, 38, 0.215, 0.072, 'sine', 0.175);
+  playFilteredNoise(0.215, 0.018, 1850, 1.85, 0.21);
+  playSweep(420, 150, 0.215, 0.034, 'triangle', 0.13);
+  playSweep(115, 38, 0.215, 0.072, 'sine', 0.24);
 }
 
 export function playCartridgeEject() {
   // Deeper pin connector release + warm plastic rail pull-out (~210ms)
-  playFilteredNoise(0, 0.02, 1850, 2.0, 0.105);
-  playSweep(135, 68, 0, 0.048, 'sine', 0.115);
-  playFilteredNoise(0.046, 0.16, 980, 1.2, 0.072);
+  playFilteredNoise(0, 0.02, 1850, 2.0, 0.15);
+  playSweep(135, 68, 0, 0.048, 'sine', 0.16);
+  playFilteredNoise(0.046, 0.16, 980, 1.2, 0.11);
 }
 
 export function playPowerOn() {
   // Mechanical switch click + classic DMG-01 "ba-DING!" boot chime
-  playSweep(1100, 620, 0, 0.018, 'triangle', 0.028);
-  playTone(987.77, 0.065, 0.075, 'square', 0.028); // B5
-  playTone(1975.53, 0.135, 0.26, 'square', 0.026); // B6
+  playSweep(1100, 620, 0, 0.018, 'triangle', 0.11);
+  playTone(987.77, 0.065, 0.075, 'square', 0.12); // B5
+  playTone(1975.53, 0.135, 0.26, 'square', 0.11); // B6
 }
 
 export function playPowerOff() {
   // Mechanical switch click + soft power-down thump
-  playSweep(900, 480, 0, 0.018, 'triangle', 0.025);
-  playSweep(190, 62, 0.02, 0.085, 'triangle', 0.042);
+  playSweep(900, 480, 0, 0.018, 'triangle', 0.1);
+  playSweep(190, 62, 0.02, 0.085, 'triangle', 0.14);
 }
 
 export function playPaletteToggle() {
   // Tiny tactile mini-switch click
-  playSweep(1350, 760, 0, 0.02, 'triangle', 0.025);
+  playSweep(1350, 760, 0, 0.02, 'triangle', 0.095);
 }
 
 export function playDpadClick() {
   // Clear, neutral mechanical rubber-dome D-Pad click
-  playFilteredNoise(0, 0.012, 1900, 1.8, 0.055);
-  playSweep(290, 145, 0, 0.028, 'triangle', 0.068);
+  playFilteredNoise(0, 0.012, 1900, 1.8, 0.14);
+  playSweep(290, 145, 0, 0.028, 'triangle', 0.16);
 }
 
 export function playButtonA() {
   // Crisp Game Boy confirm blip
-  playTone(659.25, 0, 0.032, 'square', 0.022);
-  playTone(880.0, 0.03, 0.06, 'square', 0.022);
+  playTone(659.25, 0, 0.032, 'square', 0.095);
+  playTone(880.0, 0.03, 0.06, 'square', 0.095);
 }
 
 export function playButtonB() {
   // Soft back/cancel blip
-  playTone(523.25, 0, 0.03, 'triangle', 0.03);
-  playTone(349.23, 0.028, 0.05, 'triangle', 0.028);
+  playTone(523.25, 0, 0.03, 'triangle', 0.11);
+  playTone(349.23, 0.028, 0.05, 'triangle', 0.1);
 }
 
 export function playMetaButton() {
   // Neutral matte silicone rubber pill click (same whether console is ON or OFF)
-  playFilteredNoise(0, 0.012, 1600, 1.9, 0.045);
-  playSweep(220, 130, 0, 0.026, 'triangle', 0.052);
+  playFilteredNoise(0, 0.012, 1600, 1.9, 0.12);
+  playSweep(220, 130, 0, 0.026, 'triangle', 0.14);
 }
