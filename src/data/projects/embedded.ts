@@ -219,6 +219,17 @@ export const EMBEDDED_PROJECTS: ProjectCartridge[] = [
         },
       },
       {
+        src: '/projects/lifi/app-chat.png',
+        alt: {
+          pt: 'Tela principal de chat do aplicativo LiChat em Flutter',
+          en: 'Main chat screen of the LiChat Flutter app',
+        },
+        caption: {
+          pt: 'Tela principal do app LiChat em Flutter (modo TX), preparada para envio offline de mensagens de texto, emojis e arquivos pelo enlace óptico.',
+          en: 'Main screen of the LiChat Flutter app (TX mode), ready for offline text, emoji, and file transmission over the optical link.',
+        },
+      },
+      {
         src: '/projects/lifi/app-diagnostic.png',
         alt: {
           pt: 'Tela de diagnóstico Li-Fi do aplicativo LiChat em Flutter',
