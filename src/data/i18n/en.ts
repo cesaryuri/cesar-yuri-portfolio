@@ -132,7 +132,7 @@ export const EN_COPY: UiCopy = {
           title: 'Java Web with Spring Boot Program',
           desc: 'Training in web application development with Java and Spring Boot.',
           tags: ['Java', 'Spring Boot'],
-          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/572c6dbe-ebdb-4d24-8409-29a205dc916e?lang',
+          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/572c6dbe-ebdb-4d24-8409-29a205dc916e',
         },
         {
           tag: 'VIRTUS · JUN 2024',
@@ -146,7 +146,7 @@ export const EN_COPY: UiCopy = {
           title: 'Introduction to Programming, ONE T6',
           desc: 'Training program in the Oracle Next Education track, delivered in partnership with Alura.',
           tags: ['Oracle Next Education', 'Alura'],
-          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa?lang',
+          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa',
         },
         {
           tag: 'ROCKETSEAT · FEB 2024',
@@ -158,7 +158,7 @@ export const EN_COPY: UiCopy = {
       ],
     },
   ],
-  labKicker: '// 04. EXPANSION PAKS & OFF-DUTY',
+  labKicker: '// 03. EXPANSION PAKS & OFF-DUTY',
   labTitle: 'Workbench & Interests',
   labs: [
     {

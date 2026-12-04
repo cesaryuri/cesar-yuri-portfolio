@@ -132,7 +132,7 @@ export const PT_COPY: UiCopy = {
           title: 'Formação Java Web com Spring Boot',
           desc: 'Formação em desenvolvimento de aplicações web com Java e Spring Boot.',
           tags: ['Java', 'Spring Boot'],
-          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/572c6dbe-ebdb-4d24-8409-29a205dc916e?lang',
+          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/572c6dbe-ebdb-4d24-8409-29a205dc916e',
         },
         {
           tag: 'VIRTUS · JUN 2024',
@@ -146,7 +146,7 @@ export const PT_COPY: UiCopy = {
           title: 'Formação Iniciante em Programação, ONE T6',
           desc: 'Formação da trilha Oracle Next Education, realizada em parceria com a Alura.',
           tags: ['Oracle Next Education', 'Alura'],
-          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa?lang',
+          credentialUrl: 'https://cursos.alura.com.br/degree/certificate/de8fb7bc-6cee-4c66-93f1-f3150b0114fa',
         },
         {
           tag: 'ROCKETSEAT · FEV 2024',
@@ -158,7 +158,7 @@ export const PT_COPY: UiCopy = {
       ],
     },
   ],
-  labKicker: '// 04. EXPANSION PAKS & FORA DO CÓDIGO',
+  labKicker: '// 03. EXPANSION PAKS & FORA DO CÓDIGO',
   labTitle: 'Bancada & Referências',
   labs: [
     {
