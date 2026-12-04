@@ -121,14 +121,26 @@ export function ConsoleScreen({
             <>
               <div className="screen-header">
                 <span>
-                  {project.isSecret
-                    ? `${project.code} · GOLD`
-                    : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
+                  {project.id === SECRET_MARIO_ID
+                    ? `${project.code} · 1-UP`
+                    : project.id === SECRET_SYNTH_ID
+                      ? `${project.code} · ♪ 8B`
+                      : project.isSecret
+                        ? `${project.code} · GOLD`
+                        : `${project.code} · ${projectIndex + 1}/${totalProjects}`}
                 </span>
                 <span>
                   {isBooting
                     ? 'BOOTING...'
-                    : `${project.isSecret ? 'SYS' : meta?.code} · [A]`}
+                    : `${
+                        project.id === SECRET_MARIO_ID
+                          ? 'RUN'
+                          : project.id === SECRET_SYNTH_ID
+                            ? 'SYNTH'
+                            : project.isSecret
+                              ? 'SYS'
+                              : meta?.code
+                      } · [A]`}
                 </span>
               </div>
 

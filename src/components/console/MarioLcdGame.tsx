@@ -118,18 +118,12 @@ export function MarioLcdGame({ lang, lcdPalette, jumpSignal }: Props) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [triggerAction]);
 
-  // Main 60fps Pixel Canvas Loop
+  // Delta-time normalized Pixel Canvas Loop (runs rAF only while playing; draws once when idle)
   useEffect(() => {
     let rafId = 0;
+    let lastTime = performance.now();
 
-    const tick = () => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (!canvas || !ctx) {
-        rafId = window.requestAnimationFrame(tick);
-        return;
-      }
-
+    const drawFrame = (ctx: CanvasRenderingContext2D) => {
       const s = stateRef.current;
       const isDmg = paletteRef.current === 'dmg';
 
@@ -160,75 +154,6 @@ export function MarioLcdGame({ lang, lcdPalette, jumpSignal }: Props) {
             face: '#f2c89b',
             text: '#f4f3ee',
           };
-
-      if (phaseRef.current === 'playing') {
-        s.frame += 1;
-        s.speed = Math.min(4.1, 2.35 + s.score * 0.012);
-
-        // Physics
-        s.vy += 0.36;
-        s.py += s.vy;
-        if (s.py >= GROUND_Y - PLAYER_H) {
-          s.py = GROUND_Y - PLAYER_H;
-          s.vy = 0;
-          s.onGround = true;
-        }
-
-        // Spawn pipes + coins
-        s.nextPipeIn -= 1;
-        if (s.nextPipeIn <= 0) {
-          const h = 18 + Math.floor(Math.random() * 18);
-          s.pipes.push({ x: CANVAS_W + 10, w: 18, h, passed: false });
-          if (Math.random() > 0.35) {
-            s.coins.push({
-              x: CANVAS_W + 19,
-              y: GROUND_Y - h - 22,
-              collected: false,
-            });
-          }
-          s.nextPipeIn = Math.max(46, Math.floor(72 - s.speed * 5 + Math.random() * 28));
-        }
-
-        // Move pipes & check collision
-        for (const p of s.pipes) {
-          p.x -= s.speed;
-          if (!p.passed && p.x + p.w < PLAYER_X) {
-            p.passed = true;
-            s.score += 1;
-            setScore(s.score);
-          }
-
-          const hitX = PLAYER_X + 2 < p.x + p.w - 2 && PLAYER_X + PLAYER_W - 2 > p.x + 2;
-          const hitY = s.py + PLAYER_H - 2 > GROUND_Y - p.h;
-          if (hitX && hitY) {
-            phaseRef.current = 'over';
-            setPhase('over');
-            playGameOverBeep();
-            if (s.score > hiScoreRef.current) {
-              hiScoreRef.current = s.score;
-              setHiScore(s.score);
-              defaultStorage.setItem(HI_SCORE_KEY, String(s.score));
-            }
-          }
-        }
-        s.pipes = s.pipes.filter((p) => p.x + p.w > -10);
-
-        // Move coins & check pickup
-        for (const c of s.coins) {
-          c.x -= s.speed;
-          if (!c.collected) {
-            const dx = Math.abs(PLAYER_X + PLAYER_W / 2 - c.x);
-            const dy = Math.abs(s.py + PLAYER_H / 2 - c.y);
-            if (dx < 11 && dy < 12) {
-              c.collected = true;
-              s.score += 5;
-              setScore(s.score);
-              playCoinBeep();
-            }
-          }
-        }
-        s.coins = s.coins.filter((c) => !c.collected && c.x > -10);
-      }
 
       // Draw sky
       ctx.fillStyle = colors.sky;
@@ -287,13 +212,109 @@ export function MarioLcdGame({ lang, lcdPalette, jumpSignal }: Props) {
       ctx.fillStyle = colors.cap;
       ctx.fillRect(PLAYER_X + (runLeg ? 1 : 3), py + 13, 4, 3);
       ctx.fillRect(PLAYER_X + (runLeg ? 9 : 7), py + 13, 4, 3);
+    };
 
-      rafId = window.requestAnimationFrame(tick);
+    const canvas = canvasRef.current;
+    const initialCtx = canvas?.getContext('2d');
+    if (initialCtx) {
+      drawFrame(initialCtx);
+    }
+
+    if (phase !== 'playing') return;
+
+    const tick = (now: number) => {
+      const ctx = canvasRef.current?.getContext('2d');
+      if (!ctx) return;
+
+      // Normalize to 60fps step so 120Hz/144Hz displays play at identical speed
+      const dt = Math.min(2.5, Math.max(0.25, (now - lastTime) / (1000 / 60)));
+      lastTime = now;
+
+      const s = stateRef.current;
+      if (phaseRef.current === 'playing') {
+        s.frame += dt;
+        s.speed = Math.min(4.1, 2.35 + s.score * 0.012);
+
+        // Physics
+        s.vy += 0.36 * dt;
+        s.py += s.vy * dt;
+        if (s.py >= GROUND_Y - PLAYER_H) {
+          s.py = GROUND_Y - PLAYER_H;
+          s.vy = 0;
+          s.onGround = true;
+        }
+
+        // Spawn pipes + coins
+        s.nextPipeIn -= dt;
+        if (s.nextPipeIn <= 0) {
+          const h = 18 + Math.floor(Math.random() * 18);
+          s.pipes.push({ x: CANVAS_W + 10, w: 18, h, passed: false });
+          if (Math.random() > 0.35) {
+            s.coins.push({
+              x: CANVAS_W + 19,
+              y: GROUND_Y - h - 22,
+              collected: false,
+            });
+          }
+          s.nextPipeIn = Math.max(46, Math.floor(72 - s.speed * 5 + Math.random() * 28));
+        }
+
+        // Move pipes & check collision
+        let crashed = false;
+        for (const p of s.pipes) {
+          p.x -= s.speed * dt;
+          if (!p.passed && p.x + p.w < PLAYER_X) {
+            p.passed = true;
+            s.score += 1;
+            setScore(s.score);
+          }
+
+          const hitX = PLAYER_X + 2 < p.x + p.w - 2 && PLAYER_X + PLAYER_W - 2 > p.x + 2;
+          const hitY = s.py + PLAYER_H - 2 > GROUND_Y - p.h;
+          if (hitX && hitY) {
+            crashed = true;
+            phaseRef.current = 'over';
+            setPhase('over');
+            playGameOverBeep();
+            if (s.score > hiScoreRef.current) {
+              hiScoreRef.current = s.score;
+              setHiScore(s.score);
+              defaultStorage.setItem(HI_SCORE_KEY, String(s.score));
+            }
+            break;
+          }
+        }
+        s.pipes = s.pipes.filter((p) => p.x + p.w > -10);
+
+        // Move coins & check pickup (skip if crashed on this frame)
+        if (!crashed) {
+          for (const c of s.coins) {
+            c.x -= s.speed * dt;
+            if (!c.collected) {
+              const dx = Math.abs(PLAYER_X + PLAYER_W / 2 - c.x);
+              const dy = Math.abs(s.py + PLAYER_H / 2 - c.y);
+              if (dx < 11 && dy < 12) {
+                c.collected = true;
+                s.score += 5;
+                setScore(s.score);
+                playCoinBeep();
+              }
+            }
+          }
+          s.coins = s.coins.filter((c) => !c.collected && c.x > -10);
+        }
+      }
+
+      drawFrame(ctx);
+
+      if (phaseRef.current === 'playing') {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, []);
+  }, [phase, lcdPalette]);
 
   return (
     <div

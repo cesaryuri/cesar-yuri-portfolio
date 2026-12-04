@@ -64,7 +64,12 @@ export function useConsoleState({
       return;
     }
 
-    if (displayedProject && activeProject.id === displayedProject.id) return;
+    if (displayedProject && activeProject.id === displayedProject.id) {
+      if (activeProject !== displayedProject) {
+        setDisplayedProject(activeProject);
+      }
+      return;
+    }
 
     clearTimers();
     const powered = isPoweredOnRef.current;
@@ -112,22 +117,20 @@ export function useConsoleState({
 
   const togglePower = useCallback(() => {
     clearTimers();
-    setIsPoweredOn((prev) => {
-      const next = !prev;
-      if (next) {
-        playPowerOn();
-      } else {
-        playPowerOff();
-      }
-      if (next && activeProject) {
-        setIsBooting(true);
-        const t = window.setTimeout(() => setIsBooting(false), 480);
-        timersRef.current.push(t);
-      } else {
-        setIsBooting(false);
-      }
-      return next;
-    });
+    const next = !isPoweredOnRef.current;
+    setIsPoweredOn(next);
+    if (next) {
+      playPowerOn();
+    } else {
+      playPowerOff();
+    }
+    if (next && activeProject) {
+      setIsBooting(true);
+      const t = window.setTimeout(() => setIsBooting(false), 480);
+      timersRef.current.push(t);
+    } else {
+      setIsBooting(false);
+    }
   }, [activeProject]);
 
   const toggleLcdPalette = useCallback(() => {

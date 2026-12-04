@@ -12,9 +12,13 @@ export function usePageNavigation() {
   const [activePage, setActivePage] = useState<PageId>(() => parseHashToPage());
 
   useEffect(() => {
-    const onHashChange = () => setActivePage(parseHashToPage());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const syncFromUrl = () => setActivePage(parseHashToPage());
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   const goToPage = useCallback((page: PageId) => {
