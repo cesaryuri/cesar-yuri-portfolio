@@ -59,10 +59,13 @@ export function App() {
     onCloseCaseModal: handleCloseCaseModal,
   });
 
-  // Single source of truth for modal body scroll lock
+  // Single source of truth for modal scroll lock (both html & body prevent background scroll)
   useEffect(() => {
-    document.body.style.overflow = modalProject || isShellOpen ? 'hidden' : '';
+    const locked = Boolean(modalProject || isShellOpen);
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+    document.body.style.overflow = locked ? 'hidden' : '';
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [modalProject, isShellOpen]);

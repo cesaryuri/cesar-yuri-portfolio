@@ -8,6 +8,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
 }
 
 /* 3-Layer Hardware Frame: Shell outer frame + fixed header/footer + inner scroll */
@@ -53,6 +54,7 @@
 .modal-scroll-area {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-chassis);
   scrollbar-width: thin;
   scrollbar-color: var(--border-hard) var(--bg-recessed);
@@ -462,6 +464,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
 }
 
 .lightbox-window {
