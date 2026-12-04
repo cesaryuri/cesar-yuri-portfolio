@@ -52,11 +52,13 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     },
     resultEvidences: {
       pt: [
-        'Artigo científico publicado nos anais do SBES (SBC) documentando o desenvolvimento do sistema.',
+        'Dois artigos científicos publicados nos anais do SBES (SBC) — mapeamento de requisitos e apresentação da ferramenta.',
+        'Sistema web publicado em produção (lgpd-checklist.cin.ufpe.br) com vídeo demonstrativo arquivado no Zenodo.',
         'Suíte automatizada unificada (npm run test:all) cobrindo testes de unidade, integração E2E e regras arquiteturais.',
       ],
       en: [
-        'Peer-reviewed paper published in SBES (SBC) proceedings documenting the system.',
+        'Two peer-reviewed papers published in SBES (SBC) proceedings — requirements mapping and tool paper.',
+        'Live web system hosted in production (lgpd-checklist.cin.ufpe.br) with demonstration video archived on Zenodo.',
         'Unified automated test suite (npm run test:all) covering unit, E2E integration, and architectural rules.',
       ],
     },
@@ -64,10 +66,38 @@ export const BACKEND_PROJECTS: ProjectCartridge[] = [
     githubUrl: 'https://github.com/cesaryuri/LGPD-checklist-api',
     externalLinks: [
       {
-        label: { pt: 'ARTIGO PUBLICADO', en: 'PUBLISHED PAPER' },
+        label: { pt: 'SISTEMA WEB', en: 'LIVE WEB APP' },
+        url: 'https://lgpd-checklist.cin.ufpe.br',
+      },
+      {
+        label: { pt: 'FRONTEND', en: 'FRONTEND' },
+        url: 'https://github.com/cesaryuri/LGPD-checklist-frontend',
+      },
+      {
+        label: { pt: 'ARTIGO SBES · FERRAMENTA', en: 'SBES TOOL PAPER' },
+        url: 'https://sol.sbc.org.br/index.php/sbes/article/view/47269',
+      },
+      {
+        label: { pt: 'ARTIGO SBES · REQUISITOS', en: 'SBES REQUIREMENTS PAPER' },
         url: 'https://sol.sbc.org.br/index.php/sbes/article/view/30416',
       },
+      {
+        label: { pt: 'VÍDEO · ZENODO', en: 'VIDEO · ZENODO' },
+        url: 'https://zenodo.org/records/20368220?preview_file=Arquivo-Checklist-IoMT-Demonstrac%CC%A7a%CC%83o.mp4',
+      },
     ],
+    video: {
+      src: 'https://zenodo.org/records/20368220/files/Arquivo-Checklist-IoMT-Demonstrac%CC%A7a%CC%83o.mp4',
+      kind: 'video',
+      title: {
+        pt: 'Demonstração do sistema LGPD Checklist (IoMT)',
+        en: 'LGPD Checklist (IoMT) System Demonstration',
+      },
+      caption: {
+        pt: 'Vídeo demonstrativo do sistema em funcionamento (hospedado no Zenodo, carregado sob demanda).',
+        en: 'Demonstration video of the live system (hosted on Zenodo, loaded on demand).',
+      },
+    },
     diagram: {
       pt: {
         input: { label: 'HTTP / Auth JWT', sub: 'Rotas REST' },

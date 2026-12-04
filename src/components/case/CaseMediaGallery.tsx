@@ -230,6 +230,8 @@ export function CaseMediaGallery({
                 poster={video.poster}
                 controls
                 autoPlay
+                playsInline
+                preload="metadata"
                 className="media-video-player"
               />
             )}
