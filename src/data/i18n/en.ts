@@ -4,8 +4,8 @@ export const EN_COPY: UiCopy = {
   status: 'OPEN TO INTERNSHIPS · JR',
   nav: {
     home: '01. CONSOLE',
-    engineering: '02. ENGINEERING & LOG',
-    lab: '03. WORKBENCH',
+    engineering: '02. EXPERIENCE & STACK',
+    lab: '03. ABOUT & BENCH',
     contact: '04. CONTACT',
   },
   heroTag: 'COMPUTER ENGINEERING · AI · SOFTWARE & IoT',

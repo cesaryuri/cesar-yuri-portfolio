@@ -15,16 +15,16 @@ interface Props {
 
 const PILL_LABELS: Record<Lang, Record<PageId, string>> = {
   pt: {
-    home: 'Console',
-    engineering: 'Engenharia',
-    lab: 'Bancada',
-    contact: 'Contato',
+    home: 'CONSOLE',
+    engineering: 'TRAJETÓRIA & STACK',
+    lab: 'SOBRE & BANCADA',
+    contact: 'CONTATO',
   },
   en: {
-    home: 'Console',
-    engineering: 'Engineering',
-    lab: 'Workbench',
-    contact: 'Contact',
+    home: 'CONSOLE',
+    engineering: 'EXPERIENCE & STACK',
+    lab: 'ABOUT & BENCH',
+    contact: 'CONTACT',
   },
 };
 

@@ -4,8 +4,8 @@ export const PT_COPY: UiCopy = {
   status: 'DISPONÍVEL · ESTÁGIO / JR',
   nav: {
     home: '01. CONSOLE',
-    engineering: '02. ENGENHARIA & LOG',
-    lab: '03. BANCADA',
+    engineering: '02. TRAJETÓRIA & STACK',
+    lab: '03. SOBRE & BANCADA',
     contact: '04. CONTATO',
   },
   heroTag: 'ENGENHARIA DA COMPUTAÇÃO · IA · SOFTWARE & IoT',
