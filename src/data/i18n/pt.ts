@@ -4,7 +4,7 @@ export const PT_COPY: UiCopy = {
   status: 'DISPONÍVEL · ESTÁGIO / JR',
   nav: {
     home: '01. CONSOLE',
-    engineering: '02. BASE & TRAJETÓRIA',
+    engineering: '02. ENGENHARIA & LOG',
     lab: '03. BANCADA',
     contact: '04. CONTATO',
   },
@@ -28,7 +28,7 @@ export const PT_COPY: UiCopy = {
   paginationPrev: 'ANTERIOR',
   paginationNext: 'PRÓXIMO',
   paginationBank: 'BANCO',
-  patchbayKicker: '// 02. HARDWARE PATCHBAY',
+  patchbayKicker: '// 02.1 HARDWARE PATCHBAY',
   patchbayTitle: 'Princípios & Stack',
   viewModuleProjects: 'Ver projetos',
   principles: [
@@ -48,7 +48,7 @@ export const PT_COPY: UiCopy = {
       desc: 'Divido sistemas em partes bem definidas, testáveis e fáceis de evoluir sem comprometer o conjunto.',
     },
   ],
-  questKicker: '// 03. EEPROM // QUEST LOG 16-BIT',
+  questKicker: '// 02.2 EEPROM // QUEST LOG 16-BIT',
   questTitle: 'Trajetória & Marcos',
   credentialLinkLabel: 'VER CREDENCIAL',
   quests: [

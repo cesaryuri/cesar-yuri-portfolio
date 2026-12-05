@@ -28,7 +28,7 @@ export const EN_COPY: UiCopy = {
   paginationPrev: 'PREVIOUS',
   paginationNext: 'NEXT',
   paginationBank: 'BANK',
-  patchbayKicker: '// 02. HARDWARE PATCHBAY',
+  patchbayKicker: '// 02.1 HARDWARE PATCHBAY',
   patchbayTitle: 'Principles & Stack',
   viewModuleProjects: 'View projects',
   principles: [
@@ -48,7 +48,7 @@ export const EN_COPY: UiCopy = {
       desc: 'I divide systems into well-defined, testable parts that can evolve without compromising the whole.',
     },
   ],
-  questKicker: '// 03. EEPROM // 16-BIT QUEST LOG',
+  questKicker: '// 02.2 EEPROM // 16-BIT QUEST LOG',
   questTitle: 'Timeline & Milestones',
   credentialLinkLabel: 'VIEW CREDENTIAL',
   quests: [
