@@ -89,7 +89,7 @@ export function GameBoyConsole({
     : 0;
 
   return (
-    <div className="gb-stage">
+    <div id="gameboy-console" className="gb-stage">
       <div
         className="gb-unit-3d"
         style={tiltStyle}

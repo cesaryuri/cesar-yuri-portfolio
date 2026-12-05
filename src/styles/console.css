@@ -1082,6 +1082,10 @@
     grid-template-columns: 1fr;
   }
 
+  .gb-stage {
+    scroll-margin-top: 96px;
+  }
+
   .gb-unit-3d {
     transform: none;
   }

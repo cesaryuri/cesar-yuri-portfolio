@@ -88,6 +88,13 @@ export function CartridgeBay({
 
   const selectAndScroll = (id: string) => {
     onSelectProject(id);
+    if (window.innerWidth <= 980) {
+      const consoleEl = document.getElementById('gameboy-console');
+      if (consoleEl) {
+        consoleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     if (window.scrollY > 220) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
