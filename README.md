@@ -8,7 +8,7 @@ Portfólio pessoal e técnico desenvolvido em **React, TypeScript e Vite**, cons
 
 - **Console Game Boy 3D Interativo:** carcaça em CSS 3D com cartucho físico plugado no topo que acompanha o movimento do console, animação de `eject → boot → insert`, D-Pad clicável (com suporte às setas do teclado), botões `A / B`, `SELECT` (cicla módulos), `START` (vai para a bandeja) e duas chaves físicas (`ON/OFF` com standby/BIOS boot e `16B/DMG` alternando para o LCD verde clássico DMG-01).
 - **Bandeja de Cartuchos 3D Paginada:** cartuchos com silhueta de Game Boy Pak (recorte diagonal no canto superior direito, ranhuras de grip, baixo-relevo oval `CY-16 PAK`, 10 pinos dourados) e perspectiva 3D suave seguindo o mouse (`useCardTilt3D`), exibidos em bancos de 3 cartuchos por página.
-- **Roteiro em 4 Telas Paginadas:** `01. Console & Cartuchos`, `02. Base & Log` (`Hardware Patchbay` + `Quest Log 16-bit`), `03. Bancada` (`Expansion Paks` + `Off-Duty`) e `04. Contato` (`I/O Ports` com cópia rápida de e-mail).
+- **Roteiro em 4 Telas Paginadas:** `01. Console`, `02. Trajetória & Stack` (`Hardware Patchbay` + `Quest Log 16-bit`), `03. Sobre & Bancada` (`Expansion Paks` + `Off-Duty`) e `04. Contato` (`I/O Ports` com cópia rápida de e-mail).
 - **Modal de Case Técnico:** detalhamento de contexto, decisão de engenharia, resultados, fluxograma de arquitetura e navegação sequencial (`Anterior / Próximo`).
 - **Bilíngue & Dual Theme:** switch tátil `PT | EN` e alternância entre **Light Mode ("Warm Hardware")** e **Dark Mode ("Matte Retro-Hardware")** persistidos via adaptador de storage.
 
@@ -29,13 +29,11 @@ O código foi estruturado para evitar arquivos monolíticos e facilitar manuten�
 
 ```text
 cesar-yuri-portfolio/
-├── docs/
-│   ├── dossie_identidade_cesar.md        # Consolidação de identidade e projetos
-│   ├── direcao_criativa_e_arquitetura.md # Blueprint visual e tokens
-│   └── ROADMAP.md                        # Frentes de evolução do projeto
+├── public/                               # Favicon, OG cards, CV e imagens dos projetos
 ├── src/
 │   ├── components/
-│   │   ├── console/                      # GameBoyConsole, ConsoleScreen, ConsoleControls
+│   │   ├── case/                         # CaseHeaderSheet, CaseMediaGallery, CaseSectionSheet
+│   │   ├── console/                      # GameBoyConsole, ConsoleScreen, ConsoleControls, MarioLcdGame, SynthLcdApp
 │   │   ├── ui/                           # RockerSwitch, SectionHeader, StackPills, Paginations
 │   │   ├── ArchDiagramView.tsx
 │   │   ├── Cartridge3D.tsx
@@ -46,22 +44,26 @@ cesar-yuri-portfolio/
 │   │   ├── IoPortsFooter.tsx
 │   │   ├── PatchbaySection.tsx
 │   │   ├── QuestLogSection.tsx
+│   │   ├── SecretCartridge3D.tsx
+│   │   ├── ShellModal.tsx
 │   │   └── TopBar.tsx
 │   ├── data/
 │   │   ├── i18n/                         # Traduções PT e EN
-│   │   ├── projects/                     # Cartuchos separados por módulo (ai, backend, embedded)
+│   │   ├── projects/                     # Cartuchos separados por módulo (ai, backend, embedded, secret)
+│   │   ├── cartridgePresentation.ts      # Apresentação visual dos cartuchos
 │   │   ├── modules.ts                    # Metadados e stacks dos 3 módulos
 │   │   └── portfolio.ts                  # Barrel de exportação
-│   ├── hooks/                            # usePreferences, usePageNavigation, useCardTilt3D, useConsoleState
-│   ├── services/                         # storage.ts (StorageAdapter)
-│   ├── styles/                           # tokens, base, topbar, console, cartridge, sections, modal
+│   ├── hooks/                            # usePreferences, usePageNavigation, useCardTilt3D, useConsoleState, useSecrets
+│   ├── services/                         # storage.ts, retroAudio.ts, shellCommands.ts
+│   ├── styles/                           # tokens, base, topbar, console, cartridge, sections, modal, shell
 │   ├── types/                            # Contratos TypeScript de domínio
 │   ├── App.tsx
 │   └── main.tsx
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts
+├── vite.config.ts
+└── vitest.config.ts
 ```
 
 ---
@@ -89,8 +91,9 @@ npm run dev
 ```
 Acesse no navegador: `http://localhost:5173`
 
-### 4. Gerar e testar o build de produção
+### 4. Rodar testes e build de produção
 ```bash
+npm run test:run
 npm run build
 npm run preview
 ```
