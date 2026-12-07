@@ -15,6 +15,7 @@ import {
 import { useKonamiCode } from './useKonamiCode';
 import { defaultStorage } from '../services/storage';
 import {
+  playButtonB,
   playOneUpChime,
   playSecretChime,
   playSynthUnlockChord,
@@ -97,6 +98,15 @@ export function useSecrets({
   }, []);
 
   const handleUnlockShell = useCallback(() => {
+    if (shellUnlocked) {
+      playButtonB();
+      showToast(
+        lang === 'pt'
+          ? 'CY-00 // SHELL.ROM JÁ ESTÁ DESBLOQUEADO'
+          : 'CY-00 // SHELL.ROM ALREADY UNLOCKED'
+      );
+      return;
+    }
     setShellUnlocked(true);
     defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
     onSelectFilter('secret');
@@ -109,9 +119,26 @@ export function useSecrets({
     );
     onCloseCaseModal();
     onOpenShellModal();
-  }, [lang, onCloseCaseModal, onOpenShellModal, onSelectFilter, onSelectProject, showToast]);
+  }, [
+    shellUnlocked,
+    lang,
+    onCloseCaseModal,
+    onOpenShellModal,
+    onSelectFilter,
+    onSelectProject,
+    showToast,
+  ]);
 
   const handleUnlockMario = useCallback(() => {
+    if (marioUnlocked) {
+      playButtonB();
+      showToast(
+        lang === 'pt'
+          ? 'CY-1UP // JUMP.ROM JÁ ESTÁ NA BANDEJA'
+          : 'CY-1UP // JUMP.ROM ALREADY IN TRAY'
+      );
+      return;
+    }
     setMarioUnlocked(true);
     defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
     onSelectFilter('secret');
@@ -122,9 +149,18 @@ export function useSecrets({
         ? '1-UP! CARTUCHO SECRETO DESBLOQUEADO · CY-1UP // JUMP.ROM'
         : '1-UP! SECRET ROM UNLOCKED · CY-1UP // JUMP.ROM'
     );
-  }, [lang, onSelectFilter, onSelectProject, showToast]);
+  }, [marioUnlocked, lang, onSelectFilter, onSelectProject, showToast]);
 
   const handleUnlockSynth = useCallback(() => {
+    if (synthUnlocked) {
+      playButtonB();
+      showToast(
+        lang === 'pt'
+          ? 'CY-88 // SYNTH.ROM JÁ ESTÁ NA BANDEJA'
+          : 'CY-88 // SYNTH.ROM ALREADY IN TRAY'
+      );
+      return;
+    }
     setSynthUnlocked(true);
     defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
     onSelectFilter('secret');
@@ -135,9 +171,18 @@ export function useSecrets({
         ? '♪ SYNTH DESBLOQUEADO · CY-88 // SYNTH.ROM'
         : '♪ SYNTH UNLOCKED · CY-88 // SYNTH.ROM'
     );
-  }, [lang, onSelectFilter, onSelectProject, showToast]);
+  }, [synthUnlocked, lang, onSelectFilter, onSelectProject, showToast]);
 
   const handleUnlockAllSecrets = useCallback(() => {
+    if (shellUnlocked && marioUnlocked && synthUnlocked) {
+      playButtonB();
+      showToast(
+        lang === 'pt'
+          ? 'TODOS OS CARTUCHOS SECRETOS JÁ ESTÃO DESBLOQUEADOS'
+          : 'ALL SECRET CARTRIDGES ARE ALREADY UNLOCKED'
+      );
+      return;
+    }
     setShellUnlocked(true);
     setMarioUnlocked(true);
     setSynthUnlocked(true);
@@ -151,7 +196,7 @@ export function useSecrets({
         ? 'TODOS OS 3 CARTUCHOS SECRETOS DESBLOQUEADOS!'
         : 'ALL 3 SECRET CARTRIDGES UNLOCKED!'
     );
-  }, [lang, onSelectFilter, showToast]);
+  }, [shellUnlocked, marioUnlocked, synthUnlocked, lang, onSelectFilter, showToast]);
 
   const handleLockShell = useCallback(
     (all = false) => {
