@@ -11,6 +11,49 @@ export function ExpansionPaks({ lang }: Props) {
   return (
     <section id="lab" className="section">
       <div className="container">
+        <div className="about-block">
+          <SectionHeader
+            kicker={copy.aboutKicker}
+            serigraphy="USER_PROFILE // BIO"
+            title={copy.aboutTitle}
+          />
+
+          <div className="rack-panel about-panel">
+            <div className="rack-header">
+              <span>PROFILE_UNIT // CESAR_YURI</span>
+              <span>[{copy.aboutOriginBadge}]</span>
+            </div>
+            <div className="about-grid">
+              <div className="about-portrait-col">
+                <div className="about-portrait-frame">
+                  <img
+                    src="/avatar-cesar.jpg"
+                    alt="Cesar Yuri"
+                    className="about-portrait-img"
+                    width={192}
+                    height={192}
+                  />
+                </div>
+                <div className="about-tags">
+                  {copy.aboutTags.map((tag) => (
+                    <span className="about-tag-chip" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="about-story-sheet">
+                {copy.aboutParagraphs.map((paragraph, idx) => (
+                  <p className="about-story-p" key={idx}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
         <SectionHeader
           kicker={copy.labKicker}
           serigraphy="AUXILIARY MODULES // BENCH"

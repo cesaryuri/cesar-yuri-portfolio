@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowDown, ExternalLink, Github } from 'lucide-react';
 import {
   Lang,
@@ -41,6 +42,32 @@ export function HeroConsole({
   onUnlockSynth,
 }: Props) {
   const copy = UI_COPY[lang];
+  const [typedTag, setTypedTag] = useState(copy.heroTag);
+
+  useEffect(() => {
+    const fullText = copy.heroTag;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setTypedTag(fullText);
+      return;
+    }
+
+    setTypedTag('');
+    let idx = 0;
+    const timer = window.setInterval(() => {
+      idx += 1;
+      setTypedTag(fullText.slice(0, idx));
+      if (idx >= fullText.length) {
+        window.clearInterval(timer);
+      }
+    }, 36);
+
+    return () => window.clearInterval(timer);
+  }, [copy.heroTag]);
+
   const activePresentation = activeProject
     ? getCartridgePresentation(activeProject)
     : null;
@@ -54,10 +81,11 @@ export function HeroConsole({
       <div className="container">
         <div className="hero-grid">
           <div>
-            <div className="hero-tag">
-              <span className="led led-online" />
-              {copy.heroTag}
-            </div>
+            <p className="hero-terminal-line" aria-label={copy.heroTag}>
+              <span className="hero-terminal-prompt" aria-hidden="true">&gt;</span>
+              <span aria-hidden="true">{typedTag}</span>
+              <span className="hero-terminal-cursor" aria-hidden="true">_</span>
+            </p>
             <h1 className="hero-h1">{copy.heroTitle}</h1>
             <p className="hero-sub">{copy.heroSub}</p>
             <p className="hero-bio">{copy.heroBio}</p>
@@ -132,8 +160,8 @@ export function HeroConsole({
                 </div>
                 <div className="hero-active-pak-title">
                   {lang === 'pt'
-                    ? 'Explore o console ou abra um projeto direto da bandeja.'
-                    : 'Explore the console or open a project directly from the tray.'}
+                    ? 'Encaixe um cartucho no console ou abra um projeto direto da bandeja.'
+                    : 'Plug a cartridge into the console or open a project directly from the tray.'}
                 </div>
                 <div className="hero-active-pak-actions">
                   <button

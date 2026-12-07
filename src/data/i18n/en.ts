@@ -8,11 +8,11 @@ export const EN_COPY: UiCopy = {
     lab: '03. ABOUT & BENCH',
     contact: '04. CONTACT',
   },
-  heroTag: 'COMPUTER ENGINEERING · AI · SOFTWARE & IoT',
+  heroTag: "hi, i'm cesar yuri // portfolio",
   heroTitle: 'From low-level to applied AI.',
-  heroSub: 'I build AI applications, APIs, and web and mobile interfaces.',
+  heroSub: 'I work across applied AI, software engineering, and embedded systems.',
   heroBio:
-    'I study Computer Engineering at UFRPE and work as an AI student researcher at NEES. I work on generative AI applications, including RAG and agents that query databases. I also build APIs with Node.js and TypeScript and applications with React and Flutter. In IoT projects, I connect firmware, apps, and backend services.',
+    'I study Computer Engineering at UFRPE and research applied AI at NEES. Each cartridge below is a real project I built: feel free to power on the console, try the buttons, and explore, because there are a few hidden secrets tucked away here.',
   ctaPrimary: 'EXPLORE PROJECTS',
   ctaGithub: 'GitHub (@cesaryuri)',
   consoleHint: '▲▼ PROJECT · ◀▶ SUMMARY/DECISION · SELECT MODULE · A OPEN PROJECT · START TRAY',
@@ -150,7 +150,16 @@ export const EN_COPY: UiCopy = {
       ],
     },
   ],
-  labKicker: '// 03. EXPANSION PAKS & OFF-DUTY',
+  aboutKicker: '// 03.1 ABOUT ME',
+  aboutTitle: 'Who is behind the console',
+  aboutOriginBadge: 'CASINHAS, PE · BRAZIL',
+  aboutParagraphs: [
+    'I am originally from Casinhas, Pernambuco, Brazil, and my curiosity for technology started early by tinkering with older computers and consoles. Growing up I had a Dynavision (NES clone), a Nintendo 64, and later a Nintendo DS Lite, while I explored the SNES and Game Boy worlds on PC through emulators like ZSNES, hunting down ROMs and tweaking settings to play classics like Chrono Trigger, Zelda: A Link to the Past, Metal Warriors, and Bomberman.',
+    'That phase went hand in hand with Linux: around 2012, a hard-drive issue stopped Windows XP from booting on my PC, and only Ubuntu 12.10 would get past the error. I ended up using Linux daily, running my emulators there and getting used early on to opening the terminal and figuring out solutions on my own.',
+    'I was also always fascinated by the modular hardware of retro consoles, like the Nintendo 64 Expansion Pak, where plugging in a physical module expanded what the machine could do. Today I bring that same curiosity to projects bridging applied AI, backend systems, and hardware, which is where this portfolio format comes from.',
+  ],
+  aboutTags: ['Casinhas, PE · Brazil', 'UFRPE · UABJ', 'Linux', 'Retro Games', 'Hardware ↔ Software'],
+  labKicker: '// 03.2 WORKBENCH & EXPANSION PAKS',
   labTitle: 'Workbench & Interests',
   labs: [
     {
@@ -174,7 +183,7 @@ export const EN_COPY: UiCopy = {
   ],
   offDutyTitle: 'OFF-DUTY // INTERESTS',
   offDutyText:
-    'Outside of coding, I enjoy music, maker electronics, and video games, from current releases to SNES classics like Zelda and Chrono Trigger.',
+    'Outside of coding, I spend time with music, DIY audio, and workbench electronics, balancing modern releases with 8-, 16-, and 64-bit classics.',
   offDutyBadges: ['♪ AUDIO', '⚡ MAKER ELECTRONICS', '◆ CLASSIC GAMES'],
   contactKicker: '// 04. CONTACT · OPEN TO OPPORTUNITIES',
   contactTitle: 'Have an opportunity in mind? Let’s talk.',

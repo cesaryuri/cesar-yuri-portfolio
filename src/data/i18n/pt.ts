@@ -8,11 +8,11 @@ export const PT_COPY: UiCopy = {
     lab: '03. SOBRE & BANCADA',
     contact: '04. CONTATO',
   },
-  heroTag: 'ENGENHARIA DA COMPUTAÇÃO · IA · SOFTWARE & IoT',
+  heroTag: 'ola, sou cesar yuri // portfolio',
   heroTitle: 'Do baixo nível à IA aplicada.',
-  heroSub: 'Desenvolvo aplicações com IA, APIs e interfaces web e mobile.',
+  heroSub: 'Trabalho com IA aplicada, engenharia de software e sistemas embarcados.',
   heroBio:
-    'Estudo Engenharia da Computação na UFRPE e sou aluno pesquisador no NEES. Trabalho com aplicações de IA generativa, como RAG e agentes que consultam bases de dados. Também desenvolvo APIs com Node.js e TypeScript e aplicações com React e Flutter. Em IoT, conecto firmware, aplicativos e serviços de backend.',
+    'Estudo Engenharia da Computação na UFRPE e pesquiso IA aplicada no NEES. Cada cartucho abaixo é um projeto real que construí: fica à vontade para ligar o console, testar os botões e explorar, porque tem alguns segredos escondidos por aqui.',
   ctaPrimary: 'EXPLORAR PROJETOS',
   ctaGithub: 'GitHub (@cesaryuri)',
   consoleHint: '▲▼ PROJETO · ◀▶ RESUMO/DECISÃO · SELECT MÓDULO · A ABRIR PROJETO · START BANDEJA',
@@ -150,7 +150,16 @@ export const PT_COPY: UiCopy = {
       ],
     },
   ],
-  labKicker: '// 03. EXPANSION PAKS & FORA DO CÓDIGO',
+  aboutKicker: '// 03.1 SOBRE MIM',
+  aboutTitle: 'Quem está por trás do console',
+  aboutOriginBadge: 'CASINHAS, PE · UFRPE',
+  aboutParagraphs: [
+    'Sou natural de Casinhas, Pernambuco, e minha curiosidade por tecnologia começou cedo, mexendo em computadores e consoles antigos. Em casa tive um Dynavision, um Nintendo 64 e, anos depois, um Nintendo DS Lite; já o mundo do SNES e do Game Boy eu explorei bastante no computador, rodando emuladores como o ZSNES, garimpando ROMs e ajustando configurações para jogar clássicos como Chrono Trigger, Zelda: A Link to the Past, Metal Warriors e Bomberman.',
+    'Essa fase se cruzou direto com o Linux: por volta de 2012, um problema no HD fez o Windows XP parar de subir no meu PC, e só o Ubuntu 12.10 conseguia inicializar a máquina. Acabei usando Linux no dia a dia, rodando meus emuladores por lá e me acostumando desde cedo a abrir o terminal e ir atrás de solução por conta própria.',
+    'Também sempre me fascinou a engenharia modular dos consoles retrô, como o Expansion Pak e os módulos físicos do Nintendo 64, onde encaixar uma peça mudava o que o aparelho era capaz de fazer. Hoje levo essa mesma curiosidade para projetos que conectam IA aplicada, backend e hardware, e foi dessa história que nasceu o formato deste portfólio.',
+  ],
+  aboutTags: ['Casinhas, PE', 'UFRPE · UABJ', 'Linux', 'Jogos Retrô', 'Hardware ↔ Software'],
+  labKicker: '// 03.2 BANCADA & EXPANSION PAKS',
   labTitle: 'Bancada & Referências',
   labs: [
     {
@@ -174,7 +183,7 @@ export const PT_COPY: UiCopy = {
   ],
   offDutyTitle: 'FORA DO CÓDIGO // REFERÊNCIAS',
   offDutyText:
-    'Fora do código, gosto de música, eletrônica maker e videogames, dos lançamentos atuais aos clássicos do SNES, como Zelda e Chrono Trigger.',
+    'Quando não estou programando, passo o tempo com música, projetos de áudio DIY e eletrônica de bancada, além de alternar entre lançamentos atuais e clássicos de 8, 16 e 64 bits.',
   offDutyBadges: ['♪ ÁUDIO', '⚡ ELETRÔNICA MAKER', '◆ VIDEOGAMES CLÁSSICOS'],
   contactKicker: '// 04. CONTATO · DISPONÍVEL PARA OPORTUNIDADES',
   contactTitle: 'Tem uma oportunidade em mente? Vamos conversar.',

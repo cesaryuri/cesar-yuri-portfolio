@@ -140,6 +140,11 @@ export interface UiCopy {
   questTitle: string;
   quests: QuestGroup[];
   credentialLinkLabel: string;
+  aboutKicker: string;
+  aboutTitle: string;
+  aboutOriginBadge: string;
+  aboutParagraphs: string[];
+  aboutTags: string[];
   labKicker: string;
   labTitle: string;
   labs: LabItem[];
