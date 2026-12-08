@@ -44,12 +44,12 @@ export function IoPortsFooter({ lang }: Props) {
       ? [
           { k: 'OBJETIVO', v: 'Estágio ou Dev Júnior' },
           { k: 'MODALIDADE', v: 'Remoto · Híbrido (PE)' },
-          { k: 'ATUAÇÃO', v: 'IA Aplicada · Backend · IoT' },
+          { k: 'ATUAÇÃO', v: 'IA Aplicada · Software · Embarcados' },
         ]
       : [
           { k: 'TARGET ROLE', v: 'Internship or Junior Engineer' },
           { k: 'MODALITY', v: 'Remote · Hybrid (PE, BR)' },
-          { k: 'FOCUS AREAS', v: 'Applied AI · Backend · IoT' },
+          { k: 'FOCUS AREAS', v: 'Applied AI · Software · Embedded' },
         ];
 
   return (

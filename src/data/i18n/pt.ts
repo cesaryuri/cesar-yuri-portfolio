@@ -10,7 +10,7 @@ export const PT_COPY: UiCopy = {
   },
   heroTag: 'ola, sou cesar yuri // portfolio',
   heroTitle: 'Do baixo nível à IA aplicada.',
-  heroSub: 'Trabalho com IA aplicada, engenharia de software e sistemas embarcados.',
+  heroSub: 'Trabalho com IA aplicada, desenvolvimento de software e sistemas embarcados.',
   heroBio:
     'Estudo Engenharia da Computação na UFRPE e pesquiso IA aplicada no NEES. Cada cartucho abaixo é um projeto real que construí: fica à vontade para ligar o console, testar os botões e explorar, porque tem alguns segredos escondidos por aqui.',
   ctaPrimary: 'EXPLORAR PROJETOS',
@@ -154,9 +154,9 @@ export const PT_COPY: UiCopy = {
   aboutTitle: 'Quem está por trás do console',
   aboutOriginBadge: 'CASINHAS, PE · UFRPE',
   aboutParagraphs: [
-    'Sou natural de Casinhas, Pernambuco, e minha curiosidade por tecnologia começou cedo, mexendo em computadores e consoles antigos. Em casa tive um Dynavision, um Nintendo 64 e, anos depois, um Nintendo DS Lite; já o mundo do SNES e do Game Boy eu explorei bastante no computador, rodando emuladores como o ZSNES, garimpando ROMs e ajustando configurações para jogar clássicos como Chrono Trigger, Zelda: A Link to the Past, Metal Warriors e Bomberman.',
+    'Sou natural de Casinhas, Pernambuco, e minha curiosidade por tecnologia começou cedo, entre os consoles antigos que eu tinha e o computador de casa. Jogando clássicos como Chrono Trigger, Zelda e Bomberman (tanto nos consoles quanto em emuladores como o ZSNES no PC), fui pegando gosto por ajustar configurações e entender a lógica por trás do que aparecia na tela.',
     'Essa fase se cruzou direto com o Linux: por volta de 2012, um problema no HD fez o Windows XP parar de subir no meu PC, e só o Ubuntu 12.10 conseguia inicializar a máquina. Acabei usando Linux no dia a dia, rodando meus emuladores por lá e me acostumando desde cedo a abrir o terminal e ir atrás de solução por conta própria.',
-    'Também sempre me fascinou a engenharia modular dos consoles retrô, como o Expansion Pak e os módulos físicos do Nintendo 64, onde encaixar uma peça mudava o que o aparelho era capaz de fazer. Hoje levo essa mesma curiosidade para projetos que conectam IA aplicada, backend e hardware, e foi dessa história que nasceu o formato deste portfólio.',
+    'Também sempre me fascinou a engenharia modular dos consoles retrô, como o Expansion Pak e os módulos físicos do Nintendo 64, onde encaixar uma peça mudava o que o aparelho era capaz de fazer. Hoje levo essa mesma curiosidade para projetos em IA aplicada, desenvolvimento de software e sistemas embarcados, e foi dessa história que nasceu o formato deste portfólio.',
   ],
   aboutTags: ['Casinhas, PE', 'UFRPE · UABJ', 'Linux', 'Jogos Retrô', 'Hardware ↔ Software'],
   labKicker: '// 03.2 BANCADA & EXPANSION PAKS',
@@ -188,7 +188,7 @@ export const PT_COPY: UiCopy = {
   contactKicker: '// 04. CONTATO · DISPONÍVEL PARA OPORTUNIDADES',
   contactTitle: 'Tem uma oportunidade em mente? Vamos conversar.',
   contactSub:
-    'Busco estágio ou posição júnior em IA aplicada, backend ou IoT. Meu e-mail está logo abaixo.',
+    'Busco estágio ou posição júnior em IA aplicada, desenvolvimento de software ou sistemas embarcados. Meu e-mail está logo abaixo.',
   footerNote: '© 2026 Cesar Yuri · Belo Jardim / Recife, PE · Construído de forma modular.',
   modalContext: 'CONTEXTO E PROBLEMA',
   modalDecision: 'DECISÃO DE ENGENHARIA',
