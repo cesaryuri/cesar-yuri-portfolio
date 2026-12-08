@@ -188,7 +188,7 @@ export const EN_COPY: UiCopy = {
   contactKicker: '// 04. CONTACT · OPEN TO OPPORTUNITIES',
   contactTitle: 'Have an opportunity in mind? Let’s talk.',
   contactSub:
-    'I’m looking for an internship or junior role in applied AI, software development, or embedded systems. My email is right below.',
+    'I’m looking for an internship or junior role in applied AI, backend, or embedded systems. My email is right below.',
   footerNote: '© 2026 Cesar Yuri · Belo Jardim / Recife, Brazil · Built modularly.',
   modalContext: 'CONTEXT & PROBLEM',
   modalDecision: 'ENGINEERING DECISION',

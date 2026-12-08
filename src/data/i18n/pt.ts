@@ -188,7 +188,7 @@ export const PT_COPY: UiCopy = {
   contactKicker: '// 04. CONTATO · DISPONÍVEL PARA OPORTUNIDADES',
   contactTitle: 'Tem uma oportunidade em mente? Vamos conversar.',
   contactSub:
-    'Busco estágio ou posição júnior em IA aplicada, desenvolvimento de software ou sistemas embarcados. Meu e-mail está logo abaixo.',
+    'Busco estágio ou posição júnior em IA aplicada, backend ou sistemas embarcados. Meu e-mail está logo abaixo.',
   footerNote: '© 2026 Cesar Yuri · Belo Jardim / Recife, PE · Construído de forma modular.',
   modalContext: 'CONTEXTO E PROBLEMA',
   modalDecision: 'DECISÃO DE ENGENHARIA',
