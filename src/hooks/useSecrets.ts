@@ -20,6 +20,7 @@ import {
   playSecretChime,
   playSynthUnlockChord,
 } from '../services/retroAudio';
+import { trackEvent } from '../services/telemetry';
 
 const SHELL_UNLOCK_KEY = 'cy-shell-unlocked';
 const MARIO_UNLOCK_KEY = 'cy-mario-unlocked';
@@ -109,6 +110,7 @@ export function useSecrets({
     }
     setShellUnlocked(true);
     defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
+    trackEvent('secret_unlocked', { secret: 'CY-00', method: 'konami' });
     onSelectFilter('secret');
     onSelectProject(SECRET_SHELL_ID);
     playSecretChime('square');
@@ -141,6 +143,7 @@ export function useSecrets({
     }
     setMarioUnlocked(true);
     defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
+    trackEvent('secret_unlocked', { secret: 'CY-1UP', method: 'bezel_taps' });
     onSelectFilter('secret');
     onSelectProject(SECRET_MARIO_ID);
     playOneUpChime();
@@ -163,6 +166,7 @@ export function useSecrets({
     }
     setSynthUnlocked(true);
     defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
+    trackEvent('secret_unlocked', { secret: 'CY-88', method: 'speaker_taps' });
     onSelectFilter('secret');
     onSelectProject(SECRET_SYNTH_ID);
     playSynthUnlockChord();
@@ -189,6 +193,7 @@ export function useSecrets({
     defaultStorage.setItem(SHELL_UNLOCK_KEY, '1');
     defaultStorage.setItem(MARIO_UNLOCK_KEY, '1');
     defaultStorage.setItem(SYNTH_UNLOCK_KEY, '1');
+    trackEvent('secret_unlocked', { secret: 'ALL', method: 'terminal' });
     onSelectFilter('secret');
     playSecretChime('square');
     showToast(

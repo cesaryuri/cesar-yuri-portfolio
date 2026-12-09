@@ -11,6 +11,7 @@ import { getCartridgePresentation } from '../data/cartridgePresentation';
 import { GameBoyConsole } from './console/GameBoyConsole';
 import { ConsoleHardwareState } from '../hooks/useConsoleState';
 import { KonamiToken } from '../hooks/useKonamiCode';
+import { trackEvent } from '../services/telemetry';
 
 interface Props {
   lang: Lang;
@@ -183,6 +184,7 @@ export function HeroConsole({
                 target="_blank"
                 rel="noreferrer"
                 className="hw-btn hw-btn-secondary hw-btn-sm"
+                onClick={() => trackEvent('contact_action', { channel: 'github', source: 'hero' })}
               >
                 <Github size={14} />
                 <span>{copy.ctaGithub}</span>
@@ -192,6 +194,7 @@ export function HeroConsole({
                 target="_blank"
                 rel="noreferrer"
                 className="hero-text-link"
+                onClick={() => trackEvent('contact_action', { channel: 'linkedin', source: 'hero' })}
               >
                 LinkedIn <ExternalLink size={12} style={{ display: 'inline' }} />
               </a>

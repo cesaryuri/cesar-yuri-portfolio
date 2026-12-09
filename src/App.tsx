@@ -25,6 +25,7 @@ import { IoPortsFooter } from './components/IoPortsFooter';
 import { CaseModal } from './components/CaseModal';
 import { ShellModal } from './components/ShellModal';
 import { PageNavigator } from './components/ui/PageNavigator';
+import { trackEvent } from './services/telemetry';
 
 export function App() {
   const { lang, setLang, theme, setTheme } = usePreferences();
@@ -90,10 +91,16 @@ export function App() {
     if (match) {
       setActiveProjectId(match.id);
       setModalProject(match);
+      trackEvent('project_opened', { code: match.code, module: match.module, via: 'deep_link' });
     }
     // Run only once on initial mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Track SPA page transitions in PostHog
+  useEffect(() => {
+    trackEvent('page_viewed', { page: activePage });
+  }, [activePage]);
 
   // Keep ?project= query param synced with the currently open CaseModal
   useEffect(() => {
@@ -143,8 +150,20 @@ export function App() {
       setIsShellOpen(true);
       return;
     }
+    trackEvent('project_opened', { code: proj.code, module: proj.module, via: 'ui' });
     setModalProject(proj);
   }, []);
+
+  const handleSelectProject = useCallback(
+    (id: string) => {
+      setActiveProjectId(id);
+      const match = resolveActiveProject(id);
+      if (match) {
+        trackEvent('cartridge_inserted', { code: match.code, module: match.module });
+      }
+    },
+    [resolveActiveProject]
+  );
 
   const handleCycleModule = () => {
     const cycle: TrayFilter[] = ['all', ...MODULE_ORDER];
@@ -192,7 +211,7 @@ export function App() {
               activeProject={activeProject}
               initialHardwareState={consoleHardwareState}
               onHardwareStateChange={setConsoleHardwareState}
-              onSelectProject={setActiveProjectId}
+              onSelectProject={handleSelectProject}
               onEjectProject={() => setActiveProjectId(null)}
               onCycleModule={handleCycleModule}
               onOpenCase={handleOpenCase}
@@ -208,7 +227,7 @@ export function App() {
               currentPage={trayPage}
               onChangePage={setTrayPage}
               activeProjectId={activeProjectId}
-              onSelectProject={setActiveProjectId}
+              onSelectProject={handleSelectProject}
               onEjectProject={() => setActiveProjectId(null)}
               onOpenModal={handleOpenCase}
               shellUnlocked={shellUnlocked}

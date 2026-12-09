@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { Lang, UI_COPY } from '../data/portfolio';
 import { SectionHeader } from './ui/SectionHeader';
+import { trackEvent } from '../services/telemetry';
 
 const EMAIL_ADDRESS = 'cesaryurisam@gmail.com';
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_ADDRESS}`;
@@ -24,6 +25,7 @@ export function IoPortsFooter({ lang }: Props) {
   }, []);
 
   const handleCopyEmail = async () => {
+    trackEvent('contact_action', { channel: 'copy_email', source: 'contact_page' });
     try {
       await navigator.clipboard.writeText(EMAIL_ADDRESS);
       setCopied(true);
@@ -108,6 +110,7 @@ export function IoPortsFooter({ lang }: Props) {
                 target="_blank"
                 rel="noreferrer"
                 className="io-port-btn"
+                onClick={() => trackEvent('contact_action', { channel: 'linkedin', source: 'contact_page' })}
               >
                 <Linkedin size={18} />
                 <div className="io-port-meta">
@@ -121,6 +124,7 @@ export function IoPortsFooter({ lang }: Props) {
                 target="_blank"
                 rel="noreferrer"
                 className="io-port-btn"
+                onClick={() => trackEvent('contact_action', { channel: 'github', source: 'contact_page' })}
               >
                 <Github size={18} />
                 <div className="io-port-meta">
@@ -134,6 +138,7 @@ export function IoPortsFooter({ lang }: Props) {
                 target="_blank"
                 rel="noreferrer"
                 className="io-port-btn"
+                onClick={() => trackEvent('contact_action', { channel: 'cv_pdf', source: 'contact_page' })}
               >
                 <FileDown size={18} />
                 <div className="io-port-meta">
@@ -154,6 +159,7 @@ export function IoPortsFooter({ lang }: Props) {
                   target="_blank"
                   rel="noreferrer"
                   className="io-direct-email"
+                  onClick={() => trackEvent('contact_action', { channel: 'email_mailto', source: 'contact_page' })}
                 >
                   {EMAIL_ADDRESS}
                 </a>

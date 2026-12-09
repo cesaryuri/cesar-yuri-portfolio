@@ -5,6 +5,7 @@ import { ArchDiagramView } from './ArchDiagramView';
 import { CaseHeaderSheet } from './case/CaseHeaderSheet';
 import { CaseMediaGallery } from './case/CaseMediaGallery';
 import { CaseSectionSheet } from './case/CaseSectionSheet';
+import { trackEvent } from '../services/telemetry';
 import { StackPills } from './ui/StackPills';
 
 interface Props {
@@ -63,6 +64,7 @@ export function CaseModal({
   const learnings = project.learnings?.[lang];
 
   const handleCopyDeepLink = async () => {
+    trackEvent('project_link_copied', { code: project.code });
     const shareUrl = `${window.location.origin}${window.location.pathname}?project=${project.code.toLowerCase()}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -255,6 +257,12 @@ export function CaseModal({
                 rel="noopener noreferrer"
                 className="hw-btn hw-btn-primary hw-btn-sm"
                 style={{ background: meta.colorVar }}
+                onClick={() =>
+                  trackEvent('project_external_clicked', {
+                    code: project.code,
+                    label: 'GitHub',
+                  })
+                }
               >
                 <Github size={14} />
                 <span>GitHub</span>
@@ -269,6 +277,12 @@ export function CaseModal({
                 rel="noopener noreferrer"
                 className="hw-btn hw-btn-sm modal-ext-link-btn"
                 style={{ ['--mod-accent' as string]: meta.colorVar }}
+                onClick={() =>
+                  trackEvent('project_external_clicked', {
+                    code: project.code,
+                    label: link.label.en,
+                  })
+                }
               >
                 <span>{link.label[lang]}</span>
                 <ExternalLink size={12} />

@@ -10,6 +10,9 @@ import './styles/sections.css';
 import './styles/modal.css';
 import './styles/shell.css';
 import App from './App';
+import { initTelemetry } from './services/telemetry';
+
+initTelemetry();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

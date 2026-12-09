@@ -1,6 +1,7 @@
 import { FileDown, Home, Mail, Moon, Sun } from 'lucide-react';
 import { Lang, PageId, Theme, UI_COPY } from '../data/portfolio';
 import { RockerSwitch } from './ui/RockerSwitch';
+import { trackEvent } from '../services/telemetry';
 
 interface Props {
   lang: Lang;
@@ -79,6 +80,7 @@ export function TopBar({
               target="_blank"
               rel="noreferrer"
               className="hw-btn hw-btn-secondary hw-btn-sm"
+              onClick={() => trackEvent('contact_action', { channel: 'cv_pdf', source: 'topbar' })}
             >
               <FileDown size={13} />
               <span>CV.PDF</span>
@@ -89,7 +91,10 @@ export function TopBar({
               className={`hw-btn hw-btn-sm ${
                 activePage === 'contact' ? 'hw-btn-secondary' : 'hw-btn-primary'
               }`}
-              onClick={() => onSelectPage('contact')}
+              onClick={() => {
+                trackEvent('contact_action', { channel: 'contact_tab', source: 'topbar' });
+                onSelectPage('contact');
+              }}
             >
               <Mail size={13} />
               <span>{lang === 'pt' ? 'Contato' : 'Contact'}</span>

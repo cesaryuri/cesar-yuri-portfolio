@@ -7,6 +7,7 @@ import {
   playPowerOff,
   playPowerOn,
 } from '../services/retroAudio';
+import { trackEvent } from '../services/telemetry';
 
 export type ScreenMode = 'overview' | 'specs';
 export type LcdPalette = '16bit' | 'dmg';
@@ -141,6 +142,7 @@ export function useConsoleState({
     setIsPoweredOn(next);
     if (next) {
       playPowerOn();
+      trackEvent('console_power_on');
     } else {
       playPowerOff();
     }
