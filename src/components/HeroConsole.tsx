@@ -83,7 +83,7 @@ export function HeroConsole({
         <div className="hero-grid">
           <div>
             <p className="hero-terminal-line" aria-label={copy.heroTag}>
-              <span className="hero-terminal-prompt" aria-hidden="true">&gt;</span>
+              <span className="hero-terminal-prompt" aria-hidden="true">&gt; </span>
               <span aria-hidden="true">{typedTag}</span>
               <span className="hero-terminal-cursor" aria-hidden="true">_</span>
             </p>
