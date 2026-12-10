@@ -58,16 +58,20 @@ export function initTelemetry(): boolean {
   const key = (import.meta.env.VITE_POSTHOG_KEY as string | undefined)?.trim();
   if (!key) return false;
 
-  const host =
+  const configuredHost =
     (import.meta.env.VITE_POSTHOG_HOST as string | undefined)?.trim() ||
     'https://us.i.posthog.com';
+  const uiHost = configuredHost.includes('eu.')
+    ? 'https://eu.posthog.com'
+    : 'https://us.posthog.com';
 
   isBooting = true;
   import('posthog-js')
     .then(({ default: posthog }) => {
       if (isTelemetryIgnored()) return;
       posthog.init(key, {
-        api_host: host,
+        api_host: '/ingest',
+        ui_host: uiHost,
         person_profiles: 'identified_only',
         autocapture: false,
         capture_pageview: false,
